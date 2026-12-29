@@ -295,8 +295,15 @@
             <input id="s-name" type="text" placeholder="VD: Nguyễn Minh An" />
           </div>
           <div class="field">
-            <label for="s-code">Mã định danh cá nhân / 4 số cuối SĐT *</label>
+            <label for="s-code">Mã định danh cá nhân / MSSV *</label>
             <input id="s-code" type="text" placeholder="VD: SV04 hoặc 8392" />
+          </div>
+          <div class="field">
+            <label for="s-class">Lớp học phần *</label>
+            <select id="s-class">
+              <option value="05" selected>Lớp 05</option>
+              <option value="06">Lớp 06</option>
+            </select>
           </div>
           <div class="field">
             <label for="s-hours">Thời gian cam kết thực cho dự án (giờ/tuần) *</label>
@@ -379,7 +386,13 @@
           <button class="tab-btn" data-itab="itab-teams" type="button">2. Chia Nhóm H–H–H Tự động</button>
           <button class="tab-btn" data-itab="itab-import" type="button">3. Nạp Phiếu Lớp &amp; Bảo mật</button>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <label for="inst-class-filter" style="font-size:12.5px; font-weight:700; color:#0f254c;">Lọc lớp:</label>
+          <select id="inst-class-filter" style="padding:7px 10px; border-radius:8px; border:1px solid var(--border, #cbd5e1); font-weight:700; font-size:13px;">
+            <option value="ALL" selected>Tất cả (05 &amp; 06)</option>
+            <option value="05">Lớp 05</option>
+            <option value="06">Lớp 06</option>
+          </select>
           <button class="btn" id="btn-load-demo-class" type="button">Nạp 8 SV Mẫu để Demo</button>
           <button class="btn btn-amber" id="btn-export-csv" type="button">Xuất Excel (.CSV)</button>
           <button class="btn btn-primary" id="btn-print-class" type="button">In Báo cáo</button>
@@ -400,6 +413,7 @@
               <thead>
                 <tr>
                   <th>Mã / Sinh viên</th>
+                  <th>Lớp</th>
                   <th>Vai trò H–H–H</th>
                   <th>Điểm (/80)</th>
                   <th>Cam kết</th>
@@ -800,6 +814,7 @@
         id: meta.id,
         name: meta.name,
         code: meta.code,
+        className: meta.className || '05',
         hours: meta.hours,
         submittedAt: meta.submittedAt,
         scores,
@@ -975,6 +990,7 @@
       if (!validateCurrentPage()) return;
       const name = document.getElementById('s-name').value.trim();
       const code = document.getElementById('s-code').value.trim();
+      const className = document.getElementById('s-class').value || '05';
       const hours = Number(document.getElementById('s-hours').value) || 7;
       const receiptId = 'KN-' + String(Math.floor(1000 + Math.random() * 9000));
       const nowStr = new Date().toLocaleString('vi-VN');
@@ -983,21 +999,22 @@
         id: receiptId,
         name,
         code,
+        className,
         hours,
         submittedAt: nowStr
       });
 
       const token = encodeToken(profile);
-      lastSealedRecord = { receiptId, name, code, submittedAt: nowStr, token };
+      lastSealedRecord = { receiptId, name, code, className, submittedAt: nowStr, token };
       lastSealedToken = token;
 
       // Save sealed token ONLY in store.submissions (Instructor decodes on unlock!)
-      store.submissions.push({ receiptId, name, code, submittedAt: nowStr, token });
+      store.submissions.push({ receiptId, name, code, className, submittedAt: nowStr, token });
       saveStore();
       updateSavedCounter();
 
       document.getElementById('receipt-id').textContent = `#${receiptId}`;
-      document.getElementById('receipt-name').textContent = `${name} (${code})`;
+      document.getElementById('receipt-name').textContent = `${name} (${code} - Lớp ${className})`;
       document.getElementById('receipt-time').textContent = nowStr;
       document.getElementById('receipt-token').textContent = token;
 
@@ -1034,13 +1051,20 @@
     });
 
     // ================= INSTRUCTOR CONSOLE =================
-    function getDecodedSubmissions() {
+    function getDecodedSubmissions(applyFilter = true) {
       const list = [];
       store.submissions.forEach(s => {
         const d = decodeToken(s.token);
-        if (d) list.push(d);
+        if (d) {
+          d.className = d.className || s.className || '05';
+          list.push(d);
+        }
       });
-      return list;
+      if (!applyFilter) return list;
+      const filterEl = document.getElementById('inst-class-filter');
+      const fVal = filterEl ? filterEl.value : 'ALL';
+      if (!fVal || fVal === 'ALL') return list;
+      return list.filter(d => String(d.className || '05') === String(fVal));
     }
 
     function roleBadge(r) {
@@ -1050,13 +1074,13 @@
     }
 
     function renderInstructorClass() {
-      const decoded = getDecodedSubmissions();
+      const decoded = getDecodedSubmissions(true);
       const anon = document.getElementById('chk-anon-reveal').checked;
       document.getElementById('class-count').textContent = decoded.length;
       const tbody = document.getElementById('class-tbody');
 
       if (!decoded.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:22px; color:var(--muted-foreground, #475569);">Chưa có phiếu nào được nộp. Hãy thu bài của sinh viên, dán chuỗi <code>KNDM2:...</code> ở Tab 3, hoặc nhấn <strong>"Nạp 8 SV Mẫu để Demo"</strong>.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:22px; color:var(--muted-foreground, #475569);">Chưa có phiếu nào thuộc bộ lọc hiện tại. Hãy đổi bộ lọc lớp, tải file .CSV ở Tab 3, hoặc nhấn <strong>"Nạp 8 SV Mẫu để Demo"</strong>.</td></tr>`;
         return;
       }
 
@@ -1064,9 +1088,11 @@
         const dispName = anon ? `Ứng viên #${idx + 1} (${m.id})` : `${escapeHtml(m.name)} (${escapeHtml(m.code)})`;
         const ranked = AXES.map((a, i) => ({ short: a.short, score: m.scores[i] })).sort((a, b) => b.score - a.score);
         const relClass = m.reliabilityLevel === 'ok' ? 'badge-green' : (m.reliabilityLevel === 'warn' ? 'badge-amber' : 'badge-coral');
+        const clsBadge = m.className === '06' ? 'badge-amber' : 'badge-navy';
         return `
           <tr>
             <td><strong>${dispName}</strong></td>
+            <td><span class="badge ${clsBadge}">Lớp ${escapeHtml(m.className || '05')}</span></td>
             <td><span class="badge ${roleBadge(m.resolvedRole)}">${m.resolvedRole}</span></td>
             <td><strong>${m.total}/80</strong></td>
             <td>${m.hours}h/tuần</td>
@@ -1239,17 +1265,19 @@
 
     document.getElementById('btn-export-teams-csv').addEventListener('click', () => {
       if (!lastBuiltTeams.length) return;
-      const rows = [['Nhom', 'Ho ten', 'Ma SV', 'Vai tro H-H-H', 'Tong diem (/80)', 'Gio/tuan', 'Do tin cay']];
+      const rows = [['Nhom', 'Lop', 'Ho ten', 'Ma SV', 'Vai tro H-H-H', 'Tong diem (/80)', 'Gio/tuan', 'Do tin cay']];
       lastBuiltTeams.forEach((t, idx) => {
         t.members.forEach(m => {
-          rows.push([`Nhom ${idx + 1}`, m.name, m.code, m.resolvedRole, m.total, m.hours, m.reliability]);
+          rows.push([`Nhom ${idx + 1}`, `Lop ${m.className || '05'}`, m.name, m.code, m.resolvedRole, m.total, m.hours, m.reliability]);
         });
       });
+      const fVal = document.getElementById('inst-class-filter').value;
+      const suffix = (fVal && fVal !== 'ALL') ? `-lop-${fVal}` : '';
       const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = 'danh-sach-chia-nhom-5sv.csv';
+      a.href = url; a.download = `danh-sach-chia-nhom${suffix}.csv`;
       document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
       showToast('Đã xuất file danh sách chia nhóm (.csv)!');
@@ -1266,6 +1294,14 @@
     });
 
     document.getElementById('chk-anon-reveal').addEventListener('change', renderInstructorClass);
+    document.getElementById('inst-class-filter').addEventListener('change', () => {
+      renderInstructorClass();
+      if (lastBuiltTeams.length) {
+        document.getElementById('teams-output-wrap').innerHTML = '<div class="diag-item">Bạn vừa đổi bộ lọc lớp. Hãy nhấn <strong>"Chạy Ghép Nhóm"</strong> để chia lại nhóm theo lớp đang chọn.</div>';
+        document.getElementById('btn-export-teams-csv').classList.add('hidden');
+        lastBuiltTeams = [];
+      }
+    });
 
     document.getElementById('btn-open-instructor').addEventListener('click', () => {
       document.getElementById('pin-input').value = '';
@@ -1409,6 +1445,7 @@
 
       let nameIdx = normHeaders.findIndex(h => /(ho ten|ho va ten|ten sinh vien|full name|\bname\b)/.test(h) && !/email|username/.test(h));
       let codeIdx = normHeaders.findIndex(h => /(ma sv|mssv|ma sinh vien|student id|ma so)/.test(h));
+      const classIdx = normHeaders.findIndex(h => /(lop hoc phan|nhom lop|\blop\b|class|section)/.test(h));
       const emailIdx = normHeaders.findIndex(h => /email/.test(h));
       const hoursIdx = normHeaders.findIndex(h => /(so gio|gio cam ket|cam ket tuan|hours)/.test(h));
       if (nameIdx === -1 && emailIdx !== -1) nameIdx = emailIdx;
@@ -1429,14 +1466,20 @@
       if (matchedCols === 0) return { added: 0, matchedCols: 0 };
 
       let added = 0;
-      const seenCodes = new Set(store.submissions.map(s => (s.code || s.name || '').toLowerCase()));
+      const seenCodes = new Set(store.submissions.map(s => `${s.className || '05'}-${(s.code || s.name || '').toLowerCase()}`));
       for (let r = 1; r < rows.length; r++) {
         const cols = rows[r];
         const rawName = nameIdx !== -1 ? String(cols[nameIdx] || '').trim() : '';
         const rawCode = codeIdx !== -1 ? String(cols[codeIdx] || '').trim() : (emailIdx !== -1 ? String(cols[emailIdx] || '').split('@')[0].trim() : '');
+        const rawClass = classIdx !== -1 ? String(cols[classIdx] || '').trim() : '';
+        let className = '05';
+        if (/0?6/.test(rawClass)) className = '06';
+        else if (/0?5/.test(rawClass)) className = '05';
+        else if (rawClass) className = rawClass.replace(/^l[oơớ]p\s*/i, '').trim() || '05';
+
         const name = rawName || rawCode || `Sinh viên #${r}`;
         const code = rawCode || `SV${String(r).padStart(2, '0')}`;
-        const dedupKey = `${code}`.toLowerCase();
+        const dedupKey = `${className}-${code.toLowerCase()}`;
         if (seenCodes.has(dedupKey)) continue;
 
         let hours = 7;
@@ -1467,9 +1510,9 @@
 
         const receiptId = 'FM-' + String(Math.floor(1000 + Math.random() * 9000));
         const nowStr = new Date().toLocaleString('vi-VN');
-        const profile = computeProfile(ans, { id: receiptId, name, code, hours, submittedAt: nowStr });
+        const profile = computeProfile(ans, { id: receiptId, name, code, className, hours, submittedAt: nowStr });
         const token = encodeToken(profile);
-        store.submissions.push({ receiptId, name, code, submittedAt: nowStr, token });
+        store.submissions.push({ receiptId, name, code, className, submittedAt: nowStr, token });
         seenCodes.add(dedupKey);
         added++;
       }
@@ -1496,13 +1539,13 @@
       const gsLines = [
         'function createStartupSurveyForm() {',
         '  var form = FormApp.create("Khảo sát Hành vi & Định vị Vai trò Nhóm Sáng lập (28 câu)");',
-        '  form.setDescription("Khảo sát định hướng hành vi làm việc nhóm cho Học phần Dự án Khởi nghiệp ĐMST. Vui lòng trả lời trung thực theo phản xạ tự nhiên.");',
-        '  form.setShuffleQuestions(false);',
+        '  form.setDescription("Khảo sát định hướng hành vi làm việc nhóm cho Học phần Dự án Khởi nghiệp ĐMST. Vui lòng chọn đúng Lớp (05 hoặc 06) và trả lời trung thực theo phản xạ tự nhiên.");',
+        '  form.setCollectEmail(false);',
         '  form.addTextItem().setTitle("Họ và tên sinh viên").setRequired(true);',
         '  form.addTextItem().setTitle("Mã số sinh viên (MSSV)").setRequired(true);',
+        '  form.addMultipleChoiceItem().setTitle("Lớp học phần").setChoiceValues(["Lớp 05", "Lớp 06"]).setRequired(true);',
         '  form.addTextItem().setTitle("Số giờ thực tế bạn có thể cam kết/tuần cho dự án (nhập số, vd: 7)").setRequired(true);',
-        '  var sec2 = form.addPageBreakItem().setTitle("Phần 2: Thang đo Hành vi & Phản xạ Tình huống");',
-        '  // Lưu ý: Trong Google Form, bấm Cài đặt -> Bản trình bày -> Bật Xáo trộn thứ tự câu hỏi nếu muốn trộn Phần 2'
+        '  form.addPageBreakItem().setTitle("Phần 2: Thang đo Hành vi & Phản xạ Tình huống");'
       ];
       QUESTION_BANK.forEach(q => {
         if (q.type === 'likert') {
@@ -1521,7 +1564,7 @@
       a.href = url; a.download = 'Tao_Google_Form_28_Cau.gs';
       document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
-      showToast('Đã tải Tao_Google_Form_28_Cau.gs (dán vào script.google.com để tạo Form tự động)!');
+      showToast('Đã tải Tao_Google_Form_28_Cau.gs (có sẵn trường Lớp 05 / Lớp 06)!');
     });
 
     document.getElementById('btn-wipe-class').addEventListener('click', () => {
@@ -1533,41 +1576,43 @@
       showToast('Đã xóa toàn bộ danh sách phiếu lớp.');
     });
 
-    // Demo 8 Students (Strictly inside Unlocked Instructor Console!)
+    // Demo 8 Students (4 SV Lớp 05 + 4 SV Lớp 06, Strictly inside Unlocked Instructor Console!)
     document.getElementById('btn-load-demo-class').addEventListener('click', () => {
       const demos = [
-        { id: 'KN-1011', name: 'Lê Hoàng Minh (Mẫu)', code: 'SV01', hours: 8, scores: [9, 8, 7, 5, 7, 8, 4, 8], total: 56, resolvedRole: 'Hustler', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Các câu thuận và câu đảo chiều nhất quán tự nhiên.' },
-        { id: 'KN-1012', name: 'Trần Gia Bảo (Mẫu)', code: 'SV02', hours: 8, scores: [4, 5, 6, 8, 7, 5, 9, 7], total: 51, resolvedRole: 'Hacker', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Thể hiện rõ xu hướng xây sản phẩm MVP và tự kiểm chứng AI.' },
-        { id: 'KN-1013', name: 'Phạm Thảo Vy (Mẫu)', code: 'SV03', hours: 7, scores: [6, 9, 5, 4, 6, 7, 6, 9], total: 52, resolvedRole: 'Hipster', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Nổi trội thấu cảm người dùng và bản lĩnh kỷ luật.' },
-        { id: 'KN-1014', name: 'Đỗ Quốc Khánh (Mẫu)', code: 'SV04', hours: 7, scores: [7, 7, 9, 8, 8, 6, 5, 7], total: 57, resolvedRole: 'Hustler', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Cân bằng tốt Tài chính & Kế toán chi phí.' },
-        { id: 'KN-1015', name: 'Vũ Đức Anh (Mẫu)', code: 'SV05', hours: 8, scores: [5, 4, 5, 6, 7, 5, 9, 8], total: 49, resolvedRole: 'Hacker', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Mạnh về giải pháp kỹ thuật và tổ chức thực thi.' },
-        { id: 'KN-1016', name: 'Ngô Lan Phương (Mẫu)', code: 'SV06', hours: 7, scores: [6, 8, 5, 6, 7, 8, 5, 8], total: 53, resolvedRole: 'Hipster', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Tốt ở nghiên cứu khách hàng và gắn kết nhóm.' },
-        { id: 'KN-1017', name: 'Hoàng Tuấn Kiệt (Mẫu)', code: 'SV07', hours: 3, scores: [8, 7, 4, 4, 5, 6, 6, 5], total: 45, resolvedRole: 'Hustler', reliability: 'Cần hỗ trợ nhóm', reliabilityLevel: 'warn', reliabilityNote: 'Cam kết thời gian thấp (3h/tuần) & có xu hướng cả nể — cần khóa Cliff A1.' },
-        { id: 'KN-1018', name: 'Bùi Hải Đăng (Mẫu)', code: 'SV08', hours: 7, scores: [9, 9, 9, 9, 8, 8, 8, 4], total: 64, resolvedRole: 'Hustler', reliability: 'Cảnh báo Liêm chính', reliabilityLevel: 'danger', reliabilityNote: 'Mâu thuẫn câu đảo chiều & chọn phương án điền khống số liệu ở câu tình huống 2.' }
+        { id: 'KN-1011', name: 'Lê Hoàng Minh (Mẫu)', code: 'SV01', className: '05', hours: 8, scores: [9, 8, 7, 5, 7, 8, 4, 8], total: 56, resolvedRole: 'Hustler', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Các câu thuận và câu đảo chiều nhất quán tự nhiên.' },
+        { id: 'KN-1012', name: 'Trần Gia Bảo (Mẫu)', code: 'SV02', className: '05', hours: 8, scores: [4, 5, 6, 8, 7, 5, 9, 7], total: 51, resolvedRole: 'Hacker', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Thể hiện rõ xu hướng xây sản phẩm MVP và tự kiểm chứng AI.' },
+        { id: 'KN-1013', name: 'Phạm Thảo Vy (Mẫu)', code: 'SV03', className: '05', hours: 7, scores: [6, 9, 5, 4, 6, 7, 6, 9], total: 52, resolvedRole: 'Hipster', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Nổi trội thấu cảm người dùng và bản lĩnh kỷ luật.' },
+        { id: 'KN-1014', name: 'Đỗ Quốc Khánh (Mẫu)', code: 'SV04', className: '05', hours: 7, scores: [7, 7, 9, 8, 8, 6, 5, 7], total: 57, resolvedRole: 'Hustler', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Cân bằng tốt Tài chính & Kế toán chi phí.' },
+        { id: 'KN-1015', name: 'Vũ Đức Anh (Mẫu)', code: 'SV05', className: '06', hours: 8, scores: [5, 4, 5, 6, 7, 5, 9, 8], total: 49, resolvedRole: 'Hacker', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Mạnh về giải pháp kỹ thuật và tổ chức thực thi.' },
+        { id: 'KN-1016', name: 'Ngô Lan Phương (Mẫu)', code: 'SV06', className: '06', hours: 7, scores: [6, 8, 5, 6, 7, 8, 5, 8], total: 53, resolvedRole: 'Hipster', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Tốt ở nghiên cứu khách hàng và gắn kết nhóm.' },
+        { id: 'KN-1017', name: 'Hoàng Tuấn Kiệt (Mẫu)', code: 'SV07', className: '06', hours: 3, scores: [8, 7, 4, 4, 5, 6, 6, 5], total: 45, resolvedRole: 'Hustler', reliability: 'Cần hỗ trợ nhóm', reliabilityLevel: 'warn', reliabilityNote: 'Cam kết thời gian thấp (3h/tuần) & có xu hướng cả nể — cần khóa Cliff A1.' },
+        { id: 'KN-1018', name: 'Bùi Hải Đăng (Mẫu)', code: 'SV08', className: '06', hours: 7, scores: [9, 9, 9, 9, 8, 8, 8, 4], total: 64, resolvedRole: 'Hustler', reliability: 'Cảnh báo Liêm chính', reliabilityLevel: 'danger', reliabilityNote: 'Mâu thuẫn câu đảo chiều & chọn phương án điền khống số liệu ở câu tình huống 2.' }
       ];
       store.submissions = demos.map(d => ({
-        receiptId: d.id, name: d.name, code: d.code, submittedAt: 'Mẫu lớp học',
+        receiptId: d.id, name: d.name, code: d.code, className: d.className, submittedAt: 'Mẫu lớp học',
         token: encodeToken({ ...d, submittedAt: 'Mẫu lớp học' })
       }));
       saveStore();
       updateSavedCounter();
       renderInstructorClass();
       revealStudent('KN-1011');
-      showToast('Đã nạp 8 hồ sơ sinh viên mẫu!');
+      showToast('Đã nạp 8 hồ sơ mẫu (4 SV Lớp 05 + 4 SV Lớp 06)!');
     });
 
     // Export CSV (UTF-8 BOM for Excel Vietnamese!) & Print
     document.getElementById('btn-export-csv').addEventListener('click', () => {
-      const decoded = getDecodedSubmissions();
+      const decoded = getDecodedSubmissions(true);
       if (!decoded.length) { showToast('Chưa có dữ liệu lớp để xuất.'); return; }
-      const header = ['Ma_Phieu', 'Ho_Ten', 'Ma_SV', 'Vai_Tro_HHH', 'Tong_Diem_80', 'Gio_Tuan', 'Tin_Cay', ...AXES.map(a => a.short)];
+      const header = ['Ma_Phieu', 'Lop', 'Ho_Ten', 'Ma_SV', 'Vai_Tro_HHH', 'Tong_Diem_80', 'Gio_Tuan', 'Tin_Cay', ...AXES.map(a => a.short)];
       const rows = decoded.map(m => [
-        m.id, `"${m.name.replace(/"/g, '""')}"`, m.code, m.resolvedRole, m.total, m.hours, `"${m.reliability}"`, ...m.scores
+        m.id, `Lop ${m.className || '05'}`, `"${m.name.replace(/"/g, '""')}"`, m.code, m.resolvedRole, m.total, m.hours, `"${m.reliability}"`, ...m.scores
       ].join(','));
+      const fVal = document.getElementById('inst-class-filter').value;
+      const suffix = (fVal && fVal !== 'ALL') ? `_Lop_${fVal}` : '';
       const csv = '\uFEFF' + header.join(',') + '\n' + rows.join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'Ket_qua_Khao_sat_Lop_Buoi2.csv';
+      const a = document.createElement('a'); a.href = url; a.download = `Ket_qua_Khao_sat${suffix}_Buoi2.csv`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       showToast('Đã xuất tệp CSV Excel!');
     });
