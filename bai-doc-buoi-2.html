@@ -655,11 +655,7 @@
 
       <!-- Part 5A: Quick Knowledge MCQ -->
       <h3 style="margin:0 0 10px; font-size:16px; color:#0f254c;">Phần A — Trắc nghiệm nhanh Kiến thức (5 câu)</h3>
-      <div id="mcq-list"></div>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:22px;">
-        <button class="btn btn-primary" id="btn-check-mcq" type="button">Kiểm tra Đáp án Trắc nghiệm</button>
-        <span id="mcq-score-badge" class="sec-badge b-teal" style="display:none; font-size:13px; padding:6px 12px;"></span>
-      </div>
+      <div id="mcq-list" style="margin-bottom:18px;"></div>
 
       <hr style="border:none; border-top:2px solid #f1f5f9; margin:18px 0;" />
 
@@ -742,9 +738,7 @@
       {
         id: 'm1',
         q: '1. Theo nghiên cứu của GS. Noam Wasserman (HBS), khoảng bao nhiêu % startup thất bại xuất phát từ mâu thuẫn nội bộ & đồng sáng lập?',
-        opts: ['25%', '42%', '65%', '85%'],
-        ans: 2,
-        exp: 'Đúng! 65% startup thất bại vì mâu thuẫn giữa các thành viên sáng lập.'
+        opts: ['25%', '42%', '65%', '85%']
       },
       {
         id: 'm2',
@@ -754,9 +748,7 @@
           'Thiết kế trải nghiệm khách hàng, bao bì và kể chuyện thương hiệu',
           'Kỹ thuật, dựng mẫu thử (MVP), bảng tính và kiểm chứng dữ liệu',
           'Quản lý quỹ lớp và giữ hóa đơn thu chi'
-        ],
-        ans: 2,
-        exp: 'Đúng! Hacker biến ý tưởng thành sản phẩm chạy thử (MVP) và vận hành kỹ thuật/dữ liệu.'
+        ]
       },
       {
         id: 'm3',
@@ -766,9 +758,7 @@
           'Tìm ra 5 người có điểm giống hệt nhau để lập 1 nhóm',
           'Nhận diện thế mạnh & vùng trũng của mỗi người để ghép đội bù trừ lẫn nhau',
           'Chứng minh người khởi nghiệp phải đạt 80/80 ở mọi kỹ năng'
-        ],
-        ans: 2,
-        exp: 'Đúng! Không ai hoàn hảo cả 8 trục; biết điểm mạnh/yếu giúp ghép nhóm H–H–H cân bằng.'
+        ]
       },
       {
         id: 'm4',
@@ -778,9 +768,7 @@
           'Yêu cầu thành viên chứng minh cam kết thực qua chặng đầu (A1) mới được ghi nhận quyền lợi',
           'Cho phép thành viên nghỉ họp tùy ý mà vẫn giữ nguyên vai trò',
           'Chỉ áp dụng cho nhóm trưởng'
-        ],
-        ans: 1,
-        exp: 'Đúng! Cliff giúp ngăn chặn tình trạng "ôm quyền lợi rồi bỏ cuộc sớm" (Case 33,3%).'
+        ]
       },
       {
         id: 'm5',
@@ -790,16 +778,13 @@
           'Dùng AI gợi ý khung câu hỏi rồi tự kiểm chứng lại nguồn số liệu gốc',
           'Dùng AI sinh thêm 11 phiếu khảo sát giả cho đủ chỉ tiêu 30 phiếu đúng hạn',
           'Báo cáo trung thực cỡ mẫu đã thu thập thực tế kèm kế hoạch khảo sát bù'
-        ],
-        ans: 2,
-        exp: 'Đúng! Bịa đặt dữ liệu khảo sát vi phạm nghiêm trọng tính trung thực (bài học Theranos).'
+        ]
       }
     ];
 
-    let lastMcqScore = null;
-
     function renderMcq() {
       const wrap = document.getElementById('mcq-list');
+      const letters = ['A', 'B', 'C', 'D'];
       wrap.innerHTML = MCQ_BANK.map(item => `
         <div class="mcq-item" id="card-${item.id}">
           <div class="mcq-q">${item.q}</div>
@@ -807,42 +792,16 @@
             ${item.opts.map((opt, idx) => `
               <label class="mcq-opt">
                 <input type="radio" name="${item.id}" value="${idx}" />
-                <span>${opt}</span>
+                <span><strong>${letters[idx]}.</strong> ${opt}</span>
               </label>
             `).join('')}
           </div>
-          <div class="mcq-fb" id="fb-${item.id}"></div>
         </div>
       `).join('');
-    }
-
-    document.getElementById('btn-check-mcq').addEventListener('click', () => {
-      let correct = 0;
-      let answered = 0;
-      MCQ_BANK.forEach(item => {
-        const chosen = document.querySelector(`input[name="${item.id}"]:checked`);
-        const fb = document.getElementById('fb-' + item.id);
-        if (!chosen) {
-          fb.className = 'mcq-fb bad';
-          fb.textContent = 'Bạn chưa chọn đáp án cho câu này.';
-          return;
-        }
-        answered++;
-        if (Number(chosen.value) === item.ans) {
-          correct++;
-          fb.className = 'mcq-fb ok';
-          fb.textContent = item.exp;
-        } else {
-          fb.className = 'mcq-fb bad';
-          fb.textContent = 'Chưa chính xác — hãy xem lại mục tương ứng trong bài đọc.';
-        }
+      wrap.querySelectorAll('input[type="radio"]').forEach(r => {
+        r.addEventListener('change', saveDraft);
       });
-      lastMcqScore = `${correct}/${MCQ_BANK.length}`;
-      const badge = document.getElementById('mcq-score-badge');
-      badge.style.display = 'inline-block';
-      badge.textContent = `Kết quả Trắc nghiệm nhanh: ${correct}/${MCQ_BANK.length} câu đúng`;
-      showToast(`Đã chấm Trắc nghiệm nhanh: ${correct}/${MCQ_BANK.length} câu đúng!`);
-    });
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -862,8 +821,13 @@
         name: document.getElementById('st-name').value,
         code: document.getElementById('st-code').value,
         cls: document.getElementById('st-class').value,
+        mcq: {},
         answers: {}
       };
+      MCQ_BANK.forEach(item => {
+        const chosen = document.querySelector(`input[name="${item.id}"]:checked`);
+        if (chosen) data.mcq[item.id] = chosen.value;
+      });
       document.querySelectorAll('textarea.essay-input').forEach(ta => {
         data.answers[ta.dataset.qid] = ta.value;
       });
@@ -878,6 +842,12 @@
         if (data.name) document.getElementById('st-name').value = data.name;
         if (data.code) document.getElementById('st-code').value = data.code;
         if (data.cls) document.getElementById('st-class').value = data.cls;
+        if (data.mcq) {
+          Object.entries(data.mcq).forEach(([k, val]) => {
+            const r = document.querySelector(`input[name="${k}"][value="${val}"]`);
+            if (r) r.checked = true;
+          });
+        }
         if (data.answers) {
           document.querySelectorAll('textarea.essay-input').forEach(ta => {
             const v = data.answers[ta.dataset.qid] || '';
@@ -906,6 +876,13 @@
       const name = document.getElementById('st-name').value.trim() || '(Chưa nhập tên)';
       const code = document.getElementById('st-code').value.trim() || '(Chưa nhập MSSV)';
       const cls = document.getElementById('st-class').value || '05';
+      const letters = ['A', 'B', 'C', 'D'];
+      const mcqLines = MCQ_BANK.map((item, idx) => {
+        const chosen = document.querySelector(`input[name="${item.id}"]:checked`);
+        if (!chosen) return `- Câu ${idx + 1}: (Chưa chọn)`;
+        const optIdx = Number(chosen.value);
+        return `- Câu ${idx + 1}: ${letters[optIdx]}. ${item.opts[optIdx]}`;
+      });
       const questions = [
         'Câu 1 (Tự định vị H-H-H & 8 trục)',
         'Câu 2 (Xử lý Case 33,3% trong Team Charter)',
@@ -915,9 +892,11 @@
       const lines = [
         'PHIẾU CHUẨN BỊ TRƯỚC BUỔI 2 — MỤC 1.2',
         `Sinh viên: ${name} | MSSV: ${code} | Lớp: ${cls}`,
-        `Trắc nghiệm nhanh kiến thức: ${lastMcqScore || 'Chưa bấm kiểm tra'}`,
         '==================================================',
-        ''
+        'PHẦN A — TRẮC NGHIỆM KIẾN THỨC:',
+        ...mcqLines,
+        '',
+        'PHẦN B — TỰ LUẬN TRẢ LỜI NGẮN:'
       ];
       document.querySelectorAll('textarea.essay-input').forEach((ta, i) => {
         lines.push(`${questions[i]}:`);
