@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài đọc &amp; Chuẩn bị trước Buổi 2: Nhóm Sáng lập &amp; Đạo đức Kinh doanh</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--foreground, #0f172a);
+      background: var(--background, #f3f6fb);
+    }
+    a { color: #0f766e; font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f254c 0%, #163a6e 60%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 30px 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(15, 37, 76, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #99f6e4;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3.2vw, 31px);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0 0 18px;
+      color: #e0f2fe;
+      max-width: 760px;
+      font-size: 14.5px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-cta {
+      background: #f59e0b;
+      color: #0f172a;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .btn-cta:hover { background: #fbbf24; }
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-primary { background: #0d9488; color: #ffffff; }
+    .btn-primary:hover { background: #0f766e; }
+    .btn-navy { background: #0f254c; color: #ffffff; }
+    .btn-navy:hover { background: #1e3a8a; }
+    .btn-soft {
+      background: var(--content, #f1f5f9);
+      border-color: var(--border, #cbd5e1);
+      color: var(--foreground, #0f172a);
+    }
+
+    /* Sticky TOC */
+    .toc-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      background: var(--card, rgba(255, 255, 255, 0.95));
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--card-border, #dbe3ee);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .toc-links a {
+      font-size: 12.5px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      color: var(--foreground, #334155);
+      background: var(--content, #f1f5f9);
+      font-weight: 700;
+    }
+    .toc-links a:hover {
+      background: #ccfbf1;
+      color: #0f766e;
+      text-decoration: none;
+    }
+    .read-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f766e;
+      background: #ccfbf1;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Cards & Sections */
+    .section-card {
+      background: var(--card, #ffffff);
+      border: 1px solid var(--card-border, #e2e8f0);
+      border-radius: 14px;
+      padding: 24px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .sec-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .b-navy { background: #e0e7ff; color: #1e3a8a; }
+    .b-teal { background: #ccfbf1; color: #0f766e; }
+    .b-amber { background: #fef3c7; color: #b45309; }
+    .b-coral { background: #fee2e2; color: #b91c1c; }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--foreground, #0f254c);
+      font-weight: 800;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .callout {
+      border-left: 4px solid #0d9488;
+      background: #f0fdfa;
+      padding: 13px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    .callout-warn {
+      border-left-color: #d97706;
+      background: #fffbeb;
+    }
+    .callout-danger {
+      border-left-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .mini-card {
+      background: var(--content, #f8fafc);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .mini-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: #0f254c;
+    }
+    .mini-card p, .mini-card ul {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted-foreground, #334155);
+    }
+    .mini-card ul { padding-left: 18px; }
+    .mini-card li { margin-bottom: 4px; }
+
+    .svg-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .svg-cap {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    /* Essay Check-in */
+    .essay-item {
+      border: 1px solid var(--border, #cbd5e1);
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border-left: 5px solid #0f254c;
+    }
+    .essay-q {
+      font-weight: 700;
+      color: #0f254c;
+      margin-bottom: 8px;
+      font-size: 14.5px;
+    }
+    .essay-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #64748b;
+    }
+    textarea.essay-input {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      resize: vertical;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    textarea.essay-input:focus {
+      outline: 2px solid #0d9488;
+      background: #ffffff;
+      border-color: #0d9488;
+    }
+    .hint-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f0fdfa;
+      border: 1px dashed #0d9488;
+      font-size: 13px;
+      color: #134e4a;
+      display: none;
+    }
+    .hint-box.open { display: block; }
+
+    .student-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+    .student-bar label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .student-bar input, .student-bar select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+
+    /* Survey Banner */
+    .survey-banner {
+      background: linear-gradient(135deg, #0d9488 0%, #0f254c 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 24px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.22);
+    }
+    .survey-banner h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: #ffffff;
+    }
+    .survey-banner p {
+      margin: 0;
+      color: #ccfbf1;
+      font-size: 14px;
+      max-width: 600px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f254c;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-kicker">Tài liệu Chuẩn bị Trước khi lên lớp • Buổi 02 (Mục 1.2)</div>
+      <h1>Người Khởi nghiệp, Nhóm Sáng lập &amp; Đạo đức Kinh doanh</h1>
+      <p>
+        Đọc nhanh trong <strong>10 phút</strong> để nắm trọn bức tranh vì sao 65% startup gục ngã từ mâu thuẫn nội bộ, cách định vị bộ ba <strong>Hustler – Hacker – Hipster</strong>, và hoàn thành <strong>4 câu tự luận ngắn</strong> + <strong>Phiếu khảo sát Google Form</strong> trước khi vào giờ thực hành chia nhóm trên lớp.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfWlphHYEmz2rDIoOi-tFDbIGHTTLU1qgE7De7HyeUU-67m3w/viewform" target="_blank" rel="noopener noreferrer">
+          Mở Google Form Khảo sát Nhóm (28 câu) &rarr;
+        </a>
+        <a class="btn btn-ghost-light" href="#tu-luan">
+          Làm 4 Câu Tự luận Ngắn &darr;
+        </a>
+      </div>
+    </header>
+
+    <!-- Sticky TOC -->
+    <nav class="toc-bar" aria-label="Mục lục bài đọc">
+      <div class="toc-links">
+        <a href="#sec-story">1. Nghịch lý 65%</a>
+        <a href="#sec-profile">2. Tố chất &amp; 80 điểm</a>
+        <a href="#sec-hhh">3. Bộ ba H–H–H &amp; Vesting</a>
+        <a href="#sec-ethics">4. Đạo đức &amp; Dữ liệu</a>
+        <a href="#tu-luan">5. Tự luận ngắn &amp; Khảo sát</a>
+      </div>
+      <span class="read-time">Đọc trước Buổi 2</span>
+    </nav>
+
+    <!-- Section 1: Story 65% -->
+    <section id="sec-story" class="section-card">
+      <div class="sec-head">
+        <h2>1. Nghịch lý 65%: Vì sao nhiều nhóm tan rã dù ý tưởng rất hay?</h2>
+        <span class="sec-badge b-coral">Tình huống dẫn nhập</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p>
+            Khi bắt đầu môn học dự án, phần lớn sinh viên dồn toàn bộ tâm sức để nghĩ ra một ý tưởng thật "ngầu". Thế nhưng nghiên cứu kéo dài 10 năm trên hơn 10.000 nhà sáng lập của <strong>GS. Noam Wasserman</strong> (Harvard Business School) chỉ ra một sự thật bất ngờ: <strong>65% startup thất bại không phải do hết tiền hay sản phẩm kém, mà do mâu thuẫn giữa các thành viên sáng lập</strong>
+            (<a href="https://www.library.hbs.edu/working-knowledge/how-to-sink-a-startup" target="_blank" rel="noopener noreferrer">HBS Working Knowledge</a>).
+          </p>
+          <div class="callout callout-warn">
+            <strong>Case "33,3% ở quán trà sữa":</strong> Ba người bạn thân lập nhóm làm dự án và chia đều mỗi người 33,3% công sức/quyền lợi vì "tình bạn là chính". Đến tuần thứ 6, một bạn bận việc riêng gần như biến mất, hai bạn còn lại phải gánh toàn bộ việc nhưng không có cơ chế xử lý vì mọi thứ chỉ hứa miệng.
+          </div>
+          <p style="margin-bottom:0;">
+            Đó là lý do trước khi tìm ý tưởng triệu đô, <strong>Buổi 2</strong> yêu cầu bạn nhìn thẳng vào 3 câu hỏi: <em>Mình có tố chất gì? Nhóm mình cần ai bù khuyết? Và làm sao khóa chặt kỷ luật ngay từ ngày đầu?</em>
+          </p>
+        </div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 380 230" width="100%" role="img" aria-label="Biểu đồ 65% startup thất bại do mâu thuẫn nhóm">
+            <text x="190" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f254c">Nguyên nhân thất bại từ nội bộ Startup (Wasserman)</text>
+            <!-- Bar 1 -->
+            <text x="20" y="64" font-size="12.5" font-weight="700" fill="#0f172a">Mâu thuẫn nội bộ &amp; đồng sáng lập</text>
+            <rect x="20" y="74" width="300" height="30" rx="6" fill="#f1f5f9" />
+            <rect x="20" y="74" width="195" height="30" rx="6" fill="#dc2626" />
+            <text x="223" y="94" font-size="13" font-weight="800" fill="#dc2626">65%</text>
+            <!-- Bar 2 -->
+            <text x="20" y="132" font-size="12.5" font-weight="700" fill="#0f172a">Thị trường, sản phẩm &amp; yếu tố khác</text>
+            <rect x="20" y="142" width="300" height="30" rx="6" fill="#f1f5f9" />
+            <rect x="20" y="142" width="105" height="30" rx="6" fill="#0d9488" />
+            <text x="133" y="162" font-size="13" font-weight="800" fill="#0f766e">35%</text>
+            <!-- Footer note -->
+            <rect x="20" y="188" width="340" height="28" rx="6" fill="#fef2f2" stroke="#fecaca" />
+            <text x="190" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Bài học: Chọn đúng người + Thỏa thuận rõ = Sống sót qua Giai đoạn 1</text>
+          </svg>
+          <div class="svg-cap">Nguồn số liệu: Noam Wasserman, HBS (<a href="https://www.entrepreneur.com/leadership/harvard-business-school-professor-says-65-of-startups-fail/370367" target="_blank" rel="noopener noreferrer">Entrepreneur</a>).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Mục 1.2.1 -->
+    <section id="sec-profile" class="section-card">
+      <div class="sec-head">
+        <h2>2. Đặc trưng nghề kinh doanh &amp; Tự đánh giá 80 điểm (Mục 1.2.1)</h2>
+        <span class="sec-badge b-navy">Bảng 1.3 • 8 Trục năng lực</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p>
+            Khởi nghiệp không phải là "làm sếp cho oai", mà là bước vào một môi trường <strong>bất định cao</strong>: nguồn lực hạn hẹp, đa nhiệm nhiều vai trò và liên tục bị thị trường từ chối trước khi tìm thấy sản phẩm phù hợp.
+          </p>
+          <div class="grid-2" style="gap:10px;">
+            <div class="mini-card">
+              <h3>4 Tố chất cốt lõi</h3>
+              <ul>
+                <li><strong>Chủ động hành động:</strong> Dám thử nghiệm nhỏ thay vì chờ hoàn hảo.</li>
+                <li><strong>Chịu rủi ro có tính toán:</strong> Đo lường chi phí – giới hạn mất mát.</li>
+                <li><strong>Bền bỉ trước từ chối:</strong> Sửa sai nhanh từ phản hồi khách hàng.</li>
+                <li><strong>Liêm chính:</strong> Tôn trọng sự thật thị trường.</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h3>Thang 80 điểm (Bảng 1.3)</h3>
+              <p>
+                Mỗi cá nhân tự soi mình qua <strong>8 trục kỹ năng</strong> (mỗi trục tối đa 10 điểm). Không ai đạt 80/80 — mục tiêu của khảo sát trước Buổi 2 là biết rõ <strong>đỉnh mạnh</strong> và <strong>vùng trũng</strong> của bạn để ghép đội bù trừ.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 380 250" width="100%" role="img" aria-label="Sơ đồ 8 trục năng lực Bảng 1.3">
+            <text x="190" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#0f254c">8 Trục Năng lực Cá nhân (Bảng 1.3 — Tổng 80 điểm)</text>
+            <!-- Grid rings -->
+            <polygon points="190,45 254,71 280,135 254,199 190,225 126,199 100,135 126,71" fill="none" stroke="#cbd5e1" stroke-width="1" />
+            <polygon points="190,81 228,97 244,135 228,173 190,189 152,173 136,135 152,97" fill="none" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2" />
+            <!-- Axes -->
+            <line x1="190" y1="135" x2="190" y2="45" stroke="#e2e8f0" />
+            <line x1="190" y1="135" x2="254" y2="71" stroke="#e2e8f0" />
+            <line x1="190" y1="135" x2="280" y2="135" stroke="#e2e8f0" />
+            <line x1="190" y1="135" x2="254" y2="199" stroke="#e2e8f0" />
+            <line x1="190" y1="135" x2="190" y2="225" stroke="#e2e8f0" />
+            <line x1="190" y1="135" x2="126" y2="199" stroke="#e2e8f0" />
+            <line x1="190" y1="135" x2="100" y2="135" stroke="#e2e8f0" />
+            <line x1="190" y1="135" x2="126" y2="71" stroke="#e2e8f0" />
+            <!-- Sample balanced polygon -->
+            <polygon points="190,58 242,83 250,135 228,173 190,206 142,183 114,135 140,85" fill="rgba(13, 148, 136, 0.22)" stroke="#0d9488" stroke-width="2.2" />
+            <!-- Labels -->
+            <text x="190" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#0f254c">1. Bán hàng</text>
+            <text x="262" y="68" text-anchor="start" font-size="11" font-weight="700" fill="#0f254c">2. Marketing</text>
+            <text x="286" y="139" text-anchor="start" font-size="11" font-weight="700" fill="#0f254c">3. Tài chính</text>
+            <text x="260" y="206" text-anchor="start" font-size="11" font-weight="700" fill="#0f254c">4. Kế toán</text>
+            <text x="190" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#0f254c">5. Điều phối</text>
+            <text x="118" y="206" text-anchor="end" font-size="11" font-weight="700" fill="#0f254c">6. Lãnh đạo</text>
+            <text x="94" y="139" text-anchor="end" font-size="11" font-weight="700" fill="#0f254c">7. Công nghệ/AI</text>
+            <text x="118" y="68" text-anchor="end" font-size="11" font-weight="700" fill="#0f254c">8. Bản lĩnh</text>
+          </svg>
+          <div class="svg-cap">Khảo sát Google Form ở cuối bài sẽ tự động chấm 8 trục này cho bạn.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Mục 1.2.2 -->
+    <section id="sec-hhh" class="section-card">
+      <div class="sec-head">
+        <h2>3. Xây dựng Nhóm Sáng lập: Bộ ba H–H–H, Team Charter &amp; Vesting (Mục 1.2.2)</h2>
+        <span class="sec-badge b-teal">Cơ chế vận hành đội ngũ</span>
+      </div>
+
+      <p>
+        Một nhóm dự án mạnh gồm <strong>4–5 thành viên</strong> không phải là 5 người giống hệt nhau, mà là sự kết hợp bổ trợ của bộ ba vai trò kinh điển <strong>H–H–H</strong>:
+      </p>
+
+      <div class="grid-3" style="margin-bottom:16px;">
+        <div class="mini-card" style="border-top:4px solid #d97706;">
+          <h3>1. Hustler (Kinh doanh &amp; Dẫn dắt)</h3>
+          <p>Nắm thị trường, bán hàng, thuyết phục khách hàng, dự toán tài chính và điều phối tiến độ. <em>Ví dụ: Steve Jobs (Apple), Brian Chesky (Airbnb), Phạm Kim Hùng (<a href="https://vnexpress.net/chuyen-gia-ai-tro-thanh-ceo-base-4604380.html" target="_blank" rel="noopener noreferrer">Base.vn</a>).</em></p>
+        </div>
+        <div class="mini-card" style="border-top:4px solid #0d9488;">
+          <h3>2. Hacker (Công nghệ &amp; Giải pháp)</h3>
+          <p>Biến ý tưởng trên giấy thành sản phẩm chạy thử (MVP), bảng tính, quy trình kỹ thuật và kiểm chứng dữ liệu. <em>Ví dụ: Steve Wozniak (Apple), Nathan Blecharczyk (Airbnb).</em></p>
+        </div>
+        <div class="mini-card" style="border-top:4px solid #1e3a8a;">
+          <h3>3. Hipster (Trải nghiệm &amp; Thiết kế)</h3>
+          <p>Thấu cảm nỗi đau người dùng, thiết kế giao diện/bao bì, kể câu chuyện thương hiệu chạm cảm xúc. <em>Ví dụ: Joe Gebbia (Airbnb).</em></p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>Team Charter (Thỏa thuận nhóm) &amp; Kỷ luật</h3>
+          <ul>
+            <li><strong>Quyền quyết định:</strong> Ai là nhóm trưởng điều phối, bỏ phiếu theo đa số hay đồng thuận?</li>
+            <li><strong>Cam kết giờ/tuần:</strong> Chốt rõ số giờ tối thiểu (ví dụ 6–8h/tuần) và hạn phản hồi tin nhắn.</li>
+            <li><strong>Đánh giá chéo công bằng:</strong> Ghi nhận đóng góp thực tế theo lịch sử chỉnh sửa (Google Docs/Git/Trello), không chia đều cào bằng nếu có người "free-rider".</li>
+          </ul>
+        </div>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 380 185" width="100%" role="img" aria-label="Biểu đồ Vesting 4 năm và Cliff 1 năm">
+            <text x="190" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f254c">Nguyên tắc Vesting 4 năm &amp; Cliff 1 năm (Chống "ăn chia rồi bỏ")</text>
+            <!-- Axes -->
+            <line x1="42" y1="145" x2="350" y2="145" stroke="#64748b" stroke-width="1.5" />
+            <line x1="42" y1="35" x2="42" y2="145" stroke="#64748b" stroke-width="1.5" />
+            <!-- Cliff zone -->
+            <rect x="42" y="38" width="76" height="107" fill="rgba(220,38,38,0.08)" />
+            <line x1="118" y1="38" x2="118" y2="145" stroke="#dc2626" stroke-dasharray="4 3" stroke-width="1.5" />
+            <!-- Step / Linear Vesting line -->
+            <polyline points="42,145 118,145 118,118 195,91 272,64 345,38" fill="none" stroke="#0d9488" stroke-width="3" />
+            <circle cx="118" cy="118" r="4" fill="#dc2626" />
+            <circle cx="345" cy="38" r="4" fill="#0f254c" />
+            <!-- Text labels -->
+            <text x="80" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">Giai đoạn Cliff</text>
+            <text x="80" y="102" text-anchor="middle" font-size="10" fill="#b91c1c">(0% nếu bỏ sớm)</text>
+            <text x="118" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Mốc Cliff (A1)</text>
+            <text x="272" y="162" text-anchor="middle" font-size="10.5" fill="#475569">Giai đoạn 2</text>
+            <text x="345" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f254c">100%</text>
+            <text x="36" y="121" text-anchor="end" font-size="10" fill="#475569">25%</text>
+            <text x="36" y="42" text-anchor="end" font-size="10" fill="#475569">100%</text>
+          </svg>
+          <div class="svg-cap">Trong môn học, cột mốc <strong>Giai đoạn 1 (A1)</strong> đóng vai trò như "Cliff" kiểm chứng cam kết thật.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Mục 1.2.3 -->
+    <section id="sec-ethics" class="section-card">
+      <div class="sec-head">
+        <h2>4. Đạo đức Khởi nghiệp, Bảo vệ Dữ liệu &amp; Trách nhiệm Xã hội (Mục 1.2.3)</h2>
+        <span class="sec-badge b-amber">Ranh giới đỏ khi làm dự án</span>
+      </div>
+
+      <div class="callout callout-danger">
+        <strong>Bài học lịch sử Theranos (Elizabeth Holmes):</strong> Từng được định giá 9 tỷ USD với lời hứa "xét nghiệm y khoa chỉ từ một giọt máu", Theranos sụp đổ hoàn toàn vì ngụy tạo kết quả thử nghiệm và lừa dối nhà đầu tư lẫn bệnh nhân — kết cục Elizabeth Holmes bị kết án hơn 11 năm tù
+        (<a href="https://www.justice.gov/usao-ndca/pr/elizabeth-holmes-sentenced-more-11-years-defrauding-theranos-investors-hundreds" target="_blank" rel="noopener noreferrer">U.S. Department of Justice</a>).
+      </div>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h3>1. Trung thực Dữ liệu Khảo sát</h3>
+          <p>Tuyệt đối <strong>không điền khống phiếu</strong>, không dùng AI sinh giả 30 phản hồi khách hàng. Thiếu dữ liệu phải báo cáo trung thực cỡ mẫu thực tế và có kế hoạch khảo sát bù.</p>
+        </div>
+        <div class="mini-card">
+          <h3>2. Bảo vệ Dữ liệu Cá nhân</h3>
+          <p>Khi phỏng vấn người dùng thực tế, cần xin phép trước khi ghi âm/chụp ảnh, không thu thập dữ liệu nhạy cảm trái phép và mã hóa danh tính người trả lời (<code>KH-01</code>, <code>KH-02</code>).</p>
+        </div>
+        <div class="mini-card">
+          <h3>3. Liêm chính khi dùng AI</h3>
+          <p>AI chỉ là trợ lý gợi ý cấu trúc hoặc phản biện; sinh viên phải tự kiểm chứng số liệu gốc, chịu trách nhiệm về trích dẫn và tôn trọng sở hữu trí tuệ.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Short-Answer Pre-Class Check -->
+    <section id="tu-luan" class="section-card">
+      <div class="sec-head">
+        <h2>5. Kiểm tra Tự luận Trả lời ngắn (Chuẩn bị trước khi lên lớp Buổi 2)</h2>
+        <span class="sec-badge b-navy">Tự luận ngắn • 2–4 câu/ý</span>
+      </div>
+      <p style="margin-top:0; color:#475569; font-size:14px;">
+        Hãy viết ngắn gọn câu trả lời của riêng bạn vào 4 ô dưới đây (không cần dài dòng, chỉ cần đúng trọng tâm 2–4 câu). Bạn có thể bấm <strong>"Xem gợi ý khung tư duy"</strong> để tự đối chiếu, sau đó tải hoặc sao chép phiếu chuẩn bị mang lên lớp thảo luận.
+      </p>
+
+      <div class="student-bar">
+        <div>
+          <label for="st-name">Họ và tên sinh viên</label>
+          <input id="st-name" type="text" placeholder="VD: Nguyễn Minh An" />
+        </div>
+        <div>
+          <label for="st-code">Mã số sinh viên (MSSV)</label>
+          <input id="st-code" type="text" placeholder="VD: 221045" />
+        </div>
+        <div>
+          <label for="st-class">Lớp học phần</label>
+          <select id="st-class">
+            <option value="05" selected>Lớp 05</option>
+            <option value="06">Lớp 06</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="essay-item">
+        <div class="essay-q">Câu 1 (Tự định vị H–H–H): Trong bộ ba Hustler – Hacker – Hipster và 8 trục năng lực (Bảng 1.3), bạn thấy mình mạnh nhất ở vai trò nào và đang yếu nhất ở khía cạnh nào cần đồng đội bù đắp?</div>
+        <textarea class="essay-input" data-qid="1" placeholder="Trả lời ngắn trong 2–3 câu..."></textarea>
+        <div class="essay-meta">
+          <span class="word-count" data-wc="1">0 từ</span>
+          <button class="btn btn-soft" type="button" style="padding:5px 10px; font-size:12px;" onclick="toggleHint(1)">Xem gợi ý khung tư duy</button>
+        </div>
+        <div class="hint-box" id="hint-1">
+          <strong>Gợi ý đối chiếu:</strong> Nêu rõ 1 vai trò chính bạn tự tin nhất (VD: <em>Hacker</em> mạnh dựng mẫu thử/Excel; hoặc <em>Hustler</em> mạnh thuyết phục khách hàng) + chỉ ra 1–2 trục yếu cần đồng đội bổ trợ (VD: Kế toán chi phí hoặc Thiết kế trải nghiệm).
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="essay-item">
+        <div class="essay-q">Câu 2 (Xử lý Case 33,3%): Nếu trong nhóm có 1 thành viên thường xuyên trễ hạn và né họp nhóm nhưng vẫn muốn hưởng điểm ngang bằng, bạn sẽ đề xuất đưa quy tắc nào vào Team Charter ngay từ Buổi 2?</div>
+        <textarea class="essay-input" data-qid="2" placeholder="Trả lời ngắn trong 2–3 câu..."></textarea>
+        <div class="essay-meta">
+          <span class="word-count" data-wc="2">0 từ</span>
+          <button class="btn btn-soft" type="button" style="padding:5px 10px; font-size:12px;" onclick="toggleHint(2)">Xem gợi ý khung tư duy</button>
+        </div>
+        <div class="hint-box" id="hint-2">
+          <strong>Gợi ý đối chiếu:</strong> Nên có 3 lớp bảo vệ: (1) Cam kết giờ/tuần và hạn phản hồi rõ ràng; (2) Theo dõi đóng góp bằng lịch sử chỉnh sửa/biên bản họp; (3) Quy tắc cảnh báo 2 lần rồi điều chỉnh tỷ lệ điểm/vai trò theo mức đóng góp thực.
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="essay-item">
+        <div class="essay-q">Câu 3 (Cơ chế Vesting &amp; Cliff): Vì sao nhóm sáng lập không nên chia đứt 100% quyền lợi ngay ngày đầu tiên mà cần áp dụng mốc thử thách (Cliff)? Liên hệ với Giai đoạn 1 (A1) của môn học này.</div>
+        <textarea class="essay-input" data-qid="3" placeholder="Trả lời ngắn trong 2–3 câu..."></textarea>
+        <div class="essay-meta">
+          <span class="word-count" data-wc="3">0 từ</span>
+          <button class="btn btn-soft" type="button" style="padding:5px 10px; font-size:12px;" onclick="toggleHint(3)">Xem gợi ý khung tư duy</button>
+        </div>
+        <div class="hint-box" id="hint-3">
+          <strong>Gợi ý đối chiếu:</strong> Chia đứt ngay ngày đầu dễ dẫn đến tình trạng "ôm quyền lợi rồi bỏ cuộc giữa chừng". Mốc Cliff (tương ứng chặng <em>A1</em>) buộc mọi thành viên phải chứng minh cam kết thực qua sản phẩm/khảo sát đầu tiên mới được ghi nhận quyền lợi chính thức.
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="essay-item">
+        <div class="essay-q">Câu 4 (Đạo đức &amp; Dữ liệu): Còn 24 giờ trước hạn nộp báo cáo nhưng nhóm mới phỏng vấn được 19/30 khách hàng. Một bạn gợi ý dùng AI sinh thêm 11 phiếu cho đủ số lượng. Bạn xử lý tình huống này thế nào?</div>
+        <textarea class="essay-input" data-qid="4" placeholder="Trả lời ngắn trong 2–3 câu..."></textarea>
+        <div class="essay-meta">
+          <span class="word-count" data-wc="4">0 từ</span>
+          <button class="btn btn-soft" type="button" style="padding:5px 10px; font-size:12px;" onclick="toggleHint(4)">Xem gợi ý khung tư duy</button>
+        </div>
+        <div class="hint-box" id="hint-4">
+          <strong>Gợi ý đối chiếu:</strong> Kiên quyết từ chối việc bịa dữ liệu (bài học Theranos &amp; sai lệch quyết định sản phẩm); chia ca khảo sát nhanh thực tế trong 24h cuối bằng biểu mẫu rút gọn, hoặc báo cáo trung thực cỡ mẫu N=19 kèm kế hoạch thu thập bổ sung.
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+        <button class="btn btn-navy" id="btn-copy-essay" type="button">Sao chép Phiếu Trả lời Tự luận</button>
+        <button class="btn btn-primary" id="btn-download-essay" type="button">Tải Phiếu Chuẩn bị (.txt)</button>
+      </div>
+    </section>
+
+    <!-- Prominent Survey CTA Banner -->
+    <section class="survey-banner" aria-label="Khảo sát Google Form">
+      <div>
+        <h2>Bước cuối cùng trước khi vào lớp: Làm Khảo sát Định vị Đội hình</h2>
+        <p>
+          Hoàn thành 28 câu trắc nghiệm hành vi trên Google Form để hệ thống phân tích 8 trục năng lực (Bảng 1.3) và hỗ trợ Giảng viên ghép nhóm 5 thành viên cân bằng ngay trong Buổi 2.
+        </p>
+      </div>
+      <a class="btn btn-cta" style="font-size:14.5px; padding:12px 20px;" href="https://docs.google.com/forms/d/e/1FAIpQLSfWlphHYEmz2rDIoOi-tFDbIGHTTLU1qgE7De7HyeUU-67m3w/viewform" target="_blank" rel="noopener noreferrer">
+        Làm Khảo sát Google Form ngay &rarr;
+      </a>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DRAFT_KEY = 'kndmst_preclass_b2_essay_v1';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__tTimer);
+      window.__tTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function countWords(str) {
+      const s = String(str || '').trim();
+      return s ? s.split(/\s+/).length : 0;
+    }
+
+    window.toggleHint = function(id) {
+      const box = document.getElementById('hint-' + id);
+      if (box) box.classList.toggle('open');
+    };
+
+    function saveDraft() {
+      const data = {
+        name: document.getElementById('st-name').value,
+        code: document.getElementById('st-code').value,
+        cls: document.getElementById('st-class').value,
+        answers: {}
+      };
+      document.querySelectorAll('textarea.essay-input').forEach(ta => {
+        data.answers[ta.dataset.qid] = ta.value;
+      });
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.name) document.getElementById('st-name').value = data.name;
+        if (data.code) document.getElementById('st-code').value = data.code;
+        if (data.cls) document.getElementById('st-class').value = data.cls;
+        if (data.answers) {
+          document.querySelectorAll('textarea.essay-input').forEach(ta => {
+            const v = data.answers[ta.dataset.qid] || '';
+            ta.value = v;
+            const wc = document.querySelector(`[data-wc="${ta.dataset.qid}"]`);
+            if (wc) wc.textContent = `${countWords(v)} từ`;
+          });
+        }
+      } catch (e) {}
+    }
+
+    document.querySelectorAll('textarea.essay-input').forEach(ta => {
+      ta.addEventListener('input', () => {
+        const wc = document.querySelector(`[data-wc="${ta.dataset.qid}"]`);
+        if (wc) wc.textContent = `${countWords(ta.value)} từ`;
+        saveDraft();
+      });
+    });
+
+    ['st-name', 'st-code', 'st-class'].forEach(id => {
+      document.getElementById(id).addEventListener('input', saveDraft);
+      document.getElementById(id).addEventListener('change', saveDraft);
+    });
+
+    function buildSummaryText() {
+      const name = document.getElementById('st-name').value.trim() || '(Chưa nhập tên)';
+      const code = document.getElementById('st-code').value.trim() || '(Chưa nhập MSSV)';
+      const cls = document.getElementById('st-class').value || '05';
+      const questions = [
+        'Câu 1 (Tự định vị H-H-H & 8 trục)',
+        'Câu 2 (Xử lý Case 33,3% trong Team Charter)',
+        'Câu 3 (Cơ chế Vesting & Cliff gắn với A1)',
+        'Câu 4 (Đạo đức & Trung thực dữ liệu)'
+      ];
+      const lines = [
+        'PHIẾU CHUẨN BỊ TRƯỚC BUỔI 2 — MỤC 1.2',
+        `Sinh viên: ${name} | MSSV: ${code} | Lớp: ${cls}`,
+        '==================================================',
+        ''
+      ];
+      document.querySelectorAll('textarea.essay-input').forEach((ta, i) => {
+        lines.push(`${questions[i]}:`);
+        lines.push(ta.value.trim() || '(Chưa trả lời)');
+        lines.push('');
+      });
+      lines.push('Link Google Form Khảo sát 28 câu: https://docs.google.com/forms/d/e/1FAIpQLSfWlphHYEmz2rDIoOi-tFDbIGHTTLU1qgE7De7HyeUU-67m3w/viewform');
+      return lines.join('\n');
+    }
+
+    document.getElementById('btn-copy-essay').addEventListener('click', () => {
+      const txt = buildSummaryText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(
+          () => showToast('Đã sao chép Phiếu Trả lời Tự luận!'),
+          () => showToast('Trình duyệt chặn copy tự động, hãy dùng nút Tải Phiếu (.txt).')
+        );
+      } else {
+        showToast('Hãy dùng nút Tải Phiếu Chuẩn bị (.txt).');
+      }
+    });
+
+    document.getElementById('btn-download-essay').addEventListener('click', () => {
+      const txt = buildSummaryText();
+      const code = document.getElementById('st-code').value.trim() || 'SV';
+      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Chuan_bi_Buoi2_${code}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải tệp Phiếu Chuẩn bị Buổi 2 (.txt)!');
+    });
+
+    loadDraft();
+  </script>
+</body>
+</html>
