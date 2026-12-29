@@ -293,17 +293,44 @@
       background: #ffffff;
       border-color: #0d9488;
     }
-    .hint-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: #f0fdfa;
-      border: 1px dashed #0d9488;
-      font-size: 13px;
-      color: #134e4a;
+    .mcq-item {
+      border: 1px solid var(--border, #cbd5e1);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .mcq-q {
+      font-weight: 700;
+      color: #0f254c;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .mcq-opts {
+      display: grid;
+      gap: 6px;
+    }
+    .mcq-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+    .mcq-opt:hover { border-color: #0d9488; background: #f0fdfa; }
+    .mcq-opt input { margin-top: 3px; accent-color: #0d9488; }
+    .mcq-fb {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
       display: none;
     }
-    .hint-box.open { display: block; }
+    .mcq-fb.ok { display: block; color: #0f766e; }
+    .mcq-fb.bad { display: block; color: #b91c1c; }
 
     .student-bar {
       display: grid;
@@ -389,7 +416,7 @@
           Mở Google Form Khảo sát Nhóm (28 câu) &rarr;
         </a>
         <a class="btn btn-ghost-light" href="#tu-luan">
-          Làm 4 Câu Tự luận Ngắn &darr;
+          Làm Trắc nghiệm &amp; Tự luận Ngắn &darr;
         </a>
       </div>
     </header>
@@ -401,7 +428,7 @@
         <a href="#sec-profile">2. Tố chất &amp; 80 điểm</a>
         <a href="#sec-hhh">3. Bộ ba H–H–H &amp; Vesting</a>
         <a href="#sec-ethics">4. Đạo đức &amp; Dữ liệu</a>
-        <a href="#tu-luan">5. Tự luận ngắn &amp; Khảo sát</a>
+        <a href="#tu-luan">5. Trắc nghiệm &amp; Tự luận</a>
       </div>
       <span class="read-time">Đọc trước Buổi 2</span>
     </nav>
@@ -601,15 +628,12 @@
       </div>
     </section>
 
-    <!-- Section 5: Short-Answer Pre-Class Check -->
+    <!-- Section 5: Pre-Class Knowledge Quiz & Short-Answer Check -->
     <section id="tu-luan" class="section-card">
       <div class="sec-head">
-        <h2>5. Kiểm tra Tự luận Trả lời ngắn (Chuẩn bị trước khi lên lớp Buổi 2)</h2>
-        <span class="sec-badge b-navy">Tự luận ngắn • 2–4 câu/ý</span>
+        <h2>5. Kiểm tra Kiến thức &amp; Tự luận Ngắn (Chuẩn bị trước Buổi 2)</h2>
+        <span class="sec-badge b-navy">5 Trắc nghiệm + 4 Tự luận ngắn</span>
       </div>
-      <p style="margin-top:0; color:#475569; font-size:14px;">
-        Hãy viết ngắn gọn câu trả lời của riêng bạn vào 4 ô dưới đây (không cần dài dòng, chỉ cần đúng trọng tâm 2–4 câu). Bạn có thể bấm <strong>"Xem gợi ý khung tư duy"</strong> để tự đối chiếu, sau đó tải hoặc sao chép phiếu chuẩn bị mang lên lớp thảo luận.
-      </p>
 
       <div class="student-bar">
         <div>
@@ -629,16 +653,28 @@
         </div>
       </div>
 
+      <!-- Part 5A: Quick Knowledge MCQ -->
+      <h3 style="margin:0 0 10px; font-size:16px; color:#0f254c;">Phần A — Trắc nghiệm nhanh Kiến thức (5 câu)</h3>
+      <div id="mcq-list"></div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:22px;">
+        <button class="btn btn-primary" id="btn-check-mcq" type="button">Kiểm tra Đáp án Trắc nghiệm</button>
+        <span id="mcq-score-badge" class="sec-badge b-teal" style="display:none; font-size:13px; padding:6px 12px;"></span>
+      </div>
+
+      <hr style="border:none; border-top:2px solid #f1f5f9; margin:18px 0;" />
+
+      <!-- Part 5B: Short-Answer Essay (No hints!) -->
+      <h3 style="margin:0 0 6px; font-size:16px; color:#0f254c;">Phần B — Tự luận Trả lời ngắn (4 câu, mỗi câu 2–4 câu/ý)</h3>
+      <p style="margin:0 0 12px; color:#475569; font-size:13.5px;">
+        Sinh viên tự suy nghĩ từ bài đọc và viết ngắn gọn câu trả lời của mình vào 4 ô dưới đây.
+      </p>
+
       <!-- Q1 -->
       <div class="essay-item">
         <div class="essay-q">Câu 1 (Tự định vị H–H–H): Trong bộ ba Hustler – Hacker – Hipster và 8 trục năng lực (Bảng 1.3), bạn thấy mình mạnh nhất ở vai trò nào và đang yếu nhất ở khía cạnh nào cần đồng đội bù đắp?</div>
         <textarea class="essay-input" data-qid="1" placeholder="Trả lời ngắn trong 2–3 câu..."></textarea>
         <div class="essay-meta">
           <span class="word-count" data-wc="1">0 từ</span>
-          <button class="btn btn-soft" type="button" style="padding:5px 10px; font-size:12px;" onclick="toggleHint(1)">Xem gợi ý khung tư duy</button>
-        </div>
-        <div class="hint-box" id="hint-1">
-          <strong>Gợi ý đối chiếu:</strong> Nêu rõ 1 vai trò chính bạn tự tin nhất (VD: <em>Hacker</em> mạnh dựng mẫu thử/Excel; hoặc <em>Hustler</em> mạnh thuyết phục khách hàng) + chỉ ra 1–2 trục yếu cần đồng đội bổ trợ (VD: Kế toán chi phí hoặc Thiết kế trải nghiệm).
         </div>
       </div>
 
@@ -648,10 +684,6 @@
         <textarea class="essay-input" data-qid="2" placeholder="Trả lời ngắn trong 2–3 câu..."></textarea>
         <div class="essay-meta">
           <span class="word-count" data-wc="2">0 từ</span>
-          <button class="btn btn-soft" type="button" style="padding:5px 10px; font-size:12px;" onclick="toggleHint(2)">Xem gợi ý khung tư duy</button>
-        </div>
-        <div class="hint-box" id="hint-2">
-          <strong>Gợi ý đối chiếu:</strong> Nên có 3 lớp bảo vệ: (1) Cam kết giờ/tuần và hạn phản hồi rõ ràng; (2) Theo dõi đóng góp bằng lịch sử chỉnh sửa/biên bản họp; (3) Quy tắc cảnh báo 2 lần rồi điều chỉnh tỷ lệ điểm/vai trò theo mức đóng góp thực.
         </div>
       </div>
 
@@ -661,10 +693,6 @@
         <textarea class="essay-input" data-qid="3" placeholder="Trả lời ngắn trong 2–3 câu..."></textarea>
         <div class="essay-meta">
           <span class="word-count" data-wc="3">0 từ</span>
-          <button class="btn btn-soft" type="button" style="padding:5px 10px; font-size:12px;" onclick="toggleHint(3)">Xem gợi ý khung tư duy</button>
-        </div>
-        <div class="hint-box" id="hint-3">
-          <strong>Gợi ý đối chiếu:</strong> Chia đứt ngay ngày đầu dễ dẫn đến tình trạng "ôm quyền lợi rồi bỏ cuộc giữa chừng". Mốc Cliff (tương ứng chặng <em>A1</em>) buộc mọi thành viên phải chứng minh cam kết thực qua sản phẩm/khảo sát đầu tiên mới được ghi nhận quyền lợi chính thức.
         </div>
       </div>
 
@@ -674,14 +702,18 @@
         <textarea class="essay-input" data-qid="4" placeholder="Trả lời ngắn trong 2–3 câu..."></textarea>
         <div class="essay-meta">
           <span class="word-count" data-wc="4">0 từ</span>
-          <button class="btn btn-soft" type="button" style="padding:5px 10px; font-size:12px;" onclick="toggleHint(4)">Xem gợi ý khung tư duy</button>
-        </div>
-        <div class="hint-box" id="hint-4">
-          <strong>Gợi ý đối chiếu:</strong> Kiên quyết từ chối việc bịa dữ liệu (bài học Theranos &amp; sai lệch quyết định sản phẩm); chia ca khảo sát nhanh thực tế trong 24h cuối bằng biểu mẫu rút gọn, hoặc báo cáo trung thực cỡ mẫu N=19 kèm kế hoạch thu thập bổ sung.
         </div>
       </div>
 
-      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+      <div class="callout" style="margin-top:16px; margin-bottom:14px;">
+        <strong>Cách nộp bài lên Microsoft Teams (Không cần chép sang Word):</strong>
+        <ul style="margin:6px 0 0; padding-left:18px; font-size:13.5px;">
+          <li>Bấm <strong>Sao chép Phiếu Trả lời Tự luận</strong> &rarr; dán (<code>Ctrl + V</code>) thẳng vào ô trả lời / bài tập trên <strong>Microsoft Teams</strong>; <em>hoặc</em></li>
+          <li>Bấm <strong>Tải Phiếu Chuẩn bị (.txt)</strong> để đính kèm thẳng tệp <code>.txt</code> lên bài tập Teams.</li>
+        </ul>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
         <button class="btn btn-navy" id="btn-copy-essay" type="button">Sao chép Phiếu Trả lời Tự luận</button>
         <button class="btn btn-primary" id="btn-download-essay" type="button">Tải Phiếu Chuẩn bị (.txt)</button>
       </div>
@@ -704,7 +736,113 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const DRAFT_KEY = 'kndmst_preclass_b2_essay_v1';
+    const DRAFT_KEY = 'kndmst_preclass_b2_essay_v2';
+
+    const MCQ_BANK = [
+      {
+        id: 'm1',
+        q: '1. Theo nghiên cứu của GS. Noam Wasserman (HBS), khoảng bao nhiêu % startup thất bại xuất phát từ mâu thuẫn nội bộ & đồng sáng lập?',
+        opts: ['25%', '42%', '65%', '85%'],
+        ans: 2,
+        exp: 'Đúng! 65% startup thất bại vì mâu thuẫn giữa các thành viên sáng lập.'
+      },
+      {
+        id: 'm2',
+        q: '2. Trong bộ ba vai trò H–H–H của nhóm sáng lập, "Hacker" chịu trách nhiệm chính ở mảng nào?',
+        opts: [
+          'Kinh doanh, bán hàng và thuyết phục nhà đầu tư',
+          'Thiết kế trải nghiệm khách hàng, bao bì và kể chuyện thương hiệu',
+          'Kỹ thuật, dựng mẫu thử (MVP), bảng tính và kiểm chứng dữ liệu',
+          'Quản lý quỹ lớp và giữ hóa đơn thu chi'
+        ],
+        ans: 2,
+        exp: 'Đúng! Hacker biến ý tưởng thành sản phẩm chạy thử (MVP) và vận hành kỹ thuật/dữ liệu.'
+      },
+      {
+        id: 'm3',
+        q: '3. Mục tiêu chính của Bảng tự đánh giá 80 điểm (Bảng 1.3) trước Buổi 2 là gì?',
+        opts: [
+          'Loại bỏ những sinh viên có tổng điểm dưới 60',
+          'Tìm ra 5 người có điểm giống hệt nhau để lập 1 nhóm',
+          'Nhận diện thế mạnh & vùng trũng của mỗi người để ghép đội bù trừ lẫn nhau',
+          'Chứng minh người khởi nghiệp phải đạt 80/80 ở mọi kỹ năng'
+        ],
+        ans: 2,
+        exp: 'Đúng! Không ai hoàn hảo cả 8 trục; biết điểm mạnh/yếu giúp ghép nhóm H–H–H cân bằng.'
+      },
+      {
+        id: 'm4',
+        q: '4. Nguyên tắc Cliff (thời gian thử thách) trong cơ chế Vesting có tác dụng gì trong đồ án nhóm?',
+        opts: [
+          'Chia đều 100% điểm ngay từ buổi đầu tiên cho công bằng',
+          'Yêu cầu thành viên chứng minh cam kết thực qua chặng đầu (A1) mới được ghi nhận quyền lợi',
+          'Cho phép thành viên nghỉ họp tùy ý mà vẫn giữ nguyên vai trò',
+          'Chỉ áp dụng cho nhóm trưởng'
+        ],
+        ans: 1,
+        exp: 'Đúng! Cliff giúp ngăn chặn tình trạng "ôm quyền lợi rồi bỏ cuộc sớm" (Case 33,3%).'
+      },
+      {
+        id: 'm5',
+        q: '5. Hành vi nào sau đây VI PHẠM nguyên tắc đạo đức & bảo vệ dữ liệu khi làm dự án (Mục 1.2.3)?',
+        opts: [
+          'Xin phép khách hàng trước khi ghi âm phỏng vấn và mã hóa tên thành KH-01',
+          'Dùng AI gợi ý khung câu hỏi rồi tự kiểm chứng lại nguồn số liệu gốc',
+          'Dùng AI sinh thêm 11 phiếu khảo sát giả cho đủ chỉ tiêu 30 phiếu đúng hạn',
+          'Báo cáo trung thực cỡ mẫu đã thu thập thực tế kèm kế hoạch khảo sát bù'
+        ],
+        ans: 2,
+        exp: 'Đúng! Bịa đặt dữ liệu khảo sát vi phạm nghiêm trọng tính trung thực (bài học Theranos).'
+      }
+    ];
+
+    let lastMcqScore = null;
+
+    function renderMcq() {
+      const wrap = document.getElementById('mcq-list');
+      wrap.innerHTML = MCQ_BANK.map(item => `
+        <div class="mcq-item" id="card-${item.id}">
+          <div class="mcq-q">${item.q}</div>
+          <div class="mcq-opts">
+            ${item.opts.map((opt, idx) => `
+              <label class="mcq-opt">
+                <input type="radio" name="${item.id}" value="${idx}" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="mcq-fb" id="fb-${item.id}"></div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('btn-check-mcq').addEventListener('click', () => {
+      let correct = 0;
+      let answered = 0;
+      MCQ_BANK.forEach(item => {
+        const chosen = document.querySelector(`input[name="${item.id}"]:checked`);
+        const fb = document.getElementById('fb-' + item.id);
+        if (!chosen) {
+          fb.className = 'mcq-fb bad';
+          fb.textContent = 'Bạn chưa chọn đáp án cho câu này.';
+          return;
+        }
+        answered++;
+        if (Number(chosen.value) === item.ans) {
+          correct++;
+          fb.className = 'mcq-fb ok';
+          fb.textContent = item.exp;
+        } else {
+          fb.className = 'mcq-fb bad';
+          fb.textContent = 'Chưa chính xác — hãy xem lại mục tương ứng trong bài đọc.';
+        }
+      });
+      lastMcqScore = `${correct}/${MCQ_BANK.length}`;
+      const badge = document.getElementById('mcq-score-badge');
+      badge.style.display = 'inline-block';
+      badge.textContent = `Kết quả Trắc nghiệm nhanh: ${correct}/${MCQ_BANK.length} câu đúng`;
+      showToast(`Đã chấm Trắc nghiệm nhanh: ${correct}/${MCQ_BANK.length} câu đúng!`);
+    });
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -718,11 +856,6 @@
       const s = String(str || '').trim();
       return s ? s.split(/\s+/).length : 0;
     }
-
-    window.toggleHint = function(id) {
-      const box = document.getElementById('hint-' + id);
-      if (box) box.classList.toggle('open');
-    };
 
     function saveDraft() {
       const data = {
@@ -782,6 +915,7 @@
       const lines = [
         'PHIẾU CHUẨN BỊ TRƯỚC BUỔI 2 — MỤC 1.2',
         `Sinh viên: ${name} | MSSV: ${code} | Lớp: ${cls}`,
+        `Trắc nghiệm nhanh kiến thức: ${lastMcqScore || 'Chưa bấm kiểm tra'}`,
         '==================================================',
         ''
       ];
@@ -798,7 +932,7 @@
       const txt = buildSummaryText();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(
-          () => showToast('Đã sao chép Phiếu Trả lời Tự luận!'),
+          () => showToast('Đã sao chép! Hãy dán (Ctrl + V) thẳng vào bài tập Microsoft Teams.'),
           () => showToast('Trình duyệt chặn copy tự động, hãy dùng nút Tải Phiếu (.txt).')
         );
       } else {
@@ -818,9 +952,10 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast('Đã tải tệp Phiếu Chuẩn bị Buổi 2 (.txt)!');
+      showToast('Đã tải tệp .txt! Hãy đính kèm thẳng lên bài tập Microsoft Teams.');
     });
 
+    renderMcq();
     loadDraft();
   </script>
 </body>
