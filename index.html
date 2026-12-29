@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Khảo sát hành vi và tình huống thực tế (28 câu ngẫu nhiên, niêm phong kết quả) giúp phân tích năng lực cá nhân theo Bảng 1.3 và ghép đội hình Hustler - Hacker - Hipster." />
+  <title>Khảo sát Định vị Năng lực Cá nhân &amp; Nhóm Khởi nghiệp (Buổi 2)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
+      font-size: 14.5px; line-height: 1.58;
+      background-color: var(--background, #f4f7fb);
+      color: var(--foreground, #0f172a);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell { max-width: 1120px; margin: 0 auto; padding: 20px 16px 56px; }
+
+    /* Top Header */
+    .hero-banner {
+      background-color: #0f254c; color: #ffffff; border-radius: 14px;
+      padding: 22px 26px; margin-bottom: 18px; border-left: 6px solid #0d9488;
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px;
+      box-shadow: 0 6px 20px rgba(15, 37, 76, 0.12);
+    }
+    .hero-text { max-width: 740px; }
+    .hero-kicker {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: #5eead4; margin-bottom: 6px;
+    }
+    .hero-banner h1 {
+      margin: 0 0 8px; font-size: clamp(20px, 2.8vw, 27px);
+      line-height: 1.25; font-weight: 800; color: #ffffff;
+    }
+    .hero-sub { margin: 0; font-size: 13.8px; color: #dbeafe; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Buttons */
+    .btn {
+      appearance: none; border: 1px solid var(--border, #cbd5e1);
+      background: var(--card, #ffffff); color: var(--foreground, #0f172a);
+      font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 8px;
+      cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: var(--content, #f1f5f9); border-color: #0d9488; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: #0d9488; border-color: #0d9488; color: #ffffff; }
+    .btn-primary:hover { background: #0f766e; border-color: #0f766e; }
+    .btn-navy { background: #0f254c; border-color: #0f254c; color: #ffffff; }
+    .btn-navy:hover { background: #1e3a8a; }
+    .btn-amber { background: #b45309; border-color: #b45309; color: #ffffff; }
+    .btn-amber:hover { background: #92400e; }
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff; font-size: 12.5px; padding: 7px 12px;
+    }
+    .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.22); border-color: #5eead4; }
+    .btn-danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    .btn-danger:hover { background: #fee2e2; }
+
+    /* Cards & Panels */
+    .surface-card {
+      background: var(--card, #ffffff);
+      border: 1px solid var(--card-border, #e2e8f0);
+      border-radius: 12px; padding: 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--card-border, #e2e8f0);
+    }
+    .card-title { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--foreground, #0f254c); }
+
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      padding: 3px 10px; border-radius: 6px; white-space: nowrap;
+    }
+    .badge-navy { background: #e0e7ff; color: #1e3a8a; }
+    .badge-teal { background: #ccfbf1; color: #0f766e; }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-coral { background: #fee2e2; color: #b91c1c; }
+
+    /* Student Form */
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12.5px; font-weight: 700; color: var(--muted-foreground, #475569); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 12px; font-size: 14px; font-family: inherit;
+      color: var(--foreground, #0f172a); background: var(--content, #f8fafc);
+      border: 1px solid var(--border, #cbd5e1); border-radius: 8px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: #0d9488; background: var(--card, #ffffff);
+    }
+
+    /* Progress Bar */
+    .progress-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 700; margin-bottom: 6px;
+      color: var(--foreground, #0f254c);
+    }
+    .bar-track {
+      width: 100%; height: 10px; background: var(--content, #e2e8f0);
+      border-radius: 99px; overflow: hidden;
+    }
+    .bar-fill { height: 100%; background: #0d9488; transition: width 0.25s ease; }
+
+    /* Question Items */
+    .q-list { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+    .q-item {
+      padding: 16px 18px; border-radius: 10px;
+      border: 1px solid var(--card-border, #e2e8f0);
+      background: var(--content, #f8fafc);
+      transition: border-color 0.15s ease;
+    }
+    .q-item.missing { border-color: #dc2626; background: #fef2f2; }
+    .q-num {
+      font-size: 12px; font-weight: 800; color: #0d9488;
+      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px;
+    }
+    .q-text {
+      font-size: 14.5px; font-weight: 600; color: var(--foreground, #0f172a);
+      margin-bottom: 12px; line-height: 1.5;
+    }
+
+    /* 5-point Likert Buttons */
+    .likert-row {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px;
+    }
+    @media (max-width: 680px) {
+      .likert-row { grid-template-columns: 1fr; }
+    }
+    .likert-opt {
+      appearance: none; text-align: center; padding: 8px 6px; border-radius: 8px;
+      border: 1px solid var(--border, #cbd5e1); background: var(--card, #ffffff);
+      color: var(--foreground, #0f172a); cursor: pointer; font-family: inherit;
+      font-size: 12.5px; font-weight: 600; line-height: 1.3;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .likert-opt:hover { border-color: #0d9488; }
+    .likert-opt.selected {
+      background: #0f254c; border-color: #0f254c; color: #ffffff;
+    }
+
+    /* Situational Options (A-D) */
+    .sjt-col { display: flex; flex-direction: column; gap: 7px; }
+    .sjt-opt {
+      appearance: none; text-align: left; padding: 10px 13px; border-radius: 8px;
+      border: 1px solid var(--border, #cbd5e1); background: var(--card, #ffffff);
+      color: var(--foreground, #0f172a); cursor: pointer; font-family: inherit;
+      font-size: 13.5px; line-height: 1.45; display: flex; align-items: flex-start; gap: 10px;
+    }
+    .sjt-opt:hover { border-color: #0d9488; }
+    .sjt-opt.selected {
+      background: #0f254c; border-color: #0f254c; color: #ffffff; font-weight: 600;
+    }
+    .sjt-letter {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 22px; border-radius: 5px;
+      background: var(--content, #e2e8f0); color: #0f254c;
+      font-size: 12px; font-weight: 800; margin-top: 1px;
+    }
+    .sjt-opt.selected .sjt-letter { background: #0d9488; color: #ffffff; }
+
+    /* Sealed Screen */
+    .seal-box {
+      padding: 20px; border-radius: 12px; background: #f0fdfa;
+      border: 2px solid #0d9488; color: #0f172a; margin-bottom: 16px;
+    }
+    .token-box {
+      width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; padding: 10px 12px; border-radius: 8px;
+      background: var(--content, #f1f5f9); border: 1px solid var(--border, #cbd5e1);
+      color: var(--foreground, #0f172a); word-break: break-all; margin: 10px 0;
+    }
+
+    /* Instructor Dashboard */
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 16px; padding: 10px 14px; border-radius: 12px;
+      background: var(--card, #ffffff); border: 1px solid var(--card-border, #e2e8f0);
+    }
+    .tab-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      appearance: none; border: 1px solid var(--border, #cbd5e1);
+      background: var(--content, #f1f5f9); color: var(--foreground, #0f172a);
+      font-size: 13px; font-weight: 700; padding: 8px 13px; border-radius: 8px; cursor: pointer;
+    }
+    .tab-btn.active { background: #0f254c; color: #ffffff; border-color: #0f254c; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .diag-item {
+      padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 13.5px;
+      border-left: 4px solid #0d9488; background: var(--content, #f8fafc);
+    }
+    .diag-item.ok { border-left-color: #15803d; background: #f0fdf4; color: #14532d; }
+    .diag-item.warn { border-left-color: #d97706; background: #fffbeb; color: #78350f; }
+    .diag-item.danger { border-left-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
+
+    .table-scroll { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { background: #0f254c; color: #ffffff; text-align: left; padding: 9px 10px; white-space: nowrap; font-size: 12.5px; }
+    td { padding: 9px 10px; border-bottom: 1px solid var(--card-border, #e2e8f0); vertical-align: middle; }
+    tr:nth-child(even) td { background: var(--content, #f8fafc); }
+
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .team-card {
+      padding: 16px; border-radius: 10px; border: 1px solid var(--card-border, #e2e8f0);
+      border-top: 4px solid #0d9488; background: var(--card, #ffffff);
+    }
+
+    .radar-wrap { width: 100%; display: flex; justify-content: center; overflow-x: auto; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 440px; border-radius: 14px; padding: 22px;
+      background: var(--card, #ffffff); border: 1px solid var(--card-border, #e2e8f0);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #0f254c; color: #ffffff;
+      padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 300;
+    }
+    .toast.show { opacity: 1; }
+
+    .hidden { display: none !important; }
+
+    .footer-note {
+      margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--card-border, #e2e8f0);
+      font-size: 12.5px; color: var(--muted-foreground, #475569);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+
+    @media print {
+      body { background: #ffffff; color: #000000; }
+      .no-print, .modal-backdrop, .toast, .toolbar { display: none !important; }
+      .surface-card, .team-card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+      .hero-banner { background: #0f254c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-banner">
+      <div class="hero-text">
+        <div class="hero-kicker">Học phần Dự án: Khởi nghiệp ĐMST &amp; Luật SHTT &bull; Buổi 2 (Mục 1.2)</div>
+        <h1>Khảo sát Hành vi &amp; Tình huống Thực tế Khởi sự Dự án</h1>
+        <p class="hero-sub" id="hero-subtitle">
+          Bộ câu hỏi 28 tình huống hành vi được xáo trộn ngẫu nhiên cho từng sinh viên. Không có đáp án đúng hay sai — hệ thống niêm phong kết quả để Giảng viên giải mã, ghép đội hình và công bố trên lớp.
+        </p>
+      </div>
+      <div class="hero-actions no-print" id="header-actions">
+        <button class="btn btn-ghost-dark" id="btn-open-instructor" type="button">Cổng Giảng viên (Mở khóa công bố)</button>
+        <button class="btn btn-ghost-dark hidden" id="btn-exit-instructor" type="button">Quay lại Giao diện Sinh viên</button>
+      </div>
+    </header>
+
+    <!-- ===================== VIEW 1: STUDENT BLIND SURVEY ===================== -->
+    <main id="student-view">
+      <!-- Step 0: Welcome & Intake -->
+      <section id="step-intro" class="surface-card">
+        <div class="card-header">
+          <h2 class="card-title">Bước 1: Thông tin Khảo sát viên &amp; Nguyên tắc Thực hiện</h2>
+          <span class="badge badge-teal">28 câu hỏi ngẫu nhiên &bull; ~5 phút</span>
+        </div>
+
+        <div class="diag-item" style="margin-bottom:16px;">
+          <strong>Lưu ý để kết quả phản ánh chính xác nhất con người bạn:</strong>
+          Thứ tự toàn bộ 28 phát biểu và lựa chọn tình huống được hệ thống <strong>xáo trộn ngẫu nhiên</strong>, không hiển thị nhóm kỹ năng hay điểm số trong khi làm. Trả lời đúng thói quen thật giúp bạn tìm được đồng đội bù khuyết ăn ý cho cả 23 buổi dự án (thay vì chọn trùng người giống mình).
+        </div>
+
+        <div class="form-grid" style="margin-bottom:18px;">
+          <div class="field">
+            <label for="s-name">Họ và tên (hoặc Biệt danh tham dự) *</label>
+            <input id="s-name" type="text" placeholder="VD: Nguyễn Minh An" />
+          </div>
+          <div class="field">
+            <label for="s-code">Mã định danh cá nhân / 4 số cuối SĐT *</label>
+            <input id="s-code" type="text" placeholder="VD: SV04 hoặc 8392" />
+          </div>
+          <div class="field">
+            <label for="s-hours">Thời gian cam kết thực cho dự án (giờ/tuần) *</label>
+            <select id="s-hours">
+              <option value="3">2–3 giờ/tuần (Khá bận việc ngoài)</option>
+              <option value="5">4–5 giờ/tuần (Vừa phải)</option>
+              <option value="7" selected>6–8 giờ/tuần (Đều đặn theo tiến độ)</option>
+              <option value="10">9–12 giờ/tuần (Rất sẵn sàng)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <span style="font-size:13px; color:var(--muted-foreground, #475569);" id="saved-count-note">
+            Số phiếu đã lưu niêm phong trên thiết bị này: <strong>0</strong>
+          </span>
+          <button class="btn btn-primary" id="btn-start-quiz" type="button">Bắt đầu Khảo sát Ngẫu nhiên (28 câu) &rarr;</button>
+        </div>
+      </section>
+
+      <!-- Step 1..4: Paginated Randomized Survey -->
+      <section id="step-quiz" class="surface-card hidden">
+        <div class="card-header">
+          <h2 class="card-title" id="quiz-page-title">Phần 1 / 4</h2>
+          <span class="badge badge-navy" id="quiz-counter-badge">0 / 28 câu đã chọn</span>
+        </div>
+
+        <div class="progress-head">
+          <span id="quiz-progress-label">Tiến độ hoàn thành</span>
+          <span id="quiz-progress-pct">0%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="quiz-progress-bar" style="width:0%;"></div></div>
+
+        <div class="q-list" id="quiz-questions-wrap"></div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--card-border, #e2e8f0);">
+          <button class="btn" id="btn-prev-page" type="button">&larr; Trang trước</button>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-primary" id="btn-next-page" type="button">Tiếp tục trang sau &rarr;</button>
+            <button class="btn btn-amber hidden" id="btn-submit-quiz" type="button">Niêm phong &amp; Nộp Khảo sát</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 5: Blind Sealed Receipt (ZERO scores or roles leaked!) -->
+      <section id="step-sealed" class="surface-card hidden">
+        <div class="seal-box">
+          <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#0f766e; letter-spacing:0.05em;">
+            Trạng thái: Đã niêm phong kết quả
+          </div>
+          <h2 style="margin:6px 0 8px; font-size:21px; color:#0f254c;" id="receipt-heading">Cảm ơn bạn đã hoàn thành 28 câu khảo sát!</h2>
+          <p style="margin:0; font-size:14px; color:#334155;">
+            Điểm số 8 trục năng lực và vai trò đội hình của bạn đã được mã hóa tạm ẩn để bảo đảm tính khách quan tuyệt đối cho phiên ghép nhóm.
+            Hãy sao chép <strong>Mã Niêm phong</strong> bên dưới (hoặc tải tệp <code>.json</code>) gửi cho Giảng viên để chờ công bố chính thức.
+          </p>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="diag-item" style="margin:0;"><strong>Mã biên nhận:</strong> <span id="receipt-id">#KN-0000</span></div>
+          <div class="diag-item" style="margin:0;"><strong>Người thực hiện:</strong> <span id="receipt-name">---</span></div>
+          <div class="diag-item" style="margin:0;"><strong>Thời gian ghi nhận:</strong> <span id="receipt-time">---</span></div>
+        </div>
+
+        <label style="font-size:13px; font-weight:700; color:var(--muted-foreground, #475569);">Mã Niêm phong nộp về Cổng Giảng viên / LMS / Incrisive:</label>
+        <div class="token-box" id="receipt-token">KNDM2:...</div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+          <button class="btn btn-primary" id="btn-copy-token" type="button">Sao chép Mã Niêm phong</button>
+          <button class="btn btn-amber" id="btn-download-sealed" type="button">Tải Phiếu Niêm phong (.json)</button>
+          <button class="btn" id="btn-next-student" type="button">Người tiếp theo làm khảo sát</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== VIEW 2: UNLOCKED INSTRUCTOR CONSOLE ===================== -->
+    <main id="instructor-view" class="hidden">
+      <nav class="toolbar no-print" aria-label="Điều hướng Giảng viên">
+        <div class="tab-strip">
+          <button class="tab-btn active" data-itab="itab-reveal" type="button">1. Công bố Cá nhân &amp; Radar</button>
+          <button class="tab-btn" data-itab="itab-teams" type="button">2. Chia Nhóm H–H–H Tự động</button>
+          <button class="tab-btn" data-itab="itab-import" type="button">3. Nạp Phiếu Lớp &amp; Bảo mật</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn" id="btn-load-demo-class" type="button">Nạp 8 SV Mẫu để Demo</button>
+          <button class="btn btn-amber" id="btn-export-csv" type="button">Xuất Excel (.CSV)</button>
+          <button class="btn btn-primary" id="btn-print-class" type="button">In Báo cáo</button>
+        </div>
+      </nav>
+
+      <!-- Sub-tab 1: Individual Reveal -->
+      <section id="itab-reveal" class="itab-panel">
+        <div class="surface-card">
+          <div class="card-header">
+            <h2 class="card-title">Danh sách Phiếu Khảo sát đã Giải mã (<span id="class-count">0</span> sinh viên)</h2>
+            <label style="font-size:13px; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="chk-anon-reveal" /> Ẩn tên thật khi chiếu màn hình lớp
+            </label>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã / Sinh viên</th>
+                  <th>Vai trò H–H–H</th>
+                  <th>Điểm (/80)</th>
+                  <th>Cam kết</th>
+                  <th>Tin cậy trả lời</th>
+                  <th>2 Thế mạnh nổi bật</th>
+                  <th class="no-print">Công bố</th>
+                </tr>
+              </thead>
+              <tbody id="class-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2" id="reveal-detail-grid">
+          <div class="surface-card">
+            <div class="card-header">
+              <h2 class="card-title" id="reveal-person-title">Chọn 1 sinh viên ở bảng trên để công bố</h2>
+              <span class="badge badge-navy" id="reveal-role-badge">---</span>
+            </div>
+            <div class="radar-wrap">
+              <svg id="inst-radar-svg" width="420" height="350" viewBox="0 0 420 350" role="img" aria-label="Biểu đồ Radar công bố cá nhân"></svg>
+            </div>
+          </div>
+          <div class="surface-card">
+            <div class="card-header">
+              <h2 class="card-title">Hồ sơ Giải mã Chi tiết (Bảng 1.3 &amp; Độ tin cậy)</h2>
+              <span class="badge badge-teal" id="reveal-score-badge">--- / 80</span>
+            </div>
+            <div id="reveal-analysis-wrap">
+              <div class="diag-item">Hãy nhấn nút <strong>"Công bố"</strong> cạnh tên một sinh viên (hoặc nhấn <em>"Nạp 8 SV Mẫu"</em>) để xem biểu đồ Radar 8 trục, vai trò Hustler/Hacker/Hipster và chỉ số kiểm tra trả lời đảo chiều.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sub-tab 2: Auto-Team Formation -->
+      <section id="itab-teams" class="itab-panel hidden">
+        <div class="surface-card">
+          <div class="card-header">
+            <h2 class="card-title">Thuật toán Ghép Nhóm Sáng lập Cân bằng H–H–H (4–5 SV/Nhóm)</h2>
+            <div style="display:flex; gap:8px; align-items:center;" class="no-print">
+              <label for="team-size-sel" style="font-size:13px; font-weight:700;">Cỡ nhóm:</label>
+              <select id="team-size-sel" style="padding:6px 10px; border-radius:7px; border:1px solid var(--border, #cbd5e1);">
+                <option value="4" selected>4 thành viên / nhóm</option>
+                <option value="5">5 thành viên / nhóm</option>
+              </select>
+              <button class="btn btn-primary" id="btn-auto-group" type="button">Chạy Ghép Nhóm Tự động</button>
+            </div>
+          </div>
+          <div class="team-grid" id="teams-output-wrap">
+            <div class="diag-item">Nhấn <strong>"Chạy Ghép Nhóm Tự động"</strong> để hệ thống phân bổ đều Hustler, Hacker, Hipster và cân bằng năng lực 8 trục vào các nhóm.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sub-tab 3: Bulk Import & Security -->
+      <section id="itab-import" class="itab-panel hidden">
+        <div class="grid-2">
+          <div class="surface-card">
+            <div class="card-header">
+              <h2 class="card-title">Nạp hàng loạt Mã Niêm phong / Tệp .JSON của Sinh viên</h2>
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+              <label for="bulk-tokens">Dán nhiều chuỗi <code>KNDM2:...</code> (mỗi dòng 1 sinh viên)</label>
+              <textarea id="bulk-tokens" rows="5" placeholder="KNDM2:...&#10;KNDM2:..."></textarea>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+              <button class="btn btn-primary" id="btn-import-tokens" type="button">Giải mã &amp; Nhập Danh sách</button>
+              <label class="btn" style="cursor:pointer;">
+                Tải lên nhiều tệp .JSON
+                <input id="file-import-json" type="file" accept=".json" multiple style="display:none;" />
+              </label>
+              <button class="btn btn-danger" id="btn-wipe-class" type="button">Xóa dữ liệu lớp</button>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="card-header">
+              <h2 class="card-title">Cấu hình Mã PIN &amp; Chế độ Khóa Sinh viên</h2>
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+              <label for="new-pin-input">Đổi Mã PIN Giảng viên mới (lưu cục bộ trên trình duyệt này)</label>
+              <input id="new-pin-input" type="password" placeholder="Nhập PIN mới (tối thiểu 4 ký tự)" />
+            </div>
+            <button class="btn btn-navy" id="btn-save-pin" type="button" style="margin-bottom:14px;">Lưu Mã PIN Mới</button>
+            <div class="diag-item ok">
+              <strong>Mẹo gửi link khóa cứng cho Sinh viên:</strong> Khi chia sẻ đường dẫn trang web lên LMS hoặc Incrisive, hãy nối thêm <code>?student=1</code> vào cuối URL để ẩn hoàn toàn nút <em>"Cổng Giảng viên"</em> trên màn hình người làm khảo sát.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <span>Bộ câu hỏi hành vi dựa trên Bảng 1.3 Giáo trình Khởi sự kinh doanh (2020), Khung H–H–H &amp; Tiêu chuẩn Đạo đức Hộp 1.4.</span>
+      <span class="no-print" id="repo-footer-links">Khảo sát Đánh giá Năng lực Dự án &bull; Phiên bản Niêm phong Ngẫu nhiên</span>
+    </footer>
+  </div>
+
+  <!-- Instructor PIN Modal -->
+  <div class="modal-backdrop" id="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="pin-modal-title" style="margin:0; font-size:17px; color:var(--foreground, #0f254c);">Xác thực Giảng viên</h3>
+        <button class="btn" id="btn-close-modal" type="button" style="padding:4px 9px;">Đóng</button>
+      </div>
+      <p style="margin:0 0 12px; font-size:13.5px; color:var(--muted-foreground, #475569);">
+        Nhập mã PIN Giảng viên để mở khóa danh sách phiếu niêm phong, xem biểu đồ Radar và chạy thuật toán chia nhóm H–H–H.
+      </p>
+      <div class="field" style="margin-bottom:12px;">
+        <label for="pin-input">Mã PIN</label>
+        <input id="pin-input" type="password" placeholder="Nhập mã PIN..." autocomplete="off" />
+      </div>
+      <div id="pin-error" style="font-size:12.5px; color:#dc2626; font-weight:600; margin-bottom:10px; display:none;">Mã PIN chưa chính xác.</div>
+      <button class="btn btn-primary" id="btn-verify-pin" type="button" style="width:100%; justify-content:center;">Mở khóa Cổng Giảng viên</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const AXES = [
+      { id: 'sales', short: 'Bán hàng', name: '1. Bán hàng & Thuyết phục' },
+      { id: 'mkt', short: 'Thị trường', name: '2. Nghiên cứu TT & Marketing' },
+      { id: 'fin', short: 'Tài chính', name: '3. Quản trị Tài chính & Dự toán' },
+      { id: 'acc', short: 'Kế toán', name: '4. Kế toán & Kiểm soát Chi phí' },
+      { id: 'ops', short: 'Tổ chức', name: '5. Tổ chức & Điều phối' },
+      { id: 'lead', short: 'Lãnh đạo', name: '6. Lãnh đạo & Hòa giải' },
+      { id: 'tech', short: 'Công nghệ/AI', name: '7. Công nghệ, MVP & AI' },
+      { id: 'psych', short: 'Bản lĩnh', name: '8. Bản lĩnh & Liêm chính' }
+    ];
+
+    const LIKERT_LABELS = [
+      '1. Chưa đúng',
+      '2. Ít khi',
+      '3. Thỉnh thoảng',
+      '4. Thường xuyên',
+      '5. Rất đúng'
+    ];
+
+    // 24 Behavioral Items (No category labels leaked!) + 4 Situational Scenarios
+    const QUESTION_BANK = [
+      // Sales
+      { id: 'q01', type: 'likert', axis: 0, rev: false, text: 'Khi có ý tưởng mới cho hoạt động tập thể hoặc gây quỹ, tôi thường là người chủ động đứng ra trình bày để thuyết phục người lạ tham gia.' },
+      { id: 'q02', type: 'likert', axis: 0, rev: true,  text: 'Tôi thường thấy căng thẳng và muốn dừng cuộc trao đổi ngay nếu người đối diện liên tục vặn hỏi hoặc từ chối đề xuất của mình.' },
+      { id: 'q03', type: 'likert', axis: 0, rev: false, text: 'Tôi dễ dàng diễn giải một sản phẩm phức tạp thành vài lợi ích ngắn gọn khiến người nghe hiểu ngay lý do họ nên dùng thử.' },
+      // Market / Marketing
+      { id: 'q04', type: 'likert', axis: 1, rev: false, text: 'Trước khi chốt phương án cho một sản phẩm dịch vụ, tôi có thói quen quan sát hành vi thật của người dùng xung quanh và hỏi xem họ đang gặp bất tiện gì.' },
+      { id: 'q05', type: 'likert', axis: 1, rev: true,  text: 'Nếu tôi và vài người bạn thân đều thấy một ý tưởng rất thú vị, tôi cho rằng không cần mất thời gian hỏi thăm thêm những người xa lạ.' },
+      { id: 'q06', type: 'likert', axis: 1, rev: false, text: 'Khi sử dụng một quán ăn hay ứng dụng phổ biến, tôi hay để ý xem khách hàng đang phàn nàn điểm nào mà nhà cung cấp chưa sửa.' },
+      // Finance
+      { id: 'q07', type: 'likert', axis: 2, rev: false, text: 'Trước khi bắt tay làm bất kỳ hoạt động bán thử nào, tôi luôn nhẩm tính xem cần bán tối thiểu bao nhiêu đơn vị mới thu hồi đủ vốn bỏ ra.' },
+      { id: 'q08', type: 'likert', axis: 2, rev: true,  text: 'Khi khởi động một dự án mới, tôi ưu tiên làm hình thức thật bắt mắt trước rồi cuối đợt mới tổng hợp xem chi phí hết bao nhiêu.' },
+      { id: 'q09', type: 'likert', axis: 2, rev: false, text: 'Tôi cảm thấy hứng thú khi cân đối giữa mức giá khách hàng sẵn sàng chi trả và biên lợi nhuận để mô hình tự vận hành bền vững.' },
+      // Accounting
+      { id: 'q10', type: 'likert', axis: 3, rev: false, text: 'Trong các hoạt động chung có thu chi tiền quỹ, tôi giữ hóa đơn và ghi chép rõ từng khoản nhỏ thay vì ước lượng đại khái.' },
+      { id: 'q11', type: 'likert', axis: 3, rev: false, text: 'Tôi dễ dàng nhận ra các khoản chi lặt vặt đang làm đội ngân sách nếu được xem bảng tổng hợp thu chi hàng tuần.' },
+      { id: 'q12', type: 'likert', axis: 3, rev: true,  text: 'Việc lưu giữ biên lai, phân loại khoản mục chi tiêu trên bảng tính thường làm tôi mất kiên nhẫn nên hay bỏ qua.' },
+      // Operations
+      { id: 'q13', type: 'likert', axis: 4, rev: false, text: 'Khi nhận một đồ án kéo dài nhiều tuần, tôi thường tự động chia nhỏ thành đầu việc cụ thể, người phụ trách và cột mốc thời gian.' },
+      { id: 'q14', type: 'likert', axis: 4, rev: false, text: 'Tôi có thói quen nhắc tiến độ trước hạn chót 1–2 ngày và tính sẵn phương án dự phòng nếu thành viên đột xuất bận việc.' },
+      { id: 'q15', type: 'likert', axis: 4, rev: true,  text: 'Tôi thường chỉ tập trung hoàn thành phần việc khi chỉ còn 1–2 ngày cuối sát hạn nộp thay vì bám theo kế hoạch từ đầu.' },
+      // Leadership
+      { id: 'q16', type: 'likert', axis: 5, rev: false, text: 'Khi hai thành viên bất đồng quan điểm gay gắt, tôi thường đứng ra lắng nghe cả hai phía để tìm điểm chung đưa nhóm đi tiếp.' },
+      { id: 'q17', type: 'likert', axis: 5, rev: true,  text: 'Nếu thấy đồng đội làm chưa đúng kỳ vọng của mình, tôi thà tự làm lại toàn bộ phần của họ còn hơn mất công góp ý và phân việc lại.' },
+      { id: 'q18', type: 'likert', axis: 5, rev: false, text: 'Tôi sẵn sàng đứng ra nhận trách nhiệm điều phối khi cả nhóm đang lúng túng chưa biết bắt đầu từ đâu.' },
+      // Tech & AI Verification
+      { id: 'q19', type: 'likert', axis: 6, rev: false, text: 'Tôi thích tự tay mày mò dùng phần mềm, công cụ thiết kế, bảng tính nâng cao hoặc viết mã để biến ý tưởng thành sản phẩm chạy thử.' },
+      { id: 'q20', type: 'likert', axis: 6, rev: false, text: 'Khi sử dụng công cụ AI để gợi ý số liệu hay quy định pháp lý, tôi luôn kiểm tra lại tài liệu gốc trước khi đưa vào báo cáo.' },
+      { id: 'q21', type: 'likert', axis: 6, rev: true,  text: 'Tôi thường né tránh và chờ người khác xử lý mỗi khi phải thiết lập biểu mẫu số, khắc phục lỗi kỹ thuật hoặc dựng sản phẩm mẫu.' },
+      // Psychology & Integrity
+      { id: 'q22', type: 'likert', axis: 7, rev: false, text: 'Khi phương án nhóm bị phản biện thẳng thắn là thiếu thực tế, tôi giữ được bình tĩnh để hỏi sâu tìm cách cải thiện thay vì tự ái.' },
+      { id: 'q23', type: 'likert', axis: 7, rev: false, text: 'Ngay cả khi sự hào hứng ban đầu qua đi và phải làm những khâu lặp đi lặp lại (như đi hỏi thăm từng khách hàng), tôi vẫn kiên trì hoàn tất.' },
+      { id: 'q24', type: 'likert', axis: 7, rev: true,  text: 'Nếu sát giờ nộp báo cáo mà thiếu phiếu khảo sát thực tế, tôi dễ chấp nhận điền ước lượng cho đủ số lượng theo yêu cầu tối thiểu.' },
+
+      // 4 Situational Judgment Items
+      {
+        id: 'q25', type: 'sjt',
+        text: 'Tình huống 1: Nhóm bạn chỉ có 7 ngày để kiểm chứng một ý tưởng mới. Theo phản xạ tự nhiên, bạn muốn nhận nhiệm vụ nào nhất?',
+        options: [
+          { key: 'H_MKT', text: 'Đi gặp trực tiếp người dùng tiềm năng để đặt câu hỏi khai thác nỗi đau và thử chào giá sơ bộ.', role: 'Hustler', boost: { 0: 1, 1: 1 } },
+          { key: 'T_DEV', text: 'Ngồi dựng nhanh một mẫu thử hoạt động được (prototype/bảng tính/landing page) để mang đi thử nghiệm.', role: 'Hacker', boost: { 6: 2 } },
+          { key: 'X_UX',  text: 'Thiết kế trải nghiệm người dùng, bộ nhận diện hình ảnh và câu chuyện thuyết phục chạm đúng cảm xúc khách hàng.', role: 'Hipster', boost: { 1: 1, 7: 1 } },
+          { key: 'O_OPS', text: 'Lập bảng tiến độ 7 ngày, phân chia đầu việc rõ cho từng thành viên và chốt kịch bản phỏng vấn chuẩn.', role: 'Ops', boost: { 4: 2 } }
+        ]
+      },
+      {
+        id: 'q26', type: 'sjt',
+        text: 'Tình huống 2: Còn 48 giờ trước hạn nộp báo cáo Giai đoạn 1 nhưng nhóm mới phỏng vấn được 18/30 khách hàng. Bạn đề xuất cách nào?',
+        options: [
+          { key: 'ETH_OK', text: 'Phân công nhóm chia ca khảo sát nốt thực địa hoặc báo cáo trung thực N=18 kèm kế hoạch bù hợp lý.', role: 'Integrity', boost: { 7: 2, 4: 1 } },
+          { key: 'H_FAST', text: 'Chủ động xuống khu vực đông người dùng mục tiêu ngay tối nay để trực tiếp thuyết phục thêm phản hồi thật.', role: 'Hustler', boost: { 0: 1, 7: 1 } },
+          { key: 'T_FORM', text: 'Tối ưu nhanh biểu mẫu thu thập dữ liệu rút gọn (QR code) kèm lọc dữ liệu nhiễu giúp nhóm tăng tốc.', role: 'Hacker', boost: { 6: 1, 1: 1 } },
+          { key: 'FAKE_FLAG', text: 'Dùng công cụ AI sinh thêm 12 dòng phản hồi tương tự để kịp nộp đủ số lượng đúng hạn.', role: 'Risk', boost: { 7: -2 } }
+        ]
+      },
+      {
+        id: 'q27', type: 'sjt',
+        text: 'Tình huống 3: Nhóm được cấp 500.000đ làm quỹ thử nghiệm mẫu đầu tiên. Bạn ưu tiên chi tiêu như thế nào?',
+        options: [
+          { key: 'FIN_LEAN', text: 'Giữ lại phần lớn tiền, chỉ chi tối đa 150.000đ làm mẫu thử thô (MVP) kiểm tra xem khách có chịu trả tiền thật không.', role: 'Hustler', boost: { 2: 2, 3: 1 } },
+          { key: 'TECH_BLD', text: 'Mua vật tư/linh kiện hoặc công cụ phần mềm cốt lõi để hoàn thiện tính năng kỹ thuật chạy ổn định nhất.', role: 'Hacker', boost: { 6: 2 } },
+          { key: 'HIP_PKG',  text: 'Đầu tư vào mẫu bao bì, giao diện trực quan và trải nghiệm cầm nắm để gây ấn tượng ngay lần thử đầu.', role: 'Hipster', boost: { 1: 1, 7: 1 } },
+          { key: 'ACC_BUD',  text: 'Chia quỹ theo từng hạng mục có bảng dự toán và quy định phải có 3 thành viên duyệt mới được chi.', role: 'Ops', boost: { 3: 2, 4: 1 } }
+        ]
+      },
+      {
+        id: 'q28', type: 'sjt',
+        text: 'Tình huống 4: Một thành viên thường xuyên trễ hạn và né họp nhóm nhưng vẫn muốn chia đều thành tích. Bạn xử lý ra sao?',
+        options: [
+          { key: 'LEAD_CH', text: 'Đối thoại riêng 1-1 tìm nguyên nhân thật, sau đó đối chiếu cam kết Team Charter và Lịch sử phiên bản để điều chỉnh vai trò.', role: 'Hustler', boost: { 5: 2, 4: 1 } },
+          { key: 'EMP_LIST', text: 'Lắng nghe khó khăn cá nhân của bạn ấy trước, cùng nhóm thiết kế lại phần việc vừa sức hơn để không gãy tâm lý chung.', role: 'Hipster', boost: { 5: 1, 7: 1 } },
+          { key: 'SYS_LOG',  text: 'Đề nghị mọi tài liệu đều chỉnh sửa trực tiếp trên công cụ quản lý phiên bản để đo lường công bằng khối lượng thực làm.', role: 'Hacker', boost: { 4: 1, 6: 1 } },
+          { key: 'AVOID',    text: 'Im lặng gánh làm thay phần của bạn ấy cho xong môn học để tránh mất lòng tình bạn.', role: 'Passive', boost: { 5: -1 } }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'kndmst_blind_survey_v2';
+    const DEFAULT_PIN_HASH = '3a228e92';
+
+    function fnvHash(s) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      return h.toString(16);
+    }
+
+    function encodeToken(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      const b64 = btoa(bin);
+      const sig = fnvHash(b64).slice(0, 6);
+      return `KNDM2:${sig}:${b64}`;
+    }
+
+    function decodeToken(tokenStr) {
+      const clean = String(tokenStr || '').trim();
+      const parts = clean.split(':');
+      if (parts.length !== 3 || parts[0] !== 'KNDM2') return null;
+      const expectedSig = fnvHash(parts[2]).slice(0, 6);
+      if (parts[1] !== expectedSig) return null;
+      try {
+        const bin = atob(parts[2]);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { pinHash: DEFAULT_PIN_HASH, submissions: [], teams: [] };
+    }
+
+    function saveStore() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+    }
+
+    let store = loadStore();
+    let shuffledQuestions = [];
+    let currentPage = 0;
+    const PAGE_SIZE = 7;
+    let answers = {};
+    let selectedRevealId = null;
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__tTimer);
+      window.__tTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    // Scoring Engine (Hidden from Students!)
+    function computeProfile(ansMap, meta) {
+      const rawAxis = Array(8).fill(0);
+      const revValues = [];
+      const normalValues = [];
+
+      QUESTION_BANK.filter(q => q.type === 'likert').forEach(q => {
+        const v = Number(ansMap[q.id] || 3);
+        const eff = q.rev ? (6 - v) : v;
+        rawAxis[q.axis] += eff;
+        if (q.rev) revValues.push(v);
+        else normalValues.push(v);
+      });
+
+      // SJT scoring & role tally
+      const roleScores = { Hustler: 0, Hacker: 0, Hipster: 0 };
+      let fakeRisk = false;
+      let passiveFlag = false;
+
+      QUESTION_BANK.filter(q => q.type === 'sjt').forEach(q => {
+        const chosenKey = ansMap[q.id];
+        const opt = q.options.find(o => o.key === chosenKey);
+        if (opt) {
+          if (opt.role === 'Hustler' || opt.role === 'Hacker' || opt.role === 'Hipster') {
+            roleScores[opt.role] += 3.5;
+          } else if (opt.role === 'Integrity') {
+            roleScores.Hustler += 1; roleScores.Hipster += 1;
+          } else if (opt.role === 'Ops') {
+            roleScores.Hustler += 1; roleScores.Hacker += 1.5;
+          } else if (opt.role === 'Risk') {
+            fakeRisk = true;
+          } else if (opt.role === 'Passive') {
+            passiveFlag = true;
+          }
+          Object.entries(opt.boost).forEach(([axIdx, delta]) => {
+            rawAxis[Number(axIdx)] = Math.max(3, Math.min(15, rawAxis[Number(axIdx)] + delta));
+          });
+        }
+      });
+
+      // Normalize each axis raw (3..15) -> 1..10 (Bảng 1.3)
+      const scores = rawAxis.map(r => Math.max(1, Math.min(10, Math.round(1 + ((r - 3) / 12) * 9))));
+      const total = scores.reduce((a, b) => a + b, 0);
+
+      // Weighted Role Formula combining 8 axes + SJT choices
+      roleScores.Hustler += scores[0] * 1.25 + scores[1] * 0.8 + scores[2] * 1.0 + scores[5] * 1.1;
+      roleScores.Hacker  += scores[6] * 1.45 + scores[3] * 1.0 + scores[4] * 0.9;
+      roleScores.Hipster += scores[1] * 1.20 + scores[7] * 1.1 + scores[5] * 0.7 + scores[6] * 0.5;
+
+      let resolvedRole = 'Hustler';
+      if (roleScores.Hacker >= roleScores.Hustler && roleScores.Hacker >= roleScores.Hipster) resolvedRole = 'Hacker';
+      else if (roleScores.Hipster >= roleScores.Hustler && roleScores.Hipster >= roleScores.Hacker) resolvedRole = 'Hipster';
+
+      // Reliability / Honesty Checks
+      const allVals = QUESTION_BANK.filter(q => q.type === 'likert').map(q => Number(ansMap[q.id] || 3));
+      const uniqueVals = new Set(allVals).size;
+      const straightLining = uniqueVals <= 1;
+      const avgNormal = normalValues.reduce((a, b) => a + b, 0) / Math.max(1, normalValues.length);
+      const avgRevRaw = revValues.reduce((a, b) => a + b, 0) / Math.max(1, revValues.length);
+      // If someone picks 5 on normal AND 5 on reverse items repeatedly -> high acquiescence bias
+      const biasGap = (avgNormal >= 4.2 && avgRevRaw >= 3.8);
+      const q24Raw = Number(ansMap['q24'] || 1);
+
+      let reliability = 'Tin cậy cao';
+      let reliabilityLevel = 'ok';
+      let reliabilityNote = 'Các câu thuận và câu đảo chiều nhất quán tự nhiên.';
+
+      if (fakeRisk || q24Raw >= 4) {
+        reliability = 'Cảnh báo Liêm chính';
+        reliabilityLevel = 'danger';
+        reliabilityNote = 'Có xu hướng chọn phương án điền khống dữ liệu khi gặp áp lực hạn chót (cần nhắc nhở Mục 1.2.3).';
+      } else if (straightLining || biasGap) {
+        reliability = 'Cần đối chiếu lại';
+        reliabilityLevel = 'warn';
+        reliabilityNote = straightLining
+          ? 'Toàn bộ câu trả lời đều chọn cùng một mức điểm (dấu hiệu chọn nhanh).'
+          : 'Có mâu thuẫn giữa các câu thuận và câu đảo chiều (cần vấn đáp kiểm tra thêm).';
+      } else if (passiveFlag) {
+        reliability = 'Cần hỗ trợ nhóm';
+        reliabilityLevel = 'warn';
+        reliabilityNote = 'Có dấu hiệu cả nể trong xử lý xung đột (nguy cơ lặp lại Case 33,3%).';
+      }
+
+      return {
+        id: meta.id,
+        name: meta.name,
+        code: meta.code,
+        hours: meta.hours,
+        submittedAt: meta.submittedAt,
+        scores,
+        total,
+        resolvedRole,
+        reliability,
+        reliabilityLevel,
+        reliabilityNote
+      };
+    }
+
+    // Student View Flow
+    function updateSavedCounter() {
+      document.getElementById('saved-count-note').innerHTML =
+        `Số phiếu đã lưu niêm phong trên thiết bị này: <strong>${store.submissions.length}</strong>`;
+    }
+
+    function initShuffledQuiz() {
+      const base = QUESTION_BANK.map(q => {
+        if (q.type === 'sjt') {
+          return { ...q, options: shuffleArray(q.options) };
+        }
+        return { ...q };
+      });
+      shuffledQuestions = shuffleArray(base);
+      answers = {};
+      currentPage = 0;
+    }
+
+    function renderQuizPage() {
+      const start = currentPage * PAGE_SIZE;
+      const end = Math.min(shuffledQuestions.length, start + PAGE_SIZE);
+      const slice = shuffledQuestions.slice(start, end);
+      const totalPages = Math.ceil(shuffledQuestions.length / PAGE_SIZE);
+
+      document.getElementById('quiz-page-title').textContent = `Chặng ${currentPage + 1} / ${totalPages} — Tình huống & Hành vi Thực tế`;
+
+      const answeredCount = Object.keys(answers).length;
+      const pct = Math.round((answeredCount / shuffledQuestions.length) * 100);
+      document.getElementById('quiz-counter-badge').textContent = `${answeredCount} / ${shuffledQuestions.length} câu đã chọn`;
+      document.getElementById('quiz-progress-pct').textContent = `${pct}%`;
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+      const wrap = document.getElementById('quiz-questions-wrap');
+      wrap.innerHTML = '';
+
+      slice.forEach((q, idx) => {
+        const globalIdx = start + idx + 1;
+        const card = document.createElement('div');
+        card.className = 'q-item';
+        card.dataset.qid = q.id;
+
+        if (q.type === 'likert') {
+          card.innerHTML = `
+            <div class="q-num">Câu ${globalIdx} / ${shuffledQuestions.length}</div>
+            <div class="q-text">${escapeHtml(q.text)}</div>
+            <div class="likert-row">
+              ${LIKERT_LABELS.map((lbl, vIdx) => {
+                const val = vIdx + 1;
+                const sel = Number(answers[q.id]) === val ? 'selected' : '';
+                return `<button type="button" class="likert-opt ${sel}" data-val="${val}">${lbl}</button>`;
+              }).join('')}
+            </div>
+          `;
+          card.querySelectorAll('.likert-opt').forEach(btn => {
+            btn.addEventListener('click', () => {
+              answers[q.id] = Number(btn.dataset.val);
+              card.classList.remove('missing');
+              card.querySelectorAll('.likert-opt').forEach(b => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              updateProgressOnly();
+            });
+          });
+        } else {
+          const letters = ['A', 'B', 'C', 'D'];
+          card.innerHTML = `
+            <div class="q-num">Câu ${globalIdx} / ${shuffledQuestions.length} &bull; Xử lý Tình huống</div>
+            <div class="q-text">${escapeHtml(q.text)}</div>
+            <div class="sjt-col">
+              ${q.options.map((opt, oIdx) => {
+                const sel = answers[q.id] === opt.key ? 'selected' : '';
+                return `
+                  <button type="button" class="sjt-opt ${sel}" data-key="${opt.key}">
+                    <span class="sjt-letter">${letters[oIdx]}</span>
+                    <span>${escapeHtml(opt.text)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+          card.querySelectorAll('.sjt-opt').forEach(btn => {
+            btn.addEventListener('click', () => {
+              answers[q.id] = btn.dataset.key;
+              card.classList.remove('missing');
+              card.querySelectorAll('.sjt-opt').forEach(b => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              updateProgressOnly();
+            });
+          });
+        }
+        wrap.appendChild(card);
+      });
+
+      document.getElementById('btn-prev-page').style.visibility = currentPage === 0 ? 'hidden' : 'visible';
+      const isLast = currentPage === totalPages - 1;
+      document.getElementById('btn-next-page').classList.toggle('hidden', isLast);
+      document.getElementById('btn-submit-quiz').classList.toggle('hidden', !isLast);
+    }
+
+    function updateProgressOnly() {
+      const answeredCount = Object.keys(answers).length;
+      const pct = Math.round((answeredCount / shuffledQuestions.length) * 100);
+      document.getElementById('quiz-counter-badge').textContent = `${answeredCount} / ${shuffledQuestions.length} câu đã chọn`;
+      document.getElementById('quiz-progress-pct').textContent = `${pct}%`;
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+    }
+
+    function validateCurrentPage() {
+      const start = currentPage * PAGE_SIZE;
+      const slice = shuffledQuestions.slice(start, start + PAGE_SIZE);
+      let firstMissing = null;
+      slice.forEach(q => {
+        const el = document.querySelector(`.q-item[data-qid="${q.id}"]`);
+        if (!answers[q.id]) {
+          el.classList.add('missing');
+          if (!firstMissing) firstMissing = el;
+        } else {
+          el.classList.remove('missing');
+        }
+      });
+      if (firstMissing) {
+        firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('Vui lòng chọn đủ các câu được tô đỏ trên trang này.');
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById('btn-start-quiz').addEventListener('click', () => {
+      const name = document.getElementById('s-name').value.trim();
+      const code = document.getElementById('s-code').value.trim();
+      if (!name || !code) {
+        showToast('Vui lòng điền Họ tên và Mã định danh cá nhân trước khi bắt đầu.');
+        return;
+      }
+      initShuffledQuiz();
+      document.getElementById('step-intro').classList.add('hidden');
+      document.getElementById('step-sealed').classList.add('hidden');
+      document.getElementById('step-quiz').classList.remove('hidden');
+      renderQuizPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btn-prev-page').addEventListener('click', () => {
+      if (currentPage > 0) {
+        currentPage--;
+        renderQuizPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('btn-next-page').addEventListener('click', () => {
+      if (!validateCurrentPage()) return;
+      currentPage++;
+      renderQuizPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    let lastSealedRecord = null;
+    let lastSealedToken = '';
+
+    document.getElementById('btn-submit-quiz').addEventListener('click', () => {
+      if (!validateCurrentPage()) return;
+      const name = document.getElementById('s-name').value.trim();
+      const code = document.getElementById('s-code').value.trim();
+      const hours = Number(document.getElementById('s-hours').value) || 7;
+      const receiptId = 'KN-' + String(Math.floor(1000 + Math.random() * 9000));
+      const nowStr = new Date().toLocaleString('vi-VN');
+
+      const profile = computeProfile(answers, {
+        id: receiptId,
+        name,
+        code,
+        hours,
+        submittedAt: nowStr
+      });
+
+      const token = encodeToken(profile);
+      lastSealedRecord = { receiptId, name, code, submittedAt: nowStr, token };
+      lastSealedToken = token;
+
+      // Save sealed token ONLY in store.submissions (Instructor decodes on unlock!)
+      store.submissions.push({ receiptId, name, code, submittedAt: nowStr, token });
+      saveStore();
+      updateSavedCounter();
+
+      document.getElementById('receipt-id').textContent = `#${receiptId}`;
+      document.getElementById('receipt-name').textContent = `${name} (${code})`;
+      document.getElementById('receipt-time').textContent = nowStr;
+      document.getElementById('receipt-token').textContent = token;
+
+      document.getElementById('step-quiz').classList.add('hidden');
+      document.getElementById('step-sealed').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btn-copy-token').addEventListener('click', () => {
+      navigator.clipboard?.writeText(lastSealedToken).then(
+        () => showToast('Đã sao chép Mã Niêm phong!'),
+        () => showToast('Hãy bôi đen đoạn mã và nhấn Ctrl+C để sao chép.')
+      );
+    });
+
+    document.getElementById('btn-download-sealed').addEventListener('click', () => {
+      if (!lastSealedRecord) return;
+      const blob = new Blob([JSON.stringify(lastSealedRecord, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `phieu-khao-sat-${lastSealedRecord.receiptId}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải tệp Phiếu Niêm phong (.json).');
+    });
+
+    document.getElementById('btn-next-student').addEventListener('click', () => {
+      document.getElementById('s-name').value = '';
+      document.getElementById('s-code').value = '';
+      document.getElementById('step-sealed').classList.add('hidden');
+      document.getElementById('step-intro').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ================= INSTRUCTOR CONSOLE =================
+    function getDecodedSubmissions() {
+      const list = [];
+      store.submissions.forEach(s => {
+        const d = decodeToken(s.token);
+        if (d) list.push(d);
+      });
+      return list;
+    }
+
+    function roleBadge(r) {
+      if (r === 'Hustler') return 'badge-amber';
+      if (r === 'Hacker') return 'badge-teal';
+      return 'badge-navy';
+    }
+
+    function renderInstructorClass() {
+      const decoded = getDecodedSubmissions();
+      const anon = document.getElementById('chk-anon-reveal').checked;
+      document.getElementById('class-count').textContent = decoded.length;
+      const tbody = document.getElementById('class-tbody');
+
+      if (!decoded.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:22px; color:var(--muted-foreground, #475569);">Chưa có phiếu nào được nộp. Hãy thu bài của sinh viên, dán chuỗi <code>KNDM2:...</code> ở Tab 3, hoặc nhấn <strong>"Nạp 8 SV Mẫu để Demo"</strong>.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = decoded.map((m, idx) => {
+        const dispName = anon ? `Ứng viên #${idx + 1} (${m.id})` : `${escapeHtml(m.name)} (${escapeHtml(m.code)})`;
+        const ranked = AXES.map((a, i) => ({ short: a.short, score: m.scores[i] })).sort((a, b) => b.score - a.score);
+        const relClass = m.reliabilityLevel === 'ok' ? 'badge-green' : (m.reliabilityLevel === 'warn' ? 'badge-amber' : 'badge-coral');
+        return `
+          <tr>
+            <td><strong>${dispName}</strong></td>
+            <td><span class="badge ${roleBadge(m.resolvedRole)}">${m.resolvedRole}</span></td>
+            <td><strong>${m.total}/80</strong></td>
+            <td>${m.hours}h/tuần</td>
+            <td><span class="badge ${relClass}">${escapeHtml(m.reliability)}</span></td>
+            <td>${ranked[0].short} (${ranked[0].score}), ${ranked[1].short} (${ranked[1].score})</td>
+            <td class="no-print"><button class="btn btn-primary" style="padding:5px 10px; font-size:12px;" onclick="revealStudent('${m.id}')">Công bố</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      if (selectedRevealId) {
+        const found = decoded.find(x => x.id === selectedRevealId);
+        if (found) renderRevealDetail(found, decoded);
+      }
+    }
+
+    function drawInstructorRadar(personScores, classAvgScores) {
+      const svg = document.getElementById('inst-radar-svg');
+      const cx = 210, cy = 175, maxR = 112, n = AXES.length;
+      const pt = (idx, val) => {
+        const ang = (-Math.PI / 2) + (idx * 2 * Math.PI / n);
+        const r = (val / 10) * maxR;
+        return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+      };
+      const polyStr = (arr) => arr.map((v, i) => pt(i, v).map(x => x.toFixed(1)).join(',')).join(' ');
+      let out = '';
+      [2, 4, 6, 8, 10].forEach(lvl => {
+        const pts = AXES.map((_, i) => pt(i, lvl).map(x => x.toFixed(1)).join(',')).join(' ');
+        out += `<polygon points="${pts}" fill="none" stroke="${lvl === 6 ? '#94a3b8' : '#e2e8f0'}" stroke-width="${lvl === 6 ? '1.5' : '1'}" ${lvl === 6 ? 'stroke-dasharray="4 3"' : ''} />`;
+      });
+      AXES.forEach((ax, i) => {
+        const [x2, y2] = pt(i, 10);
+        out += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" />`;
+        const ang = (-Math.PI / 2) + (i * 2 * Math.PI / n);
+        const lx = cx + (maxR + 24) * Math.cos(ang);
+        const ly = cy + (maxR + 22) * Math.sin(ang);
+        const anchor = Math.cos(ang) > 0.25 ? 'start' : (Math.cos(ang) < -0.25 ? 'end' : 'middle');
+        out += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="currentColor">${ax.short}</text>`;
+      });
+      if (classAvgScores.some(v => v > 0)) {
+        out += `<polygon points="${polyStr(classAvgScores)}" fill="rgba(13, 148, 136, 0.16)" stroke="#0d9488" stroke-width="2" stroke-dasharray="4 3" />`;
+      }
+      out += `<polygon points="${polyStr(personScores)}" fill="rgba(15, 37, 76, 0.20)" stroke="#0f254c" stroke-width="2.5" />`;
+      personScores.forEach((v, i) => {
+        const [px, py] = pt(i, v);
+        out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="#d97706" />`;
+      });
+      svg.innerHTML = out;
+    }
+
+    function renderRevealDetail(m, allDecoded) {
+      selectedRevealId = m.id;
+      const anon = document.getElementById('chk-anon-reveal').checked;
+      document.getElementById('reveal-person-title').textContent = anon ? `Ứng viên ${m.id}` : `${m.name} (${m.code})`;
+      const rBadge = document.getElementById('reveal-role-badge');
+      rBadge.className = `badge ${roleBadge(m.resolvedRole)}`;
+      rBadge.textContent = m.resolvedRole;
+      document.getElementById('reveal-score-badge').textContent = `${m.total} / 80 điểm`;
+
+      const avgVec = AXES.map((_, i) => allDecoded.reduce((s, p) => s + p.scores[i], 0) / Math.max(1, allDecoded.length));
+      drawInstructorRadar(m.scores, avgVec);
+
+      const ranked = AXES.map((a, i) => ({ ...a, score: m.scores[i] })).sort((a, b) => b.score - a.score);
+      const tierMsg = m.total < 40
+        ? 'Dưới 40đ: Cần đồng đội bù khuyết trực tiếp ở các mảng yếu.'
+        : (m.total <= 50 ? '40–50đ: Nền tảng khả quan; ưu tiên ghép đội vá mảng Tài chính / Pháp lý.' : 'Trên 50đ: Vững vàng dẫn dắt — kết hợp bộ ba H–H–H để phủ kín 8 trục.');
+
+      document.getElementById('reveal-analysis-wrap').innerHTML = `
+        <div class="diag-item ${m.reliabilityLevel}">
+          <strong>Độ tin cậy câu trả lời (${escapeHtml(m.reliability)}):</strong> ${escapeHtml(m.reliabilityNote)}
+        </div>
+        <div class="diag-item ok">
+          <strong>02 Điểm mạnh nổi trội:</strong> ${ranked.slice(0, 2).map(x => `${x.short} (${x.score}/10)`).join(' &bull; ')}
+        </div>
+        <div class="diag-item warn">
+          <strong>02 Mảng cần tìm đồng đội bù:</strong> ${ranked.slice(-2).reverse().map(x => `${x.short} (${x.score}/10)`).join(' &bull; ')}
+        </div>
+        <div class="diag-item">
+          <strong>Diễn giải Bảng 1.3:</strong> ${tierMsg}<br/>
+          <strong>Cam kết:</strong> ${m.hours} giờ/tuần. <em>(Đường nét đứt màu ngọc trên Radar là trung bình cả lớp.)</em>
+        </div>
+      `;
+    }
+
+    window.revealStudent = function(id) {
+      const decoded = getDecodedSubmissions();
+      const found = decoded.find(x => x.id === id);
+      if (found) {
+        renderRevealDetail(found, decoded);
+        document.getElementById('reveal-detail-grid').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
+
+    // Smart H-H-H Team Formation Algorithm
+    document.getElementById('btn-auto-group').addEventListener('click', () => {
+      const decoded = getDecodedSubmissions();
+      const wrap = document.getElementById('teams-output-wrap');
+      if (decoded.length < 3) {
+        showToast('Cần tối thiểu 3–4 sinh viên để chạy thuật toán chia nhóm.');
+        return;
+      }
+      const targetSize = Number(document.getElementById('team-size-sel').value) || 4;
+      const numTeams = Math.max(1, Math.round(decoded.length / targetSize));
+      const teams = Array.from({ length: numTeams }, (_, i) => ({ name: `Nhóm ${i + 1}`, members: [] }));
+
+      // Distribute Hustlers, then Hackers, then Hipsters round-robin sorted by total desc
+      const buckets = {
+        Hustler: decoded.filter(x => x.resolvedRole === 'Hustler').sort((a, b) => b.total - a.total),
+        Hacker:  decoded.filter(x => x.resolvedRole === 'Hacker').sort((a, b) => b.total - a.total),
+        Hipster: decoded.filter(x => x.resolvedRole === 'Hipster').sort((a, b) => b.total - a.total)
+      };
+
+      let cursor = 0;
+      ['Hustler', 'Hacker', 'Hipster'].forEach(role => {
+        buckets[role].forEach(member => {
+          // Pick team with fewest of this role and smallest size
+          teams.sort((t1, t2) => {
+            const c1 = t1.members.filter(m => m.resolvedRole === role).length;
+            const c2 = t2.members.filter(m => m.resolvedRole === role).length;
+            if (c1 !== c2) return c1 - c2;
+            return t1.members.length - t2.members.length;
+          });
+          teams[0].members.push(member);
+          cursor++;
+        });
+      });
+
+      const anon = document.getElementById('chk-anon-reveal').checked;
+      wrap.innerHTML = teams.map((t, idx) => {
+        const roles = new Set(t.members.map(m => m.resolvedRole));
+        const hhh = ['Hustler', 'Hacker', 'Hipster'].filter(r => roles.has(r)).length;
+        const hrs = t.members.map(m => m.hours);
+        const minH = Math.min(...hrs), maxH = Math.max(...hrs);
+        const maxCov = AXES.map((_, ai) => Math.max(...t.members.map(m => m.scores[ai])));
+        const weak = AXES.filter((_, ai) => maxCov[ai] < 6).map(a => a.short);
+        const warnFree = (maxH - minH >= 5 || minH < 4);
+
+        return `
+          <div class="team-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 style="margin:0; font-size:16px; color:#0f254c;">Nhóm Khởi nghiệp ${idx + 1} (${t.members.length} SV)</h3>
+              <span class="badge ${hhh === 3 ? 'badge-green' : 'badge-amber'}">Đủ ${hhh}/3 H–H–H</span>
+            </div>
+            <ul style="margin:0 0 12px; padding-left:18px; font-size:13.5px;">
+              ${t.members.map(m => `
+                <li style="margin-bottom:4px;">
+                  <strong>${anon ? m.id : escapeHtml(m.name)}</strong>
+                  <span class="badge ${roleBadge(m.resolvedRole)}">${m.resolvedRole}</span>
+                  &bull; ${m.total}/80đ &bull; ${m.hours}h/t
+                </li>
+              `).join('')}
+            </ul>
+            ${weak.length ? `<div class="diag-item warn" style="font-size:12.5px; margin-bottom:6px;">Lỗ hổng tập thể (&lt;6đ): <strong>${weak.join(', ')}</strong></div>` : `<div class="diag-item ok" style="font-size:12.5px; margin-bottom:6px;">Độ phủ 8 trục toàn diện (&ge;6/10 mọi trục)!</div>`}
+            ${warnFree ? `<div class="diag-item danger" style="font-size:12.5px; margin-bottom:0;">Chênh lệch cam kết (${minH}h vs ${maxH}h/tuần): Lưu ý khóa chặt Cliff A1!</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      showToast(`Đã chia ${decoded.length} sinh viên thành ${teams.length} nhóm cân bằng!`);
+    });
+
+    // Instructor Tabs & Auth
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.itab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.itab).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('chk-anon-reveal').addEventListener('change', renderInstructorClass);
+
+    document.getElementById('btn-open-instructor').addEventListener('click', () => {
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-error').style.display = 'none';
+      document.getElementById('pin-modal').classList.add('open');
+      setTimeout(() => document.getElementById('pin-input').focus(), 80);
+    });
+
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      document.getElementById('pin-modal').classList.remove('open');
+    });
+
+    function unlockInstructor() {
+      const val = document.getElementById('pin-input').value.trim();
+      if (fnvHash(val) === (store.pinHash || DEFAULT_PIN_HASH)) {
+        document.getElementById('pin-modal').classList.remove('open');
+        document.getElementById('student-view').classList.add('hidden');
+        document.getElementById('instructor-view').classList.remove('hidden');
+        document.getElementById('btn-open-instructor').classList.add('hidden');
+        document.getElementById('btn-exit-instructor').classList.remove('hidden');
+        renderInstructorClass();
+        showToast('Đã mở khóa Cổng Giảng viên.');
+      } else {
+        document.getElementById('pin-error').style.display = 'block';
+      }
+    }
+
+    document.getElementById('btn-verify-pin').addEventListener('click', unlockInstructor);
+    document.getElementById('pin-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') unlockInstructor();
+    });
+
+    document.getElementById('btn-exit-instructor').addEventListener('click', () => {
+      document.getElementById('instructor-view').classList.add('hidden');
+      document.getElementById('student-view').classList.remove('hidden');
+      document.getElementById('btn-exit-instructor').classList.add('hidden');
+      document.getElementById('btn-open-instructor').classList.remove('hidden');
+    });
+
+    // Save New PIN
+    document.getElementById('btn-save-pin').addEventListener('click', () => {
+      const np = document.getElementById('new-pin-input').value.trim();
+      if (np.length < 4) {
+        showToast('Mã PIN mới phải có ít nhất 4 ký tự.');
+        return;
+      }
+      store.pinHash = fnvHash(np);
+      saveStore();
+      document.getElementById('new-pin-input').value = '';
+      showToast('Đã cập nhật Mã PIN mới cho phiên trình duyệt này.');
+    });
+
+    // Bulk Token & File Imports
+    document.getElementById('btn-import-tokens').addEventListener('click', () => {
+      const lines = document.getElementById('bulk-tokens').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let added = 0;
+      const seen = new Set(store.submissions.map(s => s.receiptId));
+      lines.forEach(tok => {
+        const dec = decodeToken(tok);
+        if (dec && !seen.has(dec.id)) {
+          seen.add(dec.id);
+          store.submissions.push({ receiptId: dec.id, name: dec.name, code: dec.code, submittedAt: dec.submittedAt, token: tok });
+          added++;
+        }
+      });
+      saveStore();
+      updateSavedCounter();
+      renderInstructorClass();
+      showToast(added ? `Đã giải mã và nhập ${added} phiếu sinh viên.` : 'Không tìm thấy mã KNDM2 hợp lệ mới.');
+    });
+
+    document.getElementById('file-import-json').addEventListener('change', async (e) => {
+      let added = 0;
+      const seen = new Set(store.submissions.map(s => s.receiptId));
+      for (const f of e.target.files) {
+        try {
+          const obj = JSON.parse(await f.text());
+          const tok = obj.token;
+          const dec = decodeToken(tok);
+          if (dec && !seen.has(dec.id)) {
+            seen.add(dec.id);
+            store.submissions.push({ receiptId: dec.id, name: dec.name, code: dec.code, submittedAt: dec.submittedAt, token: tok });
+            added++;
+          }
+        } catch (err) {}
+      }
+      saveStore();
+      updateSavedCounter();
+      renderInstructorClass();
+      showToast(`Đã nạp ${added} tệp phiếu khảo sát.`);
+    });
+
+    document.getElementById('btn-wipe-class').addEventListener('click', () => {
+      store.submissions = [];
+      selectedRevealId = null;
+      saveStore();
+      updateSavedCounter();
+      renderInstructorClass();
+      showToast('Đã xóa toàn bộ danh sách phiếu lớp.');
+    });
+
+    // Demo 8 Students (Strictly inside Unlocked Instructor Console!)
+    document.getElementById('btn-load-demo-class').addEventListener('click', () => {
+      const demos = [
+        { id: 'KN-1011', name: 'Lê Hoàng Minh (Mẫu)', code: 'SV01', hours: 8, scores: [9, 8, 7, 5, 7, 8, 4, 8], total: 56, resolvedRole: 'Hustler', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Các câu thuận và câu đảo chiều nhất quán tự nhiên.' },
+        { id: 'KN-1012', name: 'Trần Gia Bảo (Mẫu)', code: 'SV02', hours: 8, scores: [4, 5, 6, 8, 7, 5, 9, 7], total: 51, resolvedRole: 'Hacker', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Thể hiện rõ xu hướng xây sản phẩm MVP và tự kiểm chứng AI.' },
+        { id: 'KN-1013', name: 'Phạm Thảo Vy (Mẫu)', code: 'SV03', hours: 7, scores: [6, 9, 5, 4, 6, 7, 6, 9], total: 52, resolvedRole: 'Hipster', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Nổi trội thấu cảm người dùng và bản lĩnh kỷ luật.' },
+        { id: 'KN-1014', name: 'Đỗ Quốc Khánh (Mẫu)', code: 'SV04', hours: 7, scores: [7, 7, 9, 8, 8, 6, 5, 7], total: 57, resolvedRole: 'Hustler', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Cân bằng tốt Tài chính & Kế toán chi phí.' },
+        { id: 'KN-1015', name: 'Vũ Đức Anh (Mẫu)', code: 'SV05', hours: 8, scores: [5, 4, 5, 6, 7, 5, 9, 8], total: 49, resolvedRole: 'Hacker', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Mạnh về giải pháp kỹ thuật và tổ chức thực thi.' },
+        { id: 'KN-1016', name: 'Ngô Lan Phương (Mẫu)', code: 'SV06', hours: 7, scores: [6, 8, 5, 6, 7, 8, 5, 8], total: 53, resolvedRole: 'Hipster', reliability: 'Tin cậy cao', reliabilityLevel: 'ok', reliabilityNote: 'Tốt ở nghiên cứu khách hàng và gắn kết nhóm.' },
+        { id: 'KN-1017', name: 'Hoàng Tuấn Kiệt (Mẫu)', code: 'SV07', hours: 3, scores: [8, 7, 4, 4, 5, 6, 6, 5], total: 45, resolvedRole: 'Hustler', reliability: 'Cần hỗ trợ nhóm', reliabilityLevel: 'warn', reliabilityNote: 'Cam kết thời gian thấp (3h/tuần) & có xu hướng cả nể — cần khóa Cliff A1.' },
+        { id: 'KN-1018', name: 'Bùi Hải Đăng (Mẫu)', code: 'SV08', hours: 7, scores: [9, 9, 9, 9, 8, 8, 8, 4], total: 64, resolvedRole: 'Hustler', reliability: 'Cảnh báo Liêm chính', reliabilityLevel: 'danger', reliabilityNote: 'Mâu thuẫn câu đảo chiều & chọn phương án điền khống số liệu ở câu tình huống 2.' }
+      ];
+      store.submissions = demos.map(d => ({
+        receiptId: d.id, name: d.name, code: d.code, submittedAt: 'Mẫu lớp học',
+        token: encodeToken({ ...d, submittedAt: 'Mẫu lớp học' })
+      }));
+      saveStore();
+      updateSavedCounter();
+      renderInstructorClass();
+      revealStudent('KN-1011');
+      showToast('Đã nạp 8 hồ sơ sinh viên mẫu!');
+    });
+
+    // Export CSV (UTF-8 BOM for Excel Vietnamese!) & Print
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const decoded = getDecodedSubmissions();
+      if (!decoded.length) { showToast('Chưa có dữ liệu lớp để xuất.'); return; }
+      const header = ['Ma_Phieu', 'Ho_Ten', 'Ma_SV', 'Vai_Tro_HHH', 'Tong_Diem_80', 'Gio_Tuan', 'Tin_Cay', ...AXES.map(a => a.short)];
+      const rows = decoded.map(m => [
+        m.id, `"${m.name.replace(/"/g, '""')}"`, m.code, m.resolvedRole, m.total, m.hours, `"${m.reliability}"`, ...m.scores
+      ].join(','));
+      const csv = '\uFEFF' + header.join(',') + '\n' + rows.join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'Ket_qua_Khao_sat_Lop_Buoi2.csv';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast('Đã xuất tệp CSV Excel!');
+    });
+
+    document.getElementById('btn-print-class').addEventListener('click', () => window.print());
+
+    // Strict Student URL Kiosk check (?student=1 hides Instructor button!)
+    if (new URLSearchParams(window.location.search).get('student') === '1') {
+      document.getElementById('btn-open-instructor').classList.add('hidden');
+    }
+
+    updateSavedCounter();
+  </script>
+</body>
+</html>
