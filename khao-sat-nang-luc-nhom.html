@@ -439,18 +439,24 @@
       <section id="itab-teams" class="itab-panel hidden">
         <div class="surface-card">
           <div class="card-header">
-            <h2 class="card-title">Thuật toán Ghép Nhóm Sáng lập Cân bằng H–H–H (4–5 SV/Nhóm)</h2>
-            <div style="display:flex; gap:8px; align-items:center;" class="no-print">
+            <h2 class="card-title">Ghép Nhóm Sáng lập (Mặc định 5 SV/Nhóm &bull; Cân bằng H–H–H hoặc Ngẫu nhiên)</h2>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;" class="no-print">
               <label for="team-size-sel" style="font-size:13px; font-weight:700;">Cỡ nhóm:</label>
               <select id="team-size-sel" style="padding:6px 10px; border-radius:7px; border:1px solid var(--border, #cbd5e1);">
-                <option value="4" selected>4 thành viên / nhóm</option>
-                <option value="5">5 thành viên / nhóm</option>
+                <option value="4">4 thành viên / nhóm</option>
+                <option value="5" selected>5 thành viên / nhóm</option>
               </select>
-              <button class="btn btn-primary" id="btn-auto-group" type="button">Chạy Ghép Nhóm Tự động</button>
+              <label for="team-mode-sel" style="font-size:13px; font-weight:700;">Kiểu ghép:</label>
+              <select id="team-mode-sel" style="padding:6px 10px; border-radius:7px; border:1px solid var(--border, #cbd5e1);">
+                <option value="balanced" selected>Cân bằng H–H–H &amp; 8 trục</option>
+                <option value="random">Ngẫu nhiên hoàn toàn (Random)</option>
+              </select>
+              <button class="btn btn-primary" id="btn-auto-group" type="button">Chạy Ghép Nhóm</button>
+              <button class="btn btn-navy hidden" id="btn-export-teams-csv" type="button">Xuất Nhóm (.csv)</button>
             </div>
           </div>
           <div class="team-grid" id="teams-output-wrap">
-            <div class="diag-item">Nhấn <strong>"Chạy Ghép Nhóm Tự động"</strong> để hệ thống phân bổ đều Hustler, Hacker, Hipster và cân bằng năng lực 8 trục vào các nhóm.</div>
+            <div class="diag-item">Nhấn <strong>"Chạy Ghép Nhóm"</strong> để hệ thống chia thành các nhóm 5 sinh viên (theo kiểu Cân bằng H–H–H hoặc Ngẫu nhiên hoàn toàn).</div>
           </div>
         </div>
       </section>
@@ -460,16 +466,27 @@
         <div class="grid-2">
           <div class="surface-card">
             <div class="card-header">
-              <h2 class="card-title">Nạp hàng loạt Mã Niêm phong / Tệp .JSON của Sinh viên</h2>
+              <h2 class="card-title">Nhập Kết quả từ Google Forms / Microsoft Forms (Teams)</h2>
             </div>
+            <p class="muted" style="margin:0 0 10px; font-size:13.5px;">
+              Xuất file <strong>.CSV</strong> từ Google Sheets (Google Forms) hoặc Excel (Microsoft Teams / Forms), rồi tải lên đây — hệ thống tự khớp 28 câu hỏi (kể cả khi Form đã bật xáo trộn thứ tự câu), chấm 8 trục &amp; sẵn sàng ghép nhóm 5 người.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+              <label class="btn btn-primary" style="cursor:pointer;">
+                Tải file .CSV từ Google / MS Forms
+                <input id="file-import-csv" type="file" accept=".csv,.tsv,.txt" style="display:none;" />
+              </label>
+              <button class="btn" id="btn-download-gs" type="button">Tải Script tạo Google Form (.gs)</button>
+            </div>
+            <hr style="border:none; border-top:1px solid var(--border, #e2e8f0); margin:14px 0;" />
             <div class="field" style="margin-bottom:12px;">
-              <label for="bulk-tokens">Dán nhiều chuỗi <code>KNDM2:...</code> (mỗi dòng 1 sinh viên)</label>
-              <textarea id="bulk-tokens" rows="5" placeholder="KNDM2:...&#10;KNDM2:..."></textarea>
+              <label for="bulk-tokens">Hoặc dán Mã Niêm phong <code>KNDM2:...</code> (mỗi dòng 1 SV)</label>
+              <textarea id="bulk-tokens" rows="4" placeholder="KNDM2:...&#10;KNDM2:..."></textarea>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
-              <button class="btn btn-primary" id="btn-import-tokens" type="button">Giải mã &amp; Nhập Danh sách</button>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <button class="btn btn-navy" id="btn-import-tokens" type="button">Giải mã KNDM2</button>
               <label class="btn" style="cursor:pointer;">
-                Tải lên nhiều tệp .JSON
+                Tải tệp .JSON
                 <input id="file-import-json" type="file" accept=".json" multiple style="display:none;" />
               </label>
               <button class="btn btn-danger" id="btn-wipe-class" type="button">Xóa dữ liệu lớp</button>
@@ -486,7 +503,7 @@
             </div>
             <button class="btn btn-navy" id="btn-save-pin" type="button" style="margin-bottom:14px;">Lưu Mã PIN Mới</button>
             <div class="diag-item ok">
-              <strong>Mẹo gửi link khóa cứng cho Sinh viên:</strong> Khi chia sẻ đường dẫn trang web lên LMS hoặc Incrisive, hãy nối thêm <code>?student=1</code> vào cuối URL để ẩn hoàn toàn nút <em>"Cổng Giảng viên"</em> trên màn hình người làm khảo sát.
+              <strong>Mẹo gửi link khóa cứng cho Sinh viên:</strong> Khi chia sẻ đường dẫn trang web lên LMS hoặc Teams, hãy nối thêm <code>?student=1</code> vào cuối URL để ẩn hoàn toàn nút <em>"Cổng Giảng viên"</em> trên màn hình người làm khảo sát.
             </div>
           </div>
         </div>
@@ -1143,7 +1160,9 @@
       }
     };
 
-    // Smart H-H-H Team Formation Algorithm
+    let lastBuiltTeams = [];
+
+    // Smart H-H-H & Random Team Formation Algorithm
     document.getElementById('btn-auto-group').addEventListener('click', () => {
       const decoded = getDecodedSubmissions();
       const wrap = document.getElementById('teams-output-wrap');
@@ -1151,31 +1170,39 @@
         showToast('Cần tối thiểu 3–4 sinh viên để chạy thuật toán chia nhóm.');
         return;
       }
-      const targetSize = Number(document.getElementById('team-size-sel').value) || 4;
+      const targetSize = Number(document.getElementById('team-size-sel').value) || 5;
+      const mode = document.getElementById('team-mode-sel').value || 'balanced';
       const numTeams = Math.max(1, Math.round(decoded.length / targetSize));
       const teams = Array.from({ length: numTeams }, (_, i) => ({ name: `Nhóm ${i + 1}`, members: [] }));
 
-      // Distribute Hustlers, then Hackers, then Hipsters round-robin sorted by total desc
-      const buckets = {
-        Hustler: decoded.filter(x => x.resolvedRole === 'Hustler').sort((a, b) => b.total - a.total),
-        Hacker:  decoded.filter(x => x.resolvedRole === 'Hacker').sort((a, b) => b.total - a.total),
-        Hipster: decoded.filter(x => x.resolvedRole === 'Hipster').sort((a, b) => b.total - a.total)
-      };
-
-      let cursor = 0;
-      ['Hustler', 'Hacker', 'Hipster'].forEach(role => {
-        buckets[role].forEach(member => {
-          // Pick team with fewest of this role and smallest size
-          teams.sort((t1, t2) => {
-            const c1 = t1.members.filter(m => m.resolvedRole === role).length;
-            const c2 = t2.members.filter(m => m.resolvedRole === role).length;
-            if (c1 !== c2) return c1 - c2;
-            return t1.members.length - t2.members.length;
-          });
-          teams[0].members.push(member);
-          cursor++;
+      if (mode === 'random') {
+        const shuffled = shuffleArray(decoded);
+        shuffled.forEach((member, idx) => {
+          teams[idx % numTeams].members.push(member);
         });
-      });
+      } else {
+        // Distribute Hustlers, then Hackers, then Hipsters round-robin sorted by total desc
+        const buckets = {
+          Hustler: decoded.filter(x => x.resolvedRole === 'Hustler').sort((a, b) => b.total - a.total),
+          Hacker:  decoded.filter(x => x.resolvedRole === 'Hacker').sort((a, b) => b.total - a.total),
+          Hipster: decoded.filter(x => x.resolvedRole === 'Hipster').sort((a, b) => b.total - a.total)
+        };
+
+        ['Hustler', 'Hacker', 'Hipster'].forEach(role => {
+          buckets[role].forEach(member => {
+            teams.sort((t1, t2) => {
+              const c1 = t1.members.filter(m => m.resolvedRole === role).length;
+              const c2 = t2.members.filter(m => m.resolvedRole === role).length;
+              if (c1 !== c2) return c1 - c2;
+              return t1.members.length - t2.members.length;
+            });
+            teams[0].members.push(member);
+          });
+        });
+      }
+
+      lastBuiltTeams = teams;
+      document.getElementById('btn-export-teams-csv').classList.remove('hidden');
 
       const anon = document.getElementById('chk-anon-reveal').checked;
       wrap.innerHTML = teams.map((t, idx) => {
@@ -1196,7 +1223,7 @@
             <ul style="margin:0 0 12px; padding-left:18px; font-size:13.5px;">
               ${t.members.map(m => `
                 <li style="margin-bottom:4px;">
-                  <strong>${anon ? m.id : escapeHtml(m.name)}</strong>
+                  <strong>${anon ? m.id : escapeHtml(m.name)}</strong> (${escapeHtml(m.code)})
                   <span class="badge ${roleBadge(m.resolvedRole)}">${m.resolvedRole}</span>
                   &bull; ${m.total}/80đ &bull; ${m.hours}h/t
                 </li>
@@ -1207,7 +1234,25 @@
           </div>
         `;
       }).join('');
-      showToast(`Đã chia ${decoded.length} sinh viên thành ${teams.length} nhóm cân bằng!`);
+      showToast(`Đã chia ${decoded.length} SV thành ${teams.length} nhóm (${mode === 'random' ? 'Ngẫu nhiên' : 'Cân bằng H-H-H'})!`);
+    });
+
+    document.getElementById('btn-export-teams-csv').addEventListener('click', () => {
+      if (!lastBuiltTeams.length) return;
+      const rows = [['Nhom', 'Ho ten', 'Ma SV', 'Vai tro H-H-H', 'Tong diem (/80)', 'Gio/tuan', 'Do tin cay']];
+      lastBuiltTeams.forEach((t, idx) => {
+        t.members.forEach(m => {
+          rows.push([`Nhom ${idx + 1}`, m.name, m.code, m.resolvedRole, m.total, m.hours, m.reliability]);
+        });
+      });
+      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'danh-sach-chia-nhom-5sv.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file danh sách chia nhóm (.csv)!');
     });
 
     // Instructor Tabs & Auth
@@ -1311,6 +1356,172 @@
       updateSavedCounter();
       renderInstructorClass();
       showToast(`Đã nạp ${added} tệp phiếu khảo sát.`);
+    });
+
+    function normFormStr(s) {
+      return String(s || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    }
+
+    function parseFormCsvText(text) {
+      const clean = String(text || '').replace(/^\uFEFF/, '');
+      const firstLine = clean.split(/\r?\n/)[0] || '';
+      const tabCount = (firstLine.match(/\t/g) || []).length;
+      const commaCount = (firstLine.match(/,/g) || []).length;
+      const semiCount = (firstLine.match(/;/g) || []).length;
+      const delim = tabCount > commaCount && tabCount >= semiCount ? '\t' : (semiCount > commaCount ? ';' : ',');
+
+      const rows = [];
+      let row = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (clean[i + 1] === '"') { cur += '"'; i++; }
+            else inQuotes = false;
+          } else {
+            cur += ch;
+          }
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === delim) { row.push(cur); cur = ''; }
+          else if (ch === '\r') { /* skip CR */ }
+          else if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+          else cur += ch;
+        }
+      }
+      if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
+      return rows.filter(r => r.some(c => String(c || '').trim() !== ''));
+    }
+
+    function importFormCsv(text) {
+      const rows = parseFormCsvText(text);
+      if (rows.length < 2) return { added: 0, matchedCols: 0 };
+      const headers = rows[0].map(h => String(h || '').trim());
+      const normHeaders = headers.map(normFormStr);
+
+      let nameIdx = normHeaders.findIndex(h => /(ho ten|ho va ten|ten sinh vien|full name|\bname\b)/.test(h) && !/email|username/.test(h));
+      let codeIdx = normHeaders.findIndex(h => /(ma sv|mssv|ma sinh vien|student id|ma so)/.test(h));
+      const emailIdx = normHeaders.findIndex(h => /email/.test(h));
+      const hoursIdx = normHeaders.findIndex(h => /(so gio|gio cam ket|cam ket tuan|hours)/.test(h));
+      if (nameIdx === -1 && emailIdx !== -1) nameIdx = emailIdx;
+
+      // Match each QUESTION_BANK item to a column index (independent of shuffled order!)
+      const qColMap = {};
+      QUESTION_BANK.forEach(q => {
+        const qidNorm = normFormStr(q.id);
+        const qTextNorm = normFormStr(q.text);
+        const snippet = qTextNorm.slice(0, Math.min(36, qTextNorm.length));
+        const tailSnippet = qTextNorm.slice(Math.max(0, qTextNorm.length - 28));
+        let idx = normHeaders.findIndex(h => new RegExp('\\b' + qidNorm + '\\b').test(h));
+        if (idx === -1) idx = normHeaders.findIndex(h => h.includes(snippet) || (tailSnippet.length >= 16 && h.includes(tailSnippet)));
+        if (idx !== -1) qColMap[q.id] = idx;
+      });
+
+      const matchedCols = Object.keys(qColMap).length;
+      if (matchedCols === 0) return { added: 0, matchedCols: 0 };
+
+      let added = 0;
+      const seenCodes = new Set(store.submissions.map(s => (s.code || s.name || '').toLowerCase()));
+      for (let r = 1; r < rows.length; r++) {
+        const cols = rows[r];
+        const rawName = nameIdx !== -1 ? String(cols[nameIdx] || '').trim() : '';
+        const rawCode = codeIdx !== -1 ? String(cols[codeIdx] || '').trim() : (emailIdx !== -1 ? String(cols[emailIdx] || '').split('@')[0].trim() : '');
+        const name = rawName || rawCode || `Sinh viên #${r}`;
+        const code = rawCode || `SV${String(r).padStart(2, '0')}`;
+        const dedupKey = `${code}`.toLowerCase();
+        if (seenCodes.has(dedupKey)) continue;
+
+        let hours = 7;
+        if (hoursIdx !== -1) {
+          const hm = String(cols[hoursIdx] || '').match(/\d+/);
+          if (hm) hours = Math.max(1, Math.min(30, Number(hm[0])));
+        }
+
+        const ans = {};
+        QUESTION_BANK.forEach(q => {
+          const ci = qColMap[q.id];
+          const valStr = ci !== undefined ? String(cols[ci] || '').trim() : '';
+          if (q.type === 'likert') {
+            const numMatch = valStr.match(/[1-5]/);
+            ans[q.id] = numMatch ? Number(numMatch[0]) : 3;
+          } else {
+            const vNorm = normFormStr(valStr);
+            let opt = q.options.find(o => vNorm.includes(normFormStr(o.key)));
+            if (!opt) {
+              opt = q.options.find(o => {
+                const on = normFormStr(o.text);
+                return vNorm && (vNorm.includes(on.slice(0, 24)) || on.includes(vNorm.slice(0, 24)));
+              });
+            }
+            ans[q.id] = opt ? opt.key : q.options[0].key;
+          }
+        });
+
+        const receiptId = 'FM-' + String(Math.floor(1000 + Math.random() * 9000));
+        const nowStr = new Date().toLocaleString('vi-VN');
+        const profile = computeProfile(ans, { id: receiptId, name, code, hours, submittedAt: nowStr });
+        const token = encodeToken(profile);
+        store.submissions.push({ receiptId, name, code, submittedAt: nowStr, token });
+        seenCodes.add(dedupKey);
+        added++;
+      }
+      return { added, matchedCols };
+    }
+
+    document.getElementById('file-import-csv').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const text = await f.text();
+      const res = importFormCsv(text);
+      if (res.matchedCols === 0) {
+        showToast('Không khớp được cột câu hỏi 28 câu trong file CSV. Hãy kiểm tra lại file xuất từ Google/MS Forms.');
+      } else {
+        saveStore();
+        updateSavedCounter();
+        renderInstructorClass();
+        showToast(`Đã khớp ${res.matchedCols}/28 câu và nhập ${res.added} sinh viên từ Form!`);
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-download-gs').addEventListener('click', () => {
+      const gsLines = [
+        'function createStartupSurveyForm() {',
+        '  var form = FormApp.create("Khảo sát Hành vi & Định vị Vai trò Nhóm Sáng lập (28 câu)");',
+        '  form.setDescription("Khảo sát định hướng hành vi làm việc nhóm cho Học phần Dự án Khởi nghiệp ĐMST. Vui lòng trả lời trung thực theo phản xạ tự nhiên.");',
+        '  form.setShuffleQuestions(false);',
+        '  form.addTextItem().setTitle("Họ và tên sinh viên").setRequired(true);',
+        '  form.addTextItem().setTitle("Mã số sinh viên (MSSV)").setRequired(true);',
+        '  form.addTextItem().setTitle("Số giờ thực tế bạn có thể cam kết/tuần cho dự án (nhập số, vd: 7)").setRequired(true);',
+        '  var sec2 = form.addPageBreakItem().setTitle("Phần 2: Thang đo Hành vi & Phản xạ Tình huống");',
+        '  // Lưu ý: Trong Google Form, bấm Cài đặt -> Bản trình bày -> Bật Xáo trộn thứ tự câu hỏi nếu muốn trộn Phần 2'
+      ];
+      QUESTION_BANK.forEach(q => {
+        if (q.type === 'likert') {
+          gsLines.push(`  form.addScaleItem().setTitle(${JSON.stringify(`[${q.id.toUpperCase()}] ${q.text}`)}).setBounds(1, 5).setLabels("Hoàn toàn không đúng", "Rất đúng với tôi").setRequired(true);`);
+        } else {
+          const choices = q.options.map(o => JSON.stringify(o.text)).join(', ');
+          gsLines.push(`  form.addMultipleChoiceItem().setTitle(${JSON.stringify(`[${q.id.toUpperCase()}] ${q.text}`)}).setChoiceValues([${choices}]).setRequired(true);`);
+        }
+      });
+      gsLines.push('  Logger.log("Link chỉnh sửa Form: " + form.getEditUrl());');
+      gsLines.push('  Logger.log("Link gửi sinh viên: " + form.getPublishedUrl());');
+      gsLines.push('}');
+      const blob = new Blob([gsLines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Tao_Google_Form_28_Cau.gs';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải Tao_Google_Form_28_Cau.gs (dán vào script.google.com để tạo Form tự động)!');
     });
 
     document.getElementById('btn-wipe-class').addEventListener('click', () => {
