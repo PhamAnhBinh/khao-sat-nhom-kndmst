@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài đọc &amp; Chuẩn bị Trước Buổi 4: Sáng tạo Đa chiều &amp; Sàng lọc Ý tưởng (1.4.2)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
+      font-size: 15px; line-height: 1.65; color: #0f172a; background: #f3f6fb;
+    }
+    a { color: #0d7a8a; font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 68px; }
+
+    .hero {
+      background: linear-gradient(135deg, #0f2547 0%, #163a6e 56%, #0d7a8a 100%);
+      color: #ffffff; border-radius: 16px; padding: 30px 28px; margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(15, 37, 71, 0.16); border-left: 6px solid #f59e0b;
+    }
+    .hero-kicker {
+      display: inline-block; background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28); color: #5eead4;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(22px, 3.2vw, 31px); line-height: 1.24; font-weight: 800; }
+    .hero p { margin: 0 0 18px; color: #e0f2fe; max-width: 820px; font-size: 14.5px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; border: 1px solid transparent; text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-cta { background: #f59e0b; color: #0f172a; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35); }
+    .btn-cta:hover { background: #fbbf24; }
+    .btn-teal { background: #0d7a8a; color: #ffffff; }
+    .btn-teal:hover { background: #0f766e; }
+    .btn-ghost-light { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.32); color: #ffffff; }
+    .btn-outline { background: #ffffff; border-color: #cbd5e1; color: #0f2547; }
+    .btn-outline:hover { background: #f8fafc; }
+
+    .quick-nav {
+      position: sticky; top: 10px; z-index: 40;
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px);
+      border: 1px solid #cbd5e1; border-radius: 12px; padding: 9px 14px;
+      margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15, 37, 71, 0.08);
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-pill {
+      padding: 5px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      color: #0f2547; background: #eff6ff; border: 1px solid #dbeafe;
+    }
+    .nav-pill:hover { background: #0d7a8a; color: #ffffff; text-decoration: none; }
+
+    .card {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px;
+      padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+    .sec-tag {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+      background: #f0fdfa; color: #0d7a8a; border: 1px solid #99f6e4; margin-bottom: 8px;
+    }
+    .sec-tag.amber { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .sec-tag.navy { background: #eff6ff; color: #0f2547; border-color: #bfdbfe; }
+    .sec-tag.coral { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+
+    h2 { margin: 0 0 10px; font-size: 20px; color: #0f2547; line-height: 1.3; }
+    h3 { margin: 14px 0 6px; font-size: 16px; color: #0f2547; }
+    p { margin: 0 0 10px; color: #334155; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 12px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+    .sub-box {
+      border: 1px solid #e2e8f0; border-radius: 11px; padding: 14px 16px; background: #f8fafc;
+    }
+    .sub-box.highlight { background: #f0fdfa; border-color: #0d7a8a; }
+    .sub-box.warn { background: #fffbeb; border-color: #f59e0b; }
+    .sub-box.danger { background: #fef2f2; border-color: #ef4444; }
+    .sub-box h4 { margin: 0 0 6px; font-size: 14.5px; color: #0f2547; }
+
+    .callout {
+      border-left: 4px solid #0d7a8a; background: #f0fdfa; padding: 12px 15px; border-radius: 8px; margin: 12px 0;
+    }
+    .callout.amber { border-left-color: #d97706; background: #fffbeb; }
+    .callout.coral { border-left-color: #dc2626; background: #fef2f2; }
+
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+    th, td { border: 1px solid #cbd5e1; padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: #0f2547; color: #ffffff; font-weight: 700; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* SCAMPER Interactive Tabs */
+    .scamper-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .scamper-btn {
+      flex: 1; min-width: 90px; padding: 10px 8px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+      background: #ffffff; cursor: pointer; text-align: center; font-weight: 800; color: #0f2547; transition: all 0.15s;
+    }
+    .scamper-btn span { display: block; font-size: 11px; font-weight: 600; color: #64748b; margin-top: 2px; }
+    .scamper-btn.active { background: #0d7a8a; border-color: #0d7a8a; color: #ffffff; box-shadow: 0 4px 10px rgba(13,122,138,0.28); }
+    .scamper-btn.active span { color: #ccfbf1; }
+    .scamper-detail {
+      border: 1.5px solid #0d7a8a; background: #f0fdfa; border-radius: 12px; padding: 16px 18px;
+    }
+
+    /* Interactive Calculators */
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 10px; }
+    .slider-row {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px;
+    }
+    .slider-head { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; color: #0f2547; margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: #0d7a8a; cursor: pointer; }
+    .result-banner {
+      margin-top: 14px; padding: 14px 16px; border-radius: 11px; border: 1.5px solid #059669; background: #ecfdf5;
+    }
+    .result-banner.veto { border-color: #dc2626; background: #fef2f2; }
+    .result-banner.warn { border-color: #d97706; background: #fffbeb; }
+
+    /* Form Controls */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 700; color: #0f2547; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-family: inherit; font-size: 14px; background: #ffffff;
+    }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .word-counter { font-size: 12.5px; font-weight: 700; margin-top: 4px; }
+    .status-toast {
+      margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 700;
+      display: none;
+    }
+    .status-toast.ok { display: block; background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
+    .status-toast.err { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+
+    .footer-note { text-align: center; color: #64748b; font-size: 13px; margin-top: 26px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-kicker">Tài liệu Phát Trước lớp • Tập 4 / Buổi 4 • Bài 1 — Mục 1.4.2</div>
+      <h1>Sáng tạo Đa chiều &amp; Sàng lọc Lựa chọn Ý tưởng Khởi nghiệp</h1>
+      <p>Đọc chuẩn bị ~20 phút trước khi vào Workshop 50 phút trên lớp: Nắm 4 quy luật Tập kích não, 7 thao tác SCAMPER, 3 Ma trận Đánh giá Sơ bộ và Máy tính Chấm điểm Quy tắc Veto để chọn đúng 01 Ý tưởng Vàng cho Hồ sơ A1 (40% trọng số).</p>
+      <div class="hero-actions">
+        <a class="btn btn-cta" href="#phieu-teams">Soạn Phiếu Chuẩn bị Teams</a>
+        <a class="btn btn-teal" href="#scamper-lab">Khám phá SCAMPER</a>
+        <a class="btn btn-ghost-light" href="#may-tinh-diem">Thử Chấm điểm Veto</a>
+      </div>
+    </header>
+
+    <nav class="quick-nav" aria-label="Điều hướng nhanh">
+      <div class="nav-pills">
+        <a class="nav-pill" href="#lo-trinh">1. Lộ trình 1.4.2</a>
+        <a class="nav-pill" href="#nguon-sang-tao">2. Nguồn &amp; Brainstorming</a>
+        <a class="nav-pill" href="#scamper-lab">3. SCAMPER 7 chiều</a>
+        <a class="nav-pill" href="#ba-ma-tran">4. 3 Ma trận Sơ bộ</a>
+        <a class="nav-pill" href="#may-tinh-diem">5. Máy tính Veto &amp; 10–15 từ</a>
+        <a class="nav-pill" href="#phieu-teams">6. Xuất Phiếu Teams</a>
+      </div>
+    </nav>
+
+    <!-- 1. Lộ trình -->
+    <section class="card" id="lo-trinh">
+      <span class="sec-tag navy">Định vị Chương trình Học phần (30 tiết)</span>
+      <h2>1. Buổi 4 nằm ở đâu trong Mục lục &amp; Rubric A1?</h2>
+      <p>Chương trình Phần Khởi nghiệp Đổi mới Sáng tạo gồm 3 bài lớn: <strong>Bài 1 (12t: 1.1–1.5)</strong>, <strong>Bài 2 (10t: 2.1–2.3)</strong> và <strong>Bài 3 (8t: 3.1–3.3)</strong>. Sau khi hoàn tất <em>Hệ sinh thái (1.3)</em> và mang về 02–05 ý tưởng thô từ <em>Buổi 3 (1.4.1)</em>, hôm nay <strong>Buổi 4</strong> tập trung trọn vẹn vào <strong>Mục 1.4.2: Tìm kiếm, sáng tạo và đánh giá, lựa chọn ý tưởng</strong>.</p>
+      <div class="callout amber">
+        <strong>Trọng số 40% của Hồ sơ GĐ 1 (A1 — 25% điểm học phần):</strong> Để đạt mức M4–M5, nhóm bắt buộc phải so sánh thuyết phục từ <strong>02–03 ý tưởng trở lên</strong> bằng ma trận tiêu chí minh bạch thay vì chọn cảm tính một ý tưởng đầu tiên!
+      </div>
+    </section>
+
+    <!-- 2. Nguồn & Tư duy sáng tạo -->
+    <section class="card" id="nguon-sang-tao">
+      <span class="sec-tag">Kênh Nguồn &amp; Tập kích não • KSKD 4.2.2</span>
+      <h2>2. Nguồn Ý tưởng, Tránh Bẫy “Đường thẳng” &amp; Brainwriting 6-3-5</h2>
+      <div class="grid-2">
+        <div class="sub-box highlight">
+          <h4>Phương pháp Kinh nghiệm (2 Cấp độ)</h4>
+          <p>Khoảng 50–90% ý tưởng khởi sự xuất phát từ trải nghiệm thực tế và <em>Nguyên lý Hành lang</em>:</p>
+          <ul>
+            <li><strong>Mức độ thấp:</strong> Cải tiến nhẹ sản phẩm/dịch vụ sẵn có hoặc chuyển sang địa bàn mới.</li>
+            <li><strong>Mức độ cao:</strong> Phối hợp trải nghiệm cá nhân với số liệu thống kê, điều tra thị trường và công nghệ mới.</li>
+          </ul>
+        </div>
+        <div class="sub-box warn">
+          <h4>Thư viện, Internet &amp; Tránh Bẫy “Đường thẳng”</h4>
+          <p>Tránh bám chết lấy đúng 01 ý tưởng đầu tiên! Hãy đọc báo cáo ngành trên <a href="https://www.statista.com/" target="_blank" rel="noopener">Statista</a>, <a href="https://www.decisionlab.co/" target="_blank" rel="noopener">Decision Lab</a>, cài <a href="https://www.google.com/alerts" target="_blank" rel="noopener">Google Alerts</a>, tra <a href="https://patents.google.com/" target="_blank" rel="noopener">Google Patents</a> / <a href="https://www.wipo.int/portal/en/index.html" target="_blank" rel="noopener">WIPO</a> và quan sát hành vi thực.</p>
+          <p style="margin-bottom:0;"><strong>Rào chắn:</strong> Loại ngay ý tưởng vi phạm pháp luật, lao động tay nghề thấp kém giá rẻ hoặc gây ô nhiễm không kiểm soát.</p>
+        </div>
+      </div>
+
+      <h3>4 Quy luật Kỷ luật Tập kích não &amp; Chiến thuật Im lặng 6-3-5</h3>
+      <div class="grid-2">
+        <div class="sub-box">
+          <h4>4 Quy luật Brainstorming (Minh An &amp; cs., 2018)</h4>
+          <ol style="margin:6px 0 0; padding-left:18px;">
+            <li><strong>Không chỉ trích sớm:</strong> Cấm chê bai, cười nhạt hay nhíu mày khi đồng đội đang nói.</li>
+            <li><strong>Tự do &amp; Số lượng:</strong> Khuyến khích ý tưởng bay bổng, táo bạo.</li>
+            <li><strong>Tốc độ cao:</strong> Ghi nhanh hạt nhân ý tưởng, không dừng tranh luận.</li>
+            <li><strong>Nhảy cóc:</strong> Mượn ý người trước để nâng cấp/ghép thành ý mới.</li>
+          </ol>
+        </div>
+        <div class="sub-box">
+          <h4>Nhóm Tập trung &amp; Brainwriting 6-3-5</h4>
+          <p><strong>Nhóm tập trung (5–10 người):</strong> Như Case <em>Starbucks</em> phát hiện khách quen muốn mua túi <strong>3–5 pound giá sỉ</strong> thay vì túi 1 pound nhanh hết.</p>
+          <p style="margin-bottom:0;"><strong>Brainwriting 6-3-5 (tại lớp 3' × 3 vòng):</strong> Mọi thành viên im lặng viết 3 ý rồi chuyền giấy sang phải để bạn nhảy cóc — sau 10 phút thu về <strong>45 ý tưởng công bằng</strong>, không bị thành viên nói nhiều lấn át!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive SCAMPER Explorer -->
+    <section class="card" id="scamper-lab">
+      <span class="sec-tag">Công cụ Đột phá • Bấm từng chữ cái để khám phá</span>
+      <h2>3. Kỹ thuật SCAMPER: Biến Ý tưởng Quen thành Giải pháp Độc đáo</h2>
+      <p>Hệ thống hóa bởi Bob Eberle (dựa trên Alex Osborn), SCAMPER giúp nhóm thoát khỏi vùng “sao chép 0 điểm” bằng 7 thao tác biến đổi trực diện:</p>
+      <div class="scamper-bar" id="scamperBar">
+        <button class="scamper-btn active" type="button" data-k="S">S<span>Substitute</span></button>
+        <button class="scamper-btn" type="button" data-k="C">C<span>Combine</span></button>
+        <button class="scamper-btn" type="button" data-k="A">A<span>Adapt</span></button>
+        <button class="scamper-btn" type="button" data-k="M">M<span>Modify</span></button>
+        <button class="scamper-btn" type="button" data-k="P">P<span>Put to use</span></button>
+        <button class="scamper-btn" type="button" data-k="E">E<span>Eliminate</span></button>
+        <button class="scamper-btn" type="button" data-k="R">R<span>Reverse</span></button>
+      </div>
+      <div class="scamper-detail" id="scamperDetail"></div>
+    </section>
+
+    <!-- 4. Preliminary 3 Matrices -->
+    <section class="card" id="ba-ma-tran">
+      <span class="sec-tag amber">Tầng 1 • Phễu Lọc Sơ bộ (KSKD 4.2.3.1)</span>
+      <h2>4. Ba Ma trận Sàng lọc Nhanh Trước khi Chấm Điểm Chi tiết</h2>
+      <div class="grid-3">
+        <div class="sub-box">
+          <h4>1. Ma trận Tốt / Xấu (0–10đ)</h4>
+          <p><strong>10đ:</strong> SP mới + Tổ chức mới (<em>Cà phê + Co-working</em>).<br><strong>8đ:</strong> SP mới trên nền cũ.<br><strong>2–6đ:</strong> Cải tiến SP / TC mới (<em>VIET-MEAL</em>).<br><strong>0đ:</strong> Sao chép hoàn toàn.<br><em>Điều chỉnh ±2đ theo hậu thuẫn &amp; giá.</em></p>
+        </div>
+        <div class="sub-box warn">
+          <h4>2. Ma trận Rủi ro</h4>
+          <p>Đặt lên 2 trục <strong>Xác suất × Tác động</strong>:<br>• <strong>Vùng Đỏ (Cao × Cao):</strong> Loại hoặc rút gọn mô hình ngay.<br>• <strong>Vùng Vàng:</strong> Chấp nhận có kiểm soát (VD: <em>Cà phê Co-working</em> vắng mùa thi -> bán thẻ tháng &amp; cho CLB thuê tổ chức).</p>
+        </div>
+        <div class="sub-box danger">
+          <h4>3. Ma trận Hợp pháp &amp; SHTT</h4>
+          <p>Phân loại <strong>Hợp pháp / Bị cấm / Có điều kiện</strong>:<br>• Mở nhà thuốc / app y tế cần Bằng Dược sĩ/Bác sĩ; F&amp;B cần ATTP &amp; PCCC.<br>• Kiểm tra tên/sáng chế tránh đụng SHTT trên <a href="https://www.wipo.int/portal/en/index.html" target="_blank" rel="noopener">WIPO</a>.</p>
+        </div>
+      </div>
+
+      <div class="sub-box highlight" style="margin-top:10px;">
+        <h4>Kiểm tra Nhanh Điểm Ma trận Tốt / Xấu &amp; Rủi ro cho Ý tưởng của Bạn</h4>
+        <div class="grid-2">
+          <div class="field" style="margin:0;">
+            <label for="mProd">Mức độ mới của Sản phẩm / Dịch vụ</label>
+            <select id="mProd">
+              <option value="new">Sản phẩm/Mô hình hoàn toàn mới (Mới)</option>
+              <option value="imp">Sản phẩm hiện tại có cải tiến (Cải tiến)</option>
+              <option value="old">Sản phẩm giống hệt thị trường (Hiện tại)</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="mOrg">Mức độ mới của Tổ chức / Cách vận hành</label>
+            <select id="mOrg">
+              <option value="new">Tổ chức / Kênh phân phối mới</option>
+              <option value="old">Tổ chức / Mô hình cửa hàng sẵn có</option>
+            </select>
+          </div>
+        </div>
+        <div id="matrixPreview" style="margin-top:10px; font-weight:700; color:#0f2547;"></div>
+      </div>
+    </section>
+
+    <!-- 5. Detailed Scoring Calculator & 10-15 word Pitch -->
+    <section class="card" id="may-tinh-diem">
+      <span class="sec-tag coral">Tầng 2 • Đánh giá Chi tiết &amp; Quy tắc Veto (KSKD 4.2.3.2)</span>
+      <h2>5. Máy tính Chấm điểm 6 Tiêu chí (Thang 0–10) &amp; Quy tắc Veto</h2>
+      <p><strong>Đối chiếu thang điểm:</strong> Giáo trình KSKD dùng thang <code>0–2–4–6</code> (loại nếu Tổng &lt; 20/30 hoặc &lt; 24/36, có tiêu chí &lt; 4, hoặc Độc đáo &lt; 6). Tại lớp, ta dùng thang <code>0–10</code> (loại ngay nếu có tiêu chí &lt; 5/10 hoặc <strong>Tính độc đáo &lt; 6/10</strong>). Kéo thanh trượt dưới đây để thử chấm 1 ý tưởng của bạn:</p>
+
+      <div class="calc-grid">
+        <div class="slider-row">
+          <div class="slider-head"><span>1. Hiểu biết về ngành KD</span><span id="v1">7/10</span></div>
+          <input type="range" id="c1" min="0" max="10" value="7" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>2. Kinh nghiệm trong lĩnh vực</span><span id="v2">6/10</span></div>
+          <input type="range" id="c2" min="0" max="10" value="6" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>3. Kỹ năng đặc thù của nhóm</span><span id="v3">7/10</span></div>
+          <input type="range" id="c3" min="0" max="10" value="7" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>4. Khả năng thâm nhập thị trường</span><span id="v4">6/10</span></div>
+          <input type="range" id="c4" min="0" max="10" value="6" />
+        </div>
+        <div class="slider-row" style="border-color:#f59e0b; background:#fffbeb;">
+          <div class="slider-head"><span>5. Tính Độc đáo (Veto &ge; 6)</span><span id="v5">7/10</span></div>
+          <input type="range" id="c5" min="0" max="10" value="7" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>6. Hấp dẫn KH, Chi phí &amp; Môi trường</span><span id="v6">7/10</span></div>
+          <input type="range" id="c6" min="0" max="10" value="7" />
+        </div>
+      </div>
+
+      <div class="result-banner" id="scoreResult"></div>
+
+      <div class="callout" style="margin-top:14px;">
+        <strong>Bước 4 — Quy tắc Câu Mô tả Lõi 10–15 Từ:</strong> Sau khi chọn được ý tưởng thắng cuộc, hãy diễn đạt rành mạch trong 1 câu ngắn (10–15 từ lõi) và làm rõ đủ 3 hợp phần: <em>(1) Đặc tính Sản phẩm/DV, (2) Dịch vụ Khách hàng, (3) Chân dung Khách hàng mục tiêu cụ thể</em>.
+      </div>
+    </section>
+
+    <!-- 6. Pre-class Prep Sheet Export for Microsoft Teams -->
+    <section class="card" id="phieu-teams">
+      <span class="sec-tag navy">Chuẩn bị Trước Buổi 4 • Nộp Microsoft Teams</span>
+      <h2>6. Phiếu Chuẩn bị Cá nhân (Xuất bản Copy / Tệp .TXT Nộp Teams)</h2>
+      <p>Hoàn thành nhanh phần chuẩn bị này (sau đó làm bài Quiz ngắn theo link Giảng viên giao để ghi nhận điểm chuyên cần). Hệ thống không chấm hay lưu câu trả lời trên trang web — bạn tự xuất phiếu để dán vào Microsoft Teams.</p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="sLop">Chọn Lớp học phần</label>
+          <select id="sLop">
+            <option value="Lớp 05">Lớp 05</option>
+            <option value="Lớp 06">Lớp 06</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sMssv">Mã số Sinh viên (MSSV)</label>
+          <input type="text" id="sMssv" placeholder="Ví dụ: 241100..." />
+        </div>
+        <div class="field">
+          <label for="sName">Họ và Tên đầy đủ</label>
+          <input type="text" id="sName" placeholder="Nguyễn Văn A" />
+        </div>
+        <div class="field">
+          <label for="sGroup">Tên Nhóm / Mã Nhóm dự kiến</label>
+          <input type="text" id="sGroup" placeholder="Nhóm 03..." />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="qScamper">1. Ý tưởng cá nhân &amp; Chữ cái SCAMPER bạn áp dụng (S, C, A, M, P, E hay R) để tạo khác biệt:</label>
+        <textarea id="qScamper" placeholder="Ghi ý tưởng thô + biến đổi SCAMPER của riêng bạn..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="qLegal">2. Kiểm tra nhanh Ma trận Hợp pháp &amp; Rủi ro (cần giấy phép ATTP/PCCC/Dược/SHTT hay rào cản gì?):</label>
+        <textarea id="qLegal" placeholder="Liệt kê 1 rủi ro chính + 1 yêu cầu pháp lý liên quan..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="qPitch">3. Thử viết Tuyên ngôn Ý tưởng Lõi trong khoảng 10–15 từ (SP + Khách hàng + Lợi thế):</label>
+        <input type="text" id="qPitch" placeholder="Ví dụ: Hộp bã mía phủ sinh học chịu nhiệt 95°C thay hộp xốp cho quán cơm." />
+        <div class="word-counter" id="wordCount">Số từ hiện tại: 0 từ (Mục tiêu chuẩn: 10–15 từ)</div>
+      </div>
+
+      <div class="hero-actions" style="margin-top:14px;">
+        <button class="btn btn-cta" type="button" id="btnCopy">Sao chép Phiếu Trả lời Tự luận (Ctrl+V vào Teams)</button>
+        <button class="btn btn-teal" type="button" id="btnDownload">Tải Phiếu Chuẩn bị (.txt)</button>
+      </div>
+      <div class="callout amber" style="margin-top:12px;">
+        <strong>Hướng dẫn nộp bài trên Microsoft Teams:</strong><br>
+        • Bấm <strong>Sao chép Phiếu Trả lời Tự luận</strong> &rarr; dán (<code>Ctrl + V</code>) thẳng vào ô trả lời / bài tập trên Microsoft Teams; hoặc<br>
+        • Bấm <strong>Tải Phiếu Chuẩn bị (.txt)</strong> để đính kèm thẳng tệp <code>.txt</code> lên bài tập Teams.
+      </div>
+      <div id="statusToast" class="status-toast"></div>
+    </section>
+
+    <p class="footer-note">Học liệu Học phần Dự án Khởi nghiệp Đổi mới Sáng tạo • Chuẩn bị Buổi 4 (Mục 1.4.2)</p>
+  </div>
+
+  <script>
+    (function() {
+      var scamperData = {
+        S: {
+          title: 'S — Substitute (Thay thế)',
+          q: 'Có thể thay thế nguyên vật liệu, thành phần, công nghệ hoặc quy trình nào bằng yếu tố tối ưu hơn?',
+          ex: 'Case GreenBox: Thay hộp xốp nhựa dùng 1 lần bằng vật liệu ép định hình từ bã mía, rơm rạ phủ lớp chống thấm sinh học chịu sốt nóng.'
+        },
+        C: {
+          title: 'C — Combine (Kết hợp)',
+          q: 'Có thể kết hợp hai hay nhiều tính năng, sản phẩm, dịch vụ hoặc không gian thành một giải pháp tích hợp không?',
+          ex: 'Case Cà phê + Co-working SV: Ghép quán đồ uống với bàn học cá nhân có ổ điện & màn hình; hoặc cảm biến đo điện năng nhà trọ + app cảnh báo.'
+        },
+        A: {
+          title: 'A — Adapt (Thích nghi)',
+          q: 'Có thể điều chỉnh mô hình hoặc giải pháp đã thành công ở lĩnh vực/quốc gia khác cho phù hợp bối cảnh mới không?',
+          ex: 'Áp dụng mô hình học vi mô (Micro-learning) 5 phút/ngày từ ứng dụng giải trí sang luyện tiếng Anh giao tiếp chuyên ngành cho sinh viên.'
+        },
+        M: {
+          title: 'M — Modify / Magnify / Minify (Điều chỉnh)',
+          q: 'Có thể phóng đại, thu nhỏ, tăng tốc hay nâng cấp thuộc tính nào của sản phẩm hiện tại?',
+          ex: 'Thu nhỏ trạm quan trắc chất lượng nước đắt tiền thành phao cảm biến IoT giá rẻ phù hợp từng ao nuôi thủy sản hộ nông dân.'
+        },
+        P: {
+          title: 'P — Put to other uses (Mục đích khác)',
+          q: 'Sản phẩm, công nghệ hoặc phụ phẩm này có thể phục vụ nhóm khách hàng hay công dụng mới nào?',
+          ex: 'Tận dụng bã cà phê tại các chuỗi cửa hàng đồ uống để sản xuất viên nén khử mùi tự nhiên và giá thể trồng nấm / phân bón hữu cơ.'
+        },
+        E: {
+          title: 'E — Eliminate (Loại bỏ)',
+          q: 'Có thể cắt giảm khâu trung gian, chi phí rườm rà hoặc tính năng thừa nào để đơn giản hóa trải nghiệm?',
+          ex: 'Loại bỏ nhiều tầng thương lái trung gian bằng sàn đặt hàng kết nối trực tiếp hợp tác xã nông sản với bếp ăn tập thể & KTX.'
+        },
+        R: {
+          title: 'R — Reverse / Rearrange (Đảo ngược / Sắp xếp lại)',
+          q: 'Có thể đảo ngược trình tự quy trình hoặc thay đổi hoàn toàn mô hình trả tiền truyền thống không?',
+          ex: 'Chuyển từ bán đứt máy lọc nước công nghiệp chi phí cao sang cho thuê thiết bị & thu phí theo từng m3 nước sạch sử dụng; hoặc gói thuê bao bữa sáng VIET-MEAL.'
+        }
+      };
+
+      var bar = document.getElementById('scamperBar');
+      var detail = document.getElementById('scamperDetail');
+      function showScamper(k) {
+        var d = scamperData[k];
+        if (!d) return;
+        bar.querySelectorAll('.scamper-btn').forEach(function(b) {
+          b.classList.toggle('active', b.getAttribute('data-k') === k);
+        });
+        detail.innerHTML =
+          '<h3 style="margin:0 0 6px; color:#0f2547;">' + d.title + '</h3>' +
+          '<p style="margin:0 0 6px;"><strong>Câu hỏi gợi mở:</strong> ' + d.q + '</p>' +
+          '<p style="margin:0; color:#0d7a8a;"><strong>Ví dụ thực tế VN:</strong> ' + d.ex + '</p>';
+      }
+      bar.addEventListener('click', function(e) {
+        var btn = e.target.closest('.scamper-btn');
+        if (btn) showScamper(btn.getAttribute('data-k'));
+      });
+      showScamper('S');
+
+      // Matrix calculator
+      var mProd = document.getElementById('mProd');
+      var mOrg = document.getElementById('mOrg');
+      var matrixPreview = document.getElementById('matrixPreview');
+      function updateMatrix() {
+        var p = mProd.value;
+        var o = mOrg.value;
+        var pts = 0;
+        var lbl = '';
+        if (p === 'new' && o === 'new') { pts = 10; lbl = '10/10 điểm — Ý tưởng Xuất sắc (Đột phá cả sản phẩm & tổ chức)'; }
+        else if (p === 'new' && o === 'old') { pts = 8; lbl = '8/10 điểm — Ý tưởng Hay (Sản phẩm mới trên nền tảng có sẵn)'; }
+        else if (p === 'imp' && o === 'new') { pts = 6; lbl = '6/10 điểm — Ý tưởng Trung bình khá (Cải tiến + Tổ chức mới)'; }
+        else if (p === 'imp' && o === 'old') { pts = 4; lbl = '4/10 điểm — Cải tiến nhỏ trên mô hình cũ (Cần thêm SCAMPER)'; }
+        else if (p === 'old' && o === 'new') { pts = 2; lbl = '2/10 điểm — Chỉ mở địa điểm/tổ chức mới, SP giống thị trường'; }
+        else { pts = 0; lbl = '0/10 điểm — Ý tưởng tồi / Sao chép thuần túy (Hãy chạy SCAMPER ngay!)'; }
+        matrixPreview.textContent = 'Định vị Ma trận Tốt/Xấu: ' + lbl;
+        matrixPreview.style.color = pts >= 8 ? '#059669' : (pts >= 4 ? '#d97706' : '#dc2626');
+      }
+      mProd.addEventListener('change', updateMatrix);
+      mOrg.addEventListener('change', updateMatrix);
+      updateMatrix();
+
+      // Veto scoring calculator
+      var ids = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'];
+      var scoreResult = document.getElementById('scoreResult');
+      function updateScore() {
+        var vals = ids.map(function(id, i) {
+          var el = document.getElementById(id);
+          var val = parseInt(el.value, 10) || 0;
+          document.getElementById('v' + (i + 1)).textContent = val + '/10';
+          return val;
+        });
+        var sum = vals.reduce(function(a, b) { return a + b; }, 0);
+        var uniq = vals[4];
+        var lowItems = [];
+        vals.forEach(function(v, i) {
+          if (v < 5) lowItems.push('Tiêu chí ' + (i + 1) + ' (' + v + '/10)');
+        });
+        scoreResult.className = 'result-banner';
+        if (uniq < 6) {
+          scoreResult.classList.add('veto');
+          scoreResult.innerHTML = '<strong>KẾT LUẬN VETO — LOẠI / SỬA LẠI:</strong> Tổng = ' + sum + '/60đ, nhưng <strong>Tính độc đáo = ' + uniq + '/10 (&lt; 6/10)</strong>. Vi phạm chốt chặn chống sao chép -> Quay lại SCAMPER nâng cấp sản phẩm!';
+        } else if (lowItems.length > 0) {
+          scoreResult.classList.add('warn');
+          scoreResult.innerHTML = '<strong>CẢNH BÁO ĐIỂM LIỆT (&lt; 5/10):</strong> Tổng = ' + sum + '/60đ, nhưng vướng ' + lowItems.join(', ') + '. Cần bổ sung Mentor/kỹ năng hoặc chuyển hướng an toàn hơn.';
+        } else {
+          scoreResult.innerHTML = '<strong>ĐẠT CHUẨN ĐƯA VÀO LỰA CHỌN:</strong> Tổng = <strong>' + sum + '/60đ</strong> (Mọi tiêu chí &ge; 5 và Độc đáo = ' + uniq + '/10). Đủ điều kiện đối chiếu chọn 01 Ý tưởng Thắng cuộc!';
+        }
+      }
+      ids.forEach(function(id) {
+        document.getElementById(id).addEventListener('input', updateScore);
+      });
+      updateScore();
+
+      // Word counter for 10-15 word pitch
+      var qPitch = document.getElementById('qPitch');
+      var wordCount = document.getElementById('wordCount');
+      function updateWordCount() {
+        var txt = qPitch.value.trim();
+        var count = txt ? txt.split(/\s+/).length : 0;
+        var msg = 'Số từ hiện tại: ' + count + ' từ (Mục tiêu chuẩn: 10–15 từ)';
+        wordCount.textContent = msg;
+        if (count >= 10 && count <= 15) wordCount.style.color = '#059669';
+        else if (count > 0 && count <= 25) wordCount.style.color = '#d97706';
+        else wordCount.style.color = '#475569';
+      }
+      qPitch.addEventListener('input', updateWordCount);
+      updateWordCount();
+
+      // Build Teams prep sheet text
+      function buildExportText() {
+        var lop = document.getElementById('sLop').value;
+        var mssv = document.getElementById('sMssv').value.trim();
+        var name = document.getElementById('sName').value.trim();
+        var grp = document.getElementById('sGroup').value.trim();
+        var s1 = document.getElementById('qScamper').value.trim();
+        var s2 = document.getElementById('qLegal').value.trim();
+        var s3 = document.getElementById('qPitch').value.trim();
+
+        if (!mssv || !name || !s1 || !s2 || !s3) {
+          return { ok: false, msg: 'Vui lòng điền đủ MSSV, Họ tên và 3 câu chuẩn bị trước khi xuất phiếu!' };
+        }
+        var lines = [
+          '==============================================================',
+          'PHIẾU CHUẨN BỊ TRƯỚC BUỔI 4 — MỤC 1.4.2 (SÁNG TẠO & SÀNG LỌC)',
+          '==============================================================',
+          'Lớp học phần : ' + lop,
+          'MSSV         : ' + mssv,
+          'Họ và Tên    : ' + name,
+          'Nhóm dự kiến : ' + (grp || '(Chưa nhập)'),
+          'Thời gian    : ' + new Date().toLocaleString('vi-VN'),
+          '--------------------------------------------------------------',
+          '1. Ý TƯỞNG CÁ NHÂN & THAO TÁC SCAMPER:',
+          s1,
+          '',
+          '2. KIỂM TRA MA TRẬN HỢP PHÁP & RỦI RO CHÍNH:',
+          s2,
+          '',
+          '3. TUYÊN NGÔN Ý TƯỞNG LÕI (10–15 TỪ):',
+          s3 + ' (' + s3.split(/\s+/).length + ' từ)',
+          '=============================================================='
+        ];
+        return { ok: true, text: lines.join('\n'), fname: 'Phieu_ChuanBi_Buoi4_' + mssv.replace(/[^a-zA-Z0-9_-]/g, '') + '.txt' };
+      }
+
+      var toast = document.getElementById('statusToast');
+      function showToast(ok, msg) {
+        toast.textContent = msg;
+        toast.className = 'status-toast ' + (ok ? 'ok' : 'err');
+      }
+
+      document.getElementById('btnCopy').addEventListener('click', function() {
+        var res = buildExportText();
+        if (!res.ok) { showToast(false, res.msg); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(res.text).then(function() {
+            showToast(true, 'Đã sao chép Phiếu Chuẩn bị Buổi 4! Bạn hãy dán (Ctrl + V) vào bài tập Microsoft Teams.');
+          }, function() {
+            showToast(false, 'Trình duyệt chặn clipboard, vui lòng bấm nút Tải Phiếu (.txt) bên cạnh.');
+          });
+        } else {
+          showToast(false, 'Trình duyệt không hỗ trợ Clipboard tự động, hãy bấm nút Tải Phiếu (.txt).');
+        }
+      });
+
+      document.getElementById('btnDownload').addEventListener('click', function() {
+        var res = buildExportText();
+        if (!res.ok) { showToast(false, res.msg); return; }
+        var blob = new Blob([res.text], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = res.fname;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(true, 'Đã tải xong tệp ' + res.fname + '! Bạn hãy đính kèm tệp này lên Microsoft Teams.');
+      });
+    })();
+  </script>
+</body>
+</html>
