@@ -3,48 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bài đọc &amp; Chuẩn bị Trước Buổi 3: Hệ sinh thái, Cơ hội &amp; Nghiên cứu Thị trường</title>
+  <title>Hướng dẫn Sinh viên Buổi 3: Hệ sinh thái, Quy trình Tìm Ý tưởng &amp; Nghiên cứu Thị trường</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      padding: 0;
+      margin: 0; padding: 0;
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
-      font-size: 15px;
-      line-height: 1.65;
-      color: #0f172a;
-      background: #f3f6fb;
+      font-size: 15px; line-height: 1.65; color: #0f172a; background: #f3f6fb;
     }
     a { color: #0d7a8a; font-weight: 600; text-decoration: none; }
     a:hover { text-decoration: underline; }
     .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 68px; }
 
-    /* Hero */
     .hero {
       background: linear-gradient(135deg, #0f2547 0%, #163a6e 58%, #0d7a8a 100%);
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 30px 28px;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 28px rgba(15, 37, 71, 0.16);
-      border-left: 6px solid #f59e0b;
+      color: #ffffff; border-radius: 16px; padding: 30px 28px; margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(15, 37, 71, 0.16); border-left: 6px solid #f59e0b;
     }
     .hero-kicker {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #5eead4;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      display: inline-block; background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28); color: #5eead4;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;
     }
     .hero h1 { margin: 0 0 10px; font-size: clamp(22px, 3.2vw, 31px); line-height: 1.24; font-weight: 800; }
-    .hero p { margin: 0 0 18px; color: #e0f2fe; max-width: 800px; font-size: 14.5px; }
+    .hero p { margin: 0 0 18px; color: #e0f2fe; max-width: 820px; font-size: 14.5px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     .btn {
@@ -62,7 +46,6 @@
     .btn-outline { background: #ffffff; border-color: #cbd5e1; color: #0f2547; }
     .btn-outline:hover { background: #f8fafc; }
 
-    /* Sticky Quick Nav */
     .quick-nav {
       position: sticky; top: 10px; z-index: 40;
       background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
@@ -77,11 +60,9 @@
     }
     .nav-pill:hover { background: #0d7a8a; color: #ffffff; text-decoration: none; }
 
-    /* Card */
     .card {
       background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px;
-      padding: 22px 24px; margin-bottom: 18px;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
     }
     .sec-tag {
       display: inline-block; padding: 3px 10px; border-radius: 999px;
@@ -91,6 +72,7 @@
     .sec-tag.amber { background: #fffbeb; color: #b45309; border-color: #fde68a; }
     .sec-tag.navy { background: #eff6ff; color: #0f2547; border-color: #bfdbfe; }
     .sec-tag.coral { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+    .sec-tag.green { background: #ecfdf5; color: #059669; border-color: #a7f3d0; }
 
     h2 { margin: 0 0 10px; font-size: 20px; color: #0f2547; line-height: 1.3; }
     h3 { margin: 14px 0 6px; font-size: 16px; color: #0d7a8a; }
@@ -104,7 +86,6 @@
     }
     .mini-card.amber { border-top-color: #d97706; background: #fffdf5; }
     .mini-card.navy { border-top-color: #0f2547; }
-    .mini-card.coral { border-top-color: #dc2626; background: #fff8f8; }
     .mini-card.green { border-top-color: #059669; background: #f3fdf8; }
 
     .callout {
@@ -113,11 +94,17 @@
     }
     .callout.amber { border-left-color: #d97706; background: #fffbeb; }
     .callout.navy { border-left-color: #0f2547; background: #eff6ff; }
+    .callout.green { border-left-color: #059669; background: #ecfdf5; }
+
+    .step-row {
+      border: 1px solid #cbd5e1; border-left: 4px solid #059669; background: #f8fafc;
+      border-radius: 9px; padding: 12px 14px; margin-bottom: 10px;
+    }
+    .step-title { font-weight: 800; color: #0f2547; font-size: 15px; margin-bottom: 4px; }
 
     .toc-box ul { margin: 4px 0 8px; padding-left: 18px; font-size: 13.5px; }
     .toc-highlight { background: #ccfbf1; color: #0f2547; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
 
-    /* Interactive Tabs */
     .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .tab-btn {
       padding: 7px 13px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc;
@@ -127,7 +114,6 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Forms & Prep Sheet */
     label { display: block; font-weight: 700; font-size: 13.5px; color: #0f2547; margin: 10px 0 4px; }
     input[type="text"], select, textarea {
       width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px;
@@ -156,64 +142,63 @@
 
   <!-- HERO BANNER -->
   <header class="hero">
-    <span class="hero-kicker">Bài đọc &amp; Chuẩn bị Trước Buổi 3 • Học phần Dự án Khởi nghiệp ĐMST</span>
-    <h1>Hệ sinh thái Mở, Săn Cơ hội Vàng &amp; Đèn pha Nghiên cứu Thị trường</h1>
+    <span class="hero-kicker">Tài liệu Hướng dẫn Sinh viên • Buổi 3 • Khởi nghiệp Đổi mới sáng tạo</span>
+    <h1>Hệ sinh thái Mở, Quy trình Tìm kiếm Ý tưởng &amp; Nghiên cứu Thị trường Sơ bộ</h1>
     <p>
-      Chào mừng các đội 5 thành viên (Hustler – Hacker – Hipster) vừa thành lập ở Buổi 2! Trước khi bước vào Workshop
-      60 phút trên lớp, hãy nắm vững bản đồ <strong>Mục lục Bài 1–Bài 2–Bài 3</strong>, cách đứng trên vai <strong>Hệ sinh thái (1.3)</strong>,
-      chấm <strong>4 Thuộc tính Cơ hội (1.4.1)</strong> và giải mã bài toán <strong>Nghiên cứu Thị trường (1.4.3)</strong> cùng Case <em>VIET-MEAL</em>.
+      Chào mừng các đội 5 thành viên vừa thành lập ở Buổi 2 theo 3 vai trò bổ trợ (<strong>Người kết nối kinh doanh và tiếp thị — Hustler</strong>, <strong>Người xây dựng kỹ thuật và dữ liệu — Hacker</strong>, <strong>Người thiết kế trải nghiệm và hình ảnh — Hipster</strong>)! Tài liệu này giải thích rõ ràng mọi thuật ngữ viết tắt, hướng dẫn <strong>5 bước cụ thể để tự tìm kiếm ý tưởng</strong> từ vấn đề thật, và giúp bạn chuẩn bị phần <strong>Nghiên cứu thị trường sơ bộ</strong> cùng tình huống thực tế <em>VIET-MEAL</em>.
     </p>
     <div class="hero-actions">
-      <a href="#muc-luc" class="btn btn-cta">1. Mục lục Đầy đủ 3 Bài</a>
-      <a href="#he-sinh-thai" class="btn btn-ghost-light">2. Hệ sinh thái 1.3</a>
-      <a href="#co-hoi" class="btn btn-ghost-light">3. Cơ hội KD 1.4.1</a>
-      <a href="#nghiencuu" class="btn btn-ghost-light">4. Nghiên cứu TT 1.4.3</a>
-      <a href="#phieu-chuan-bi" class="btn btn-teal">5. Soạn Phiếu Nộp Teams</a>
+      <a href="#muc-luc" class="btn btn-cta">1. Mục lục 3 Bài</a>
+      <a href="#he-sinh-thai" class="btn btn-ghost-light">2. Hệ sinh thái</a>
+      <a href="#co-hoi" class="btn btn-ghost-light">3. Cơ hội Kinh doanh</a>
+      <a href="#tim-y-tuong" class="btn btn-teal">4. Quy trình 5 Bước Tìm Ý tưởng</a>
+      <a href="#nghiencuu" class="btn btn-ghost-light">5. Nghiên cứu Thị trường</a>
+      <a href="#phieu-chuan-bi" class="btn btn-ghost-light">6. Phiếu Nộp Teams</a>
     </div>
   </header>
 
   <nav class="quick-nav" aria-label="Điều hướng nhanh">
     <div class="nav-pills">
       <a href="#muc-luc" class="nav-pill">Mục lục Chuẩn</a>
-      <a href="#he-sinh-thai" class="nav-pill">Isenberg &amp; QĐ 2650</a>
-      <a href="#co-hoi" class="nav-pill">Veto &amp; Weak Ties</a>
+      <a href="#he-sinh-thai" class="nav-pill">Hệ sinh thái &amp; Quyết định 2650</a>
+      <a href="#co-hoi" class="nav-pill">Quy tắc Veto</a>
+      <a href="#tim-y-tuong" class="nav-pill">5 Bước Tìm Ý tưởng</a>
       <a href="#nghiencuu" class="nav-pill">TAM–SAM–SOM &amp; Insight</a>
-      <a href="#viet-meal" class="nav-pill">Case VIET-MEAL</a>
       <a href="#phieu-chuan-bi" class="nav-pill">Phiếu Chuẩn bị</a>
     </div>
-    <span style="font-size:12.5px; color:#475569; font-weight:700;">Thời gian đọc: ~20 phút</span>
+    <span style="font-size:12.5px; color:#475569; font-weight:700;">Thời gian đọc: ~25 phút</span>
   </nav>
 
   <!-- PHẦN 1: MỤC LỤC CHUẨN HỌC PHẦN -->
   <section id="muc-luc" class="card">
     <span class="sec-tag navy">Cấu trúc Chương trình Đào tạo • 30 Tiết</span>
     <h2>1. Định vị Buổi 3 trên Bản đồ 03 Bài học Chính thức</h2>
-    <p>Lịch trình dạy trên lớp triển khai 23 buổi theo mô-đun M7, trong đó toàn bộ khung kiến thức lõi của Phần Khởi nghiệp ĐMST được tổ chức thành <strong>3 Bài chuẩn</strong>:</p>
+    <p>Lịch trình toàn học phần có 23 buổi, trong đó khung kiến thức lõi của Phần <strong>Khởi nghiệp Đổi mới sáng tạo (KNĐMST)</strong> được chia thành <strong>03 Bài học chuẩn</strong>:</p>
     <div class="grid-3 toc-box">
       <div class="mini-card">
-        <strong style="color:#0d7a8a;">Bài 1. Tổng quan về KNĐMST, cơ hội KD và khách hàng mục tiêu (12 tiết: 6 LT + 6 TH)</strong>
+        <strong style="color:#0d7a8a;">Bài 1. Tổng quan về Khởi nghiệp Đổi mới sáng tạo, cơ hội kinh doanh và khách hàng mục tiêu (12 tiết: 6 tiết Lý thuyết + 6 tiết Thực hành)</strong>
         <ul>
-          <li><strong>1.1.</strong> Khái lược về KD &amp; KNĐMST (1.1.1 – 1.1.3)</li>
-          <li><strong>1.2.</strong> Người khởi nghiệp, nhóm sáng lập &amp; đạo đức (1.2.1 – 1.2.3)</li>
-          <li><span class="toc-highlight">► 1.3. Hệ sinh thái KNĐMST (1.3.1 – 1.3.2)</span></li>
-          <li><span class="toc-highlight">► 1.4. Cơ hội KD (1.4.1) &amp; Nền tảng NCTT (1.4.3)</span> • (1.4.2 học ở Buổi 4)</li>
+          <li><strong>1.1.</strong> Khái lược về kinh doanh và khởi nghiệp đổi mới sáng tạo (1.1.1 – 1.1.3)</li>
+          <li><strong>1.2.</strong> Người khởi nghiệp, nhóm sáng lập và đạo đức kinh doanh (1.2.1 – 1.2.3)</li>
+          <li><span class="toc-highlight">► 1.3. Hệ sinh thái khởi nghiệp đổi mới sáng tạo (1.3.1 – 1.3.2)</span></li>
+          <li><span class="toc-highlight">► 1.4. Cơ hội kinh doanh (1.4.1) &amp; Nền tảng Nghiên cứu thị trường sơ bộ (1.4.3)</span> • (Mục 1.4.2 Sáng tạo &amp; Sàng lọc ý tưởng học ở Buổi 4)</li>
           <li><strong>1.5.</strong> Xác định khách hàng mục tiêu (1.5.1 – 1.5.2, Buổi 5–6)</li>
         </ul>
       </div>
       <div class="mini-card navy">
-        <strong style="color:#0f2547;">Bài 2. Mô hình kinh doanh và khởi nghiệp tinh gọn (10 tiết: 5 LT + 5 TH)</strong>
+        <strong style="color:#0f2547;">Bài 2. Mô hình kinh doanh và khởi nghiệp tinh gọn (10 tiết: 5 tiết Lý thuyết + 5 tiết Thực hành)</strong>
         <ul>
-          <li><strong>2.1.</strong> Tư duy thiết kế &amp; Đề xuất giá trị (2.1.1 – 2.1.2)</li>
-          <li><strong>2.2.</strong> Mô hình kinh doanh &amp; tối ưu nguồn lực (2.2.1 – 2.2.2)</li>
-          <li><strong>2.3.</strong> Khởi nghiệp tinh gọn, Build–Measure–Learn, MVP &amp; kiểm chứng (2.3.1 – 2.3.3)</li>
+          <li><strong>2.1.</strong> Tư duy thiết kế và Đề xuất giá trị (2.1.1 – 2.1.2)</li>
+          <li><strong>2.2.</strong> Mô hình kinh doanh và tối ưu hóa nguồn lực (2.2.1 – 2.2.2)</li>
+          <li><strong>2.3.</strong> Khởi nghiệp tinh gọn, vòng lặp Xây dựng – Đo lường – Học hỏi (Build – Measure – Learn), Sản phẩm khả dụng tối thiểu (MVP — Minimum Viable Product) và kiểm chứng (2.3.1 – 2.3.3)</li>
         </ul>
       </div>
       <div class="mini-card amber">
-        <strong style="color:#b45309;">Bài 3. Tài chính KN, quản trị rủi ro và lập kế hoạch triển khai dự án (8 tiết: 4 LT + 4 TH)</strong>
+        <strong style="color:#b45309;">Bài 3. Tài chính khởi nghiệp, quản trị rủi ro và lập kế hoạch triển khai dự án (8 tiết: 4 tiết Lý thuyết + 4 tiết Thực hành)</strong>
         <ul>
-          <li><strong>3.1.</strong> Tài chính khởi nghiệp cơ bản: Định/biến phí, định giá, hòa vốn, nguồn vốn (3.1.1 – 3.1.3)</li>
-          <li><strong>3.2.</strong> Quản trị rủi ro cơ bản, tuân thủ &amp; phát triển bền vững (3.2.1 – 3.2.2)</li>
-          <li><strong>3.3.</strong> Kế hoạch KD &amp; hoàn thiện hồ sơ dự án GĐ 2 (3.3.1 – 3.3.2)</li>
+          <li><strong>3.1.</strong> Tài chính khởi nghiệp cơ bản: Định phí và biến phí, định giá, điểm hòa vốn, nguồn vốn theo giai đoạn (3.1.1 – 3.1.3)</li>
+          <li><strong>3.2.</strong> Quản trị rủi ro cơ bản, tuân thủ pháp luật và phát triển bền vững (3.2.1 – 3.2.2)</li>
+          <li><strong>3.3.</strong> Kế hoạch kinh doanh và hoàn thiện hồ sơ dự án Giai đoạn 2 (3.3.1 – 3.3.2)</li>
         </ul>
       </div>
     </div>
@@ -224,93 +209,118 @@
     <span class="sec-tag">Bài 1 • Mục 1.3.1 &amp; 1.3.2</span>
     <h2>2. Hệ sinh thái Mở, Công thức “Lãi kép” &amp; 7 Trục Năng lực Sinh viên</h2>
     <p>
-      <strong>Hệ sinh thái KNĐMST</strong> vận hành theo mô hình <strong>Đổi mới Sáng tạo Mở (Open Innovation)</strong>: chia sẻ tri thức,
-      liên kết Viện – Trường – Doanh nghiệp và mở rộng kênh thị trường để không nhóm startup nào phải tự chế tạo mọi thứ từ con số 0.
+      <strong>Hệ sinh thái Khởi nghiệp Đổi mới sáng tạo (KNĐMST)</strong> vận hành theo mô hình <strong>Đổi mới Sáng tạo Mở (Open Innovation)</strong>: chia sẻ tri thức, liên kết Viện nghiên cứu – Trường đại học – Doanh nghiệp và mở rộng kênh thị trường để nhóm sinh viên không phải tự làm mọi thứ từ con số 0.
     </p>
     <div class="callout amber">
-      <strong>Công thức “Lãi kép” (Tài liệu 6 Chuyên đề KNĐMST):</strong><br/>
-      <code>LÃI KÉP = Đổi mới Sáng tạo (Phát minh × Thương mại hóa) + Tinh thần Khởi nghiệp</code><br/>
-      <span style="font-size:13.5px; color:#334155;">Dữ liệu Việt Nam: Năm 2025 vốn đầu tư mạo hiểm phục hồi +28% ($509M / 103 deals), trong khi 90,1% đơn vị có tài sản SHTT nhưng mới chỉ 16% thương mại hóa và 8,6% tạo được Spin-off — đây chính là “khoảng trống vàng” để sinh viên tham gia thương mại hóa ý tưởng!</span>
+      <strong>Công thức “Lãi kép” tăng trưởng:</strong><br/>
+      <code>LÃI KÉP = Đổi mới sáng tạo (Phát minh × Thương mại hóa) + Tinh thần khởi nghiệp</code><br/>
+      <span style="font-size:13.5px; color:#334155;">Dữ liệu tại Việt Nam: Năm 2025 vốn từ các <strong>Quỹ Đầu tư mạo hiểm (VC — Venture Capital)</strong> phục hồi +28% (đạt 509 triệu USD qua 103 thương vụ), trong khi 90,1% đơn vị có tài sản <strong>Sở hữu trí tuệ (SHTT)</strong> từ hoạt động <strong>Nghiên cứu và Phát triển (R&amp;D)</strong> nhưng mới chỉ 16% thương mại hóa được và 8,6% tạo được <strong>Doanh nghiệp khởi nguồn từ viện/trường (Spin-off)</strong> — đây chính là “khoảng trống vàng” cho sinh viên!</span>
     </div>
 
-    <h3>Bấm từng trụ cột trong 6 Chủ thể Hệ sinh thái (Daniel Isenberg) để xem nguồn lực SV:</h3>
+    <h3>Bấm từng trụ cột trong 6 Nhóm Chủ thể Hệ sinh thái (Daniel Isenberg) để xem nguồn lực hỗ trợ:</h3>
     <div class="tab-bar" role="tablist">
       <button class="tab-btn active" onclick="showTab(this, 'eco1')">1. Chính sách</button>
       <button class="tab-btn" onclick="showTab(this, 'eco2')">2. Tài chính</button>
       <button class="tab-btn" onclick="showTab(this, 'eco3')">3. Hỗ trợ &amp; Lab</button>
-      <button class="tab-btn" onclick="showTab(this, 'eco4')">4. Nhân lực &amp; Mentor</button>
+      <button class="tab-btn" onclick="showTab(this, 'eco4')">4. Nhân lực &amp; Cố vấn</button>
       <button class="tab-btn" onclick="showTab(this, 'eco5')">5. Văn hóa</button>
       <button class="tab-btn" onclick="showTab(this, 'eco6')">6. Thị trường</button>
     </div>
-    <div id="eco1" class="tab-panel active callout navy"><strong>Chính sách &amp; Pháp lý (Policy):</strong> Nghị quyết 57-NQ/TW, Đề án 844 hỗ trợ hệ sinh thái khởi nghiệp, cơ chế Sandbox thử nghiệm công nghệ và thủ tục bảo hộ SHTT. (<a href="https://mst.gov.vn/" target="_blank" rel="noopener">Bộ KH&amp;CN</a>)</div>
-    <div id="eco2" class="tab-panel callout navy"><strong>Tài chính &amp; Vốn mồi (Finance):</strong> Vốn 3F, Nhà đầu tư Thiên thần, giải thưởng SV-Startup / Hackathon (20–100 triệu đồng không mất cổ phần), Quỹ đầu tư mạo hiểm (<a href="https://doventures.vc/" target="_blank" rel="noopener">Do Ventures</a>).</div>
-    <div id="eco3" class="tab-panel callout navy"><strong>Hạ tầng &amp; Vườn ươm (Supports):</strong> Trung tâm ĐMST Quốc gia (<a href="https://nic.gov.vn/" target="_blank" rel="noopener">NIC Việt Nam</a>), không gian Co-working, xưởng tạo mẫu FabLab, gói Cloud Credits (AWS/Google Cloud).</div>
-    <div id="eco4" class="tab-panel callout navy"><strong>Nhân lực &amp; Tri thức (Human Capital):</strong> Các trường ĐH, Viện NCKH, đội ngũ Mentor 1-1 chuyên ngành và mạng lưới cựu sinh viên khởi nghiệp — kết hợp bù đắp lỗ hổng trong <strong>7 trục năng lực QĐ 2650/QĐ-BGDĐT</strong>.</div>
-    <div id="eco5" class="tab-panel callout navy"><strong>Văn hóa Khởi nghiệp (Culture):</strong> Tinh thần dám thử, học nhanh từ sai lầm thông qua các ngày hội kết nối như <a href="https://techfest.vn/" target="_blank" rel="noopener">Techfest Quốc gia</a>.</div>
-    <div id="eco6" class="tab-panel callout navy"><strong>Thị trường (Markets):</strong> Nhóm khách hàng tiên phong (Early Adopters) sẵn sàng dùng thử MVP, tập đoàn đặt hàng Open Innovation B2B và kênh TMĐT.</div>
+    <div id="eco1" class="tab-panel active callout navy"><strong>Chính sách &amp; Pháp lý (Policy):</strong> Nghị quyết số 57-NQ/TW về đột phá khoa học công nghệ và đổi mới sáng tạo, Đề án 844 hỗ trợ hệ sinh thái khởi nghiệp quốc gia, cơ chế thử nghiệm công nghệ có kiểm soát (Sandbox) và thủ tục đăng ký bảo hộ Quyền Sở hữu trí tuệ (SHTT). (<a href="https://mst.gov.vn/" target="_blank" rel="noopener">Bộ Khoa học và Công nghệ</a>)</div>
+    <div id="eco2" class="tab-panel callout navy"><strong>Tài chính &amp; Vốn mồi (Finance):</strong> Nguồn vốn từ Gia đình, Bạn bè và Người thân quen (<strong>3F — Family, Friends &amp; Fools</strong>), Nhà đầu tư thiên thần (<em>Angel Investor</em>), giải thưởng Cuộc thi Sinh viên với ý tưởng khởi nghiệp (<em>SV-Startup</em>) và Cuộc thi sáng tạo nhanh (<em>Hackathon</em> 20–100 triệu đồng không mất cổ phần), Quỹ Đầu tư mạo hiểm (<strong>VC</strong> — <a href="https://doventures.vc/" target="_blank" rel="noopener">Do Ventures</a>).</div>
+    <div id="eco3" class="tab-panel callout navy"><strong>Hạ tầng &amp; Vườn ươm (Supports):</strong> Trung tâm Đổi mới sáng tạo Quốc gia (<a href="https://nic.gov.vn/" target="_blank" rel="noopener">NIC — National Innovation Center</a>), không gian làm việc chung (<em>Co-working Space</em>), xưởng chế tạo mẫu thử nghiệm (<strong>FabLab — Fabrication Laboratory</strong>), gói tài trợ hạ tầng máy chủ đám mây (Cloud Credits).</div>
+    <div id="eco4" class="tab-panel callout navy"><strong>Nhân lực &amp; Tri thức (Human Capital):</strong> Trường Đại học, Viện Nghiên cứu khoa học, đội ngũ cố vấn chuyên môn (<em>Mentor</em>) 1-kèm-1 — giúp bù đắp phần còn thiếu trong <strong>7 trục kiến thức, kỹ năng theo Quyết định số 2650/QĐ-BGDĐT ngày 08/9/2026 của Bộ Giáo dục và Đào tạo</strong>.</div>
+    <div id="eco5" class="tab-panel callout navy"><strong>Văn hóa Khởi nghiệp (Culture):</strong> Tinh thần dám thử nghiệm, học nhanh từ sai lầm thông qua các ngày hội kết nối cộng đồng như <a href="https://techfest.vn/" target="_blank" rel="noopener">Ngày hội Khởi nghiệp Quốc gia (Techfest)</a>.</div>
+    <div id="eco6" class="tab-panel callout navy"><strong>Thị trường (Markets):</strong> Nhóm khách hàng dùng thử tiên phong (<strong>Early Adopters</strong>) sẵn sàng trải nghiệm Sản phẩm khả dụng tối thiểu (<strong>MVP — Minimum Viable Product</strong>), doanh nghiệp đặt hàng theo mô hình Bán hàng cho Doanh nghiệp (<strong>B2B — Business-to-Business</strong>) và các sàn thương mại điện tử.</div>
   </section>
 
   <!-- PHẦN 3: CƠ HỘI KINH DOANH (1.4.1) -->
   <section id="co-hoi" class="card">
     <span class="sec-tag amber">Bài 1 • Mục 1.4.1</span>
-    <h2>3. Ý tưởng KHÁC Cơ hội: Cánh cửa Cơ hội, Weak Ties &amp; Quy tắc Veto</h2>
+    <h2>3. Phân biệt Ý tưởng và Cơ hội Kinh doanh: Cánh cửa Cơ hội &amp; Quy tắc Veto</h2>
     <p>
-      Một <strong>Ý tưởng Kinh doanh tốt</strong> chỉ xuất hiện tại giao điểm:
-      <code>(Nhu cầu Thị trường Thực ∩ Vấn đề Cấp bách) ∩ (Năng lực &amp; Nguồn lực Nhóm)</code>.
-      Tránh cạm bẫy "mơ mộng" của <strong>Case FedEx</strong> (bài tiểu luận điểm C chỉ thành đế chế khi chứng minh nhu cầu vận chuyển khẩn 24h) hay món "trà chanh giã tay" sập tiệm nhanh vì là <em>Fad (nhất thời)</em> chứ không phải <em>Trend (bền vững)</em>.
+      Một <strong>Ý tưởng kinh doanh tốt</strong> chỉ xuất hiện tại giao điểm:
+      <code>(Nhu cầu thị trường thực ∩ Vấn đề cấp bách) ∩ (Năng lực và nguồn lực nhóm)</code>.
+      Tránh nhầm tưởng giữa sản phẩm nghe hay như <strong>Dự án FedEx</strong> lúc đầu (chỉ thành công khi chứng minh được nhu cầu vận chuyển khẩn 24 giờ có thật) hay món "trà chanh giã tay" sập tiệm nhanh vì là <strong>Trào lưu nhất thời chóng tàn (Fad)</strong> chứ không phải <strong>Xu hướng dài hạn bền vững (Trend)</strong>.
     </p>
 
     <div class="grid-2" style="align-items:center;">
       <div>
-        <!-- SVG Inline: Window of Opportunity + Weak Ties highlight -->
         <svg viewBox="0 0 460 245" width="100%" aria-label="Biểu đồ Cánh cửa Cơ hội">
           <rect x="0" y="0" width="460" height="245" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-          <text x="230" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#0f2547">ĐỘNG HỌC “CÁNH CỬA CƠ HỘI” (BARRINGER &amp; IRELAND)</text>
+          <text x="230" y="22" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f2547">ĐỘNG HỌC “CÁNH CỬA CƠ HỘI” (WINDOW OF OPPORTUNITY)</text>
           <rect x="115" y="38" width="165" height="165" fill="#ccfbf1" opacity="0.65"/>
           <rect x="290" y="38" width="145" height="165" fill="#fee2e2" opacity="0.55"/>
           <text x="197" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0d7a8a">Cửa Cơ hội Mở</text>
-          <text x="362" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Đại dương Đỏ</text>
+          <text x="362" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Cạnh tranh Bão hòa</text>
           <line x1="42" y1="203" x2="438" y2="203" stroke="#64748b" stroke-width="1.4"/>
           <line x1="42" y1="38" x2="42" y2="203" stroke="#64748b" stroke-width="1.4"/>
-          <!-- Demand Curve -->
           <path d="M 45 198 C 120 194, 155 120, 225 84 C 285 58, 355 55, 430 55" fill="none" stroke="#0f2547" stroke-width="3"/>
-          <!-- Competition Curve -->
           <path d="M 45 196 C 175 195, 240 165, 295 102 C 335 72, 385 68, 430 67" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,4"/>
           <circle cx="145" cy="148" r="5" fill="#0d7a8a"/>
-          <text x="68" y="132" font-size="10" font-weight="700" fill="#0d7a8a">Đi sớm (GreenBox)</text>
+          <text x="64" y="132" font-size="10" font-weight="700" fill="#0d7a8a">Đi sớm (GreenBox)</text>
           <circle cx="345" cy="70" r="5" fill="#dc2626"/>
           <text x="315" y="132" font-size="10" font-weight="700" fill="#dc2626">Đu trend muộn!</text>
           <text x="230" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Thời gian phát triển thị trường →</text>
         </svg>
       </div>
       <div class="mini-card amber">
-        <strong style="color:#b45309;">4 Thuộc tính Vàng &amp; Máy tính Thử Quy tắc Veto:</strong>
-        <p style="font-size:13px; margin:4px 0 8px;">Thử chấm ý tưởng sơ bộ của bạn (1–5 điểm). Nếu BẤT KỲ tiêu chí nào &le; 2, quy tắc Veto sẽ bật Cảnh báo Đỏ!</p>
-        <div class="veto-row"><span style="font-size:13px;">1. Tính Hấp dẫn (Quy mô &amp; Biên LN)</span><select class="veto-inp" onchange="calcVeto()"><option value="4">4 - Cao</option><option value="5">5 - Rất cao</option><option value="3">3 - Trung bình</option><option value="2">2 - Thấp</option><option value="1">1 - Rất yếu</option></select></div>
-        <div class="veto-row"><span style="font-size:13px;">2. Tính Bền vững (&ge; 3–5 năm)</span><select class="veto-inp" onchange="calcVeto()"><option value="4">4 - Cao</option><option value="5">5 - Rất cao</option><option value="3">3 - Trung bình</option><option value="2">2 - Thấp (Trend ngắn)</option><option value="1">1 - Sớm nở tối tàn</option></select></div>
-        <div class="veto-row"><span style="font-size:13px;">3. Đúng Thời điểm (Cửa mở)</span><select class="veto-inp" onchange="calcVeto()"><option value="4">4 - Đúng lúc</option><option value="5">5 - Cửa rộng mở</option><option value="3">3 - Tạm ổn</option><option value="2">2 - Hơi muộn</option><option value="1">1 - Bão hòa/Quá sớm</option></select></div>
-        <div class="veto-row" style="border-bottom:none;"><span style="font-size:13px;">4. Giá trị Gia tăng (&ge; 30% tốt hơn)</span><select class="veto-inp" onchange="calcVeto()"><option value="4">4 - Rõ rệt</option><option value="5">5 - Đột phá</option><option value="3">3 - Trung bình</option><option value="2">2 - Ít khác biệt</option><option value="1">1 - Giống hệt cũ</option></select></div>
+        <strong style="color:#b45309;">4 Thuộc tính Vàng &amp; Quy tắc loại trực tiếp (Veto):</strong>
+        <p style="font-size:13px; margin:4px 0 8px;">Thử chấm ý tưởng của bạn (1–5 điểm). Nếu BẤT KỲ tiêu chí nào &le; 2, quy tắc Veto sẽ báo đỏ buộc xoay trục!</p>
+        <div class="veto-row"><span style="font-size:13px;">1. Tính hấp dẫn (Quy mô &amp; Biên lợi nhuận)</span><select class="veto-inp" onchange="calcVeto()"><option value="4">4 - Cao</option><option value="5">5 - Rất cao</option><option value="3">3 - Trung bình</option><option value="2">2 - Thấp</option><option value="1">1 - Rất yếu</option></select></div>
+        <div class="veto-row"><span style="font-size:13px;">2. Tính bền vững (&ge; 3–5 năm, không nhất thời)</span><select class="veto-inp" onchange="calcVeto()"><option value="4">4 - Cao</option><option value="5">5 - Rất cao</option><option value="3">3 - Trung bình</option><option value="2">2 - Thấp (Trào lưu ngắn)</option><option value="1">1 - Chóng tàn</option></select></div>
+        <div class="veto-row"><span style="font-size:13px;">3. Đúng thời điểm (Cửa cơ hội mở)</span><select class="veto-inp" onchange="calcVeto()"><option value="4">4 - Đúng lúc</option><option value="5">5 - Cửa rộng mở</option><option value="3">3 - Tạm ổn</option><option value="2">2 - Hơi muộn</option><option value="1">1 - Bão hòa/Quá sớm</option></select></div>
+        <div class="veto-row" style="border-bottom:none;"><span style="font-size:13px;">4. Giá trị gia tăng (&ge; 30% tốt hơn cách cũ)</span><select class="veto-inp" onchange="calcVeto()"><option value="4">4 - Rõ rệt</option><option value="5">5 - Đột phá</option><option value="3">3 - Trung bình</option><option value="2">2 - Ít khác biệt</option><option value="1">1 - Giống hệt cũ</option></select></div>
         <div style="margin-top:8px;" id="vetoOut"><span class="status-pill badge-pass">Đạt chuẩn Cơ hội (Tổng 16/20 — Mọi tiêu chí ≥ 3)</span></div>
       </div>
     </div>
+  </section>
 
-    <div class="callout" style="margin-top:12px;">
-      <strong>4 Góc nhìn Địa phương &amp; Weak Ties:</strong> Đừng chỉ hỏi nhóm bạn thân cùng lớp (<em>Strong ties</em>). Hãy kết bạn qua CLB/Hackathon (<em>Weak ties</em> — 40–50% ý tưởng mới) và soi 4 góc nhìn địa phương: Tài nguyên bản địa, Kỹ năng làng nghề, Phế thải tuần hoàn (Case <strong>GreenBox Rơm ĐBSCL</strong> / <strong>Ecovative</strong>) và Thay thế hàng nhập khẩu!
+  <!-- PHẦN 4 MỚI: QUY TRÌNH 5 BƯỚC TÌM KIẾM Ý TƯỞNG CỤ THỂ -->
+  <section id="tim-y-tuong" class="card">
+    <span class="sec-tag green">Hướng dẫn Thực hành Cụ thể • Sinh viên Tự Tìm kiếm Ý tưởng</span>
+    <h2>4. Quy trình 5 Bước Tự Tìm kiếm &amp; Đề xuất Ý tưởng Khởi nghiệp (Cuối Buổi 3)</h2>
+    <p>Để tránh ngồi "vắt óc bịa sản phẩm" nhưng không ai cần, mỗi sinh viên hãy thực hiện đúng <strong>5 bước đơn giản, từng bước một</strong> dưới đây để mang tối thiểu <strong>01 ý tưởng rõ ràng</strong> sang Buổi 4:</p>
+
+    <div class="step-row">
+      <div class="step-title">Bước 1 — Săn “Nỗi đau thật” quanh mình (Đi từ Vấn đề, KHÔNG ngồi đoán Sản phẩm)</div>
+      <p style="margin:0;">Quan sát 3 nguồn gần nhất để ghi ra tối thiểu <strong>03 bất tiện hoặc vấn đề có thật</strong> (Ai gặp? Gặp khi nào? Tốn bao nhiêu tiền/thời gian mỗi tuần?):<br/>
+      • <em>Đời sống hằng ngày &amp; khu trọ / trường học:</em> Việc gì khiến bạn bè hoặc người xung quanh tốn kém, chờ đợi lâu hoặc bực mình lặp lại?<br/>
+      • <em>Kinh nghiệm đi làm thêm, thực tập (nguồn của 50–90% ý tưởng thực tế):</em> Vận dụng <strong>Nguyên lý Hành lang (Corridor Principle)</strong> — càng tham gia sâu vào một công việc càng thấy rõ khâu nào đang thủ công, ùn ứ hoặc khách hàng hay phàn nàn.<br/>
+      • <em>4 Góc nhìn Địa phương:</em> (1) Tài nguyên nông sản bản địa; (2) Kỹ năng làng nghề truyền thống; (3) Tái chế phụ phẩm/phế thải bị bỏ phí (như Dự án <strong>GreenBox</strong> tận dụng rơm rạ Đồng bằng sông Cửu Long); (4) Tạo sản phẩm thay thế hàng nhập khẩu đắt tiền.</p>
+    </div>
+
+    <div class="step-row">
+      <div class="step-title">Bước 2 — Mở rộng góc nhìn qua Mạng lưới Quan hệ Yếu (Weak ties) &amp; Dữ liệu Mở</div>
+      <p style="margin:0;">Đừng chỉ hỏi 3–4 bạn thân ngồi cùng bàn (<em>Mối quan hệ thân thiết — Strong ties</em>, dễ suy nghĩ giống hệt nhau). Hãy chủ động trò chuyện với 2–3 người khác ngành, chủ cửa hàng hoặc khách hàng thật (<em>Mối quan hệ quen biết mở rộng — Weak ties</em> — nguồn tạo ra 40–50% ý tưởng đột phá) và mở 1 báo cáo miễn phí ở Mục 5 bên dưới.</p>
+    </div>
+
+    <div class="step-row">
+      <div class="step-title">Bước 3 — Kiểm tra qua “Cánh cửa Cơ hội” &amp; Quy tắc loại trực tiếp Veto</div>
+      <p style="margin:0;">Kiểm tra 3 câu hỏi phân biệt <strong>Xu hướng dài hạn (Trend)</strong> vs <strong>Trào lưu ngắn ngày (Fad)</strong>: <em>Khách có mua lặp lại lần 2–3? Nỗi đau có thật? Khách ngoài mạng xã hội có nhu cầu không?</em> Sau đó chấm nhanh 4 Thuộc tính ở Mục 3 (nếu tiêu chí nào &le; 2 điểm thì đổi hướng ngay).</p>
+    </div>
+
+    <div class="step-row">
+      <div class="step-title">Bước 4 — Chuyển Vấn đề thành “Phác thảo Ý tưởng Giải pháp” theo Công thức 4 Mảnh ghép</div>
+      <p style="margin:0;">Viết ý tưởng thành 01 câu rành mạch dễ hiểu: <strong>“[Sản phẩm / Dịch vụ dự kiến] giúp [Nhóm khách hàng cụ thể] giải quyết [Nỗi đau gì] bằng cách [Điểm khác biệt hoặc cách làm mới hơn cách cũ]”</strong>.</p>
+    </div>
+
+    <div class="step-row" style="margin-bottom:0;">
+      <div class="step-title">Bước 5 — Tránh 3 Cạm bẫy &amp; Chuẩn bị mang vào Buổi 4 Sàng lọc</div>
+      <p style="margin:0;">(1) Tránh <strong>tư duy đường thẳng</strong> (vừa nghĩ ra 1 ý đầu tiên đã chốt luôn không tìm thêm); (2) Tránh <strong>ý tưởng tưởng tượng</strong> không ai chịu trả tiền; (3) Tránh <strong>ý tưởng vi phạm pháp luật hoặc gây ô nhiễm môi trường</strong>. Ghi lại ý tưởng của bạn ở Mục 7 để mang vào Buổi 4 chạy kỹ thuật sáng tạo và chấm điểm ma trận!</p>
     </div>
   </section>
 
-  <!-- PHẦN 4: NGHIÊN CỨU THỊ TRƯỜNG SƠ BỘ (1.4.3) -->
+  <!-- PHẦN 5: NGHIÊN CỨU THỊ TRƯỜNG SƠ BỘ (1.4.3) -->
   <section id="nghiencuu" class="card">
-    <span class="sec-tag navy">Bài 1 • Cầu nối Mục 1.4.3 (Tài liệu QTM Bài 5)</span>
-    <h2>4. Đèn pha Nghiên cứu Thị trường: R → STP → MM, TAM–SAM–SOM &amp; Insight</h2>
+    <span class="sec-tag navy">Bài 1 • Cầu nối Mục 1.4.3</span>
+    <h2>5. Đèn pha Nghiên cứu Thị trường: R → STP → MM, TAM–SAM–SOM &amp; Insight</h2>
     <p>
-      Theo Philip Kotler, quy trình phải bắt đầu bằng chữ <strong>R (Research)</strong> trước khi phân khúc (STP) hay chọn 4Ps (MM).
-      Nguyên tắc vàng cho startup ít vốn: <strong>Làm Tại bàn (Thứ cấp / Desk Research) 3–5 ngày TRƯỚC KHI ra Hiện trường (Sơ cấp / Field Research)</strong>.
+      Theo Philip Kotler, quy trình tiếp thị phải bắt đầu từ chữ <strong>R (Nghiên cứu thị trường — Research)</strong> $\rightarrow$ <strong>STP (Phân khúc — Chọn mục tiêu — Định vị)</strong> $\rightarrow$ <strong>MM / 4Ps (Marketing hỗn hợp: Sản phẩm, Giá, Kênh phân phối, Xúc tiến)</strong> $\rightarrow$ <strong>I (Triển khai)</strong> $\rightarrow$ <strong>C (Kiểm soát)</strong>. Nguyên tắc tiết kiệm vốn cho sinh viên: <strong>Làm Nghiên cứu tại bàn bằng dữ liệu thứ cấp có sẵn (Desk Research) 3–5 ngày TRƯỚC KHI đi Nghiên cứu thực địa thu dữ liệu sơ cấp (Field Research)</strong>.
     </p>
 
     <div class="grid-2">
       <div>
-        <!-- SVG Inline: TAM > SAM > SOM -->
         <svg viewBox="0 0 430 250" width="100%" aria-label="Mô hình TAM SAM SOM">
           <rect x="0" y="0" width="430" height="250" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
           <text x="215" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#0f2547">ƯỚC LƯỢNG QUY MÔ: TAM &gt; SAM &gt; SOM</text>
@@ -321,79 +331,78 @@
           <text x="122" y="109" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0d7a8a">SAM</text>
           <text x="122" y="173" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">SOM</text>
           <rect x="230" y="45" width="185" height="54" rx="7" fill="#eff6ff" stroke="#0f2547"/>
-          <text x="240" y="63" font-size="11" font-weight="800" fill="#0f2547">TAM — Tổng quy mô TT</text>
-          <text x="240" y="79" font-size="10" fill="#334155">Toàn bộ cầu sản phẩm (VD: Cả nước)</text>
+          <text x="240" y="63" font-size="10.2" font-weight="800" fill="#0f2547">TAM — Tổng Thị trường</text>
+          <text x="240" y="79" font-size="9.8" fill="#334155">Toàn bộ cầu sản phẩm (VD: Cả nước)</text>
           <rect x="230" y="109" width="185" height="54" rx="7" fill="#f0fdfa" stroke="#0d7a8a"/>
-          <text x="240" y="127" font-size="11" font-weight="800" fill="#0d7a8a">SAM — Có thể phục vụ</text>
-          <text x="240" y="143" font-size="10" fill="#334155">Đúng kênh &amp; địa bàn nhóm triển khai</text>
+          <text x="240" y="127" font-size="10.2" font-weight="800" fill="#0d7a8a">SAM — Có thể phục vụ</text>
+          <text x="240" y="143" font-size="9.8" fill="#334155">Đúng kênh &amp; địa bàn nhóm triển khai</text>
           <rect x="230" y="173" width="185" height="56" rx="7" fill="#fffbeb" stroke="#d97706"/>
-          <text x="240" y="191" font-size="11" font-weight="800" fill="#b45309">SOM — Mục tiêu 12–24 tháng</text>
-          <text x="240" y="207" font-size="10" fill="#334155">Thị phần khả thi (Tính Bottom-up!)</text>
+          <text x="240" y="191" font-size="10.5" font-weight="800" fill="#b45309">SOM — Thị phần khả thi</text>
+          <text x="240" y="207" font-size="9.8" fill="#334155">Mục tiêu thực tế 12–24 tháng</text>
         </svg>
       </div>
       <div>
-        <!-- SVG Inline: Data vs Insight Iceberg -->
         <svg viewBox="0 0 430 250" width="100%" aria-label="Tảng băng Data vs Insight">
           <rect x="0" y="0" width="430" height="250" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
           <rect x="8" y="114" width="414" height="128" rx="6" fill="#e0f2fe" opacity="0.55"/>
-          <text x="215" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#0f2547">DATA (WHAT) VS. INSIGHT (WHY) — CASE CÀ PHÊ</text>
+          <text x="215" y="22" text-anchor="middle" font-size="11.8" font-weight="800" fill="#0f2547">DỮ LIỆU (DATA) VS. SỰ THẬT NGẦM HIỂU (INSIGHT)</text>
           <polygon points="88,112 152,112 120,42" fill="#dbeafe" stroke="#0f2547" stroke-width="2"/>
           <text x="120" y="92" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f2547">DATA</text>
           <polygon points="85,118 155,118 178,232 62,232" fill="#0f2547" stroke="#0d7a8a" stroke-width="2"/>
           <text x="120" y="176" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5eead4">INSIGHT</text>
           <line x1="12" y1="115" x2="418" y2="115" stroke="#0d7a8a" stroke-width="1.8" stroke-dasharray="6,4"/>
           <rect x="195" y="42" width="220" height="62" rx="7" fill="#f8fafc" stroke="#0f2547"/>
-          <text x="205" y="60" font-size="10.8" font-weight="800" fill="#0f2547">DATA BỀ NỔI (Ai cũng biết):</text>
-          <text x="205" y="77" font-size="10" fill="#334155">"Nhiều người mua cà phê sáng"</text>
-          <text x="205" y="92" font-size="10" fill="#334155">Thông điệp cũ: "100% Arabica tỉnh táo"</text>
+          <text x="205" y="60" font-size="10.5" font-weight="800" fill="#0f2547">DỮ LIỆU BỀ NỔI (Trả lời "Cái gì?"):</text>
+          <text x="205" y="77" font-size="10" fill="#334155">"70% nhân viên uống cà phê sáng"</text>
+          <text x="205" y="92" font-size="10" fill="#334155">Cách nói cũ: "Cà phê 100% tỉnh táo"</text>
           <rect x="195" y="126" width="220" height="106" rx="7" fill="#fffbeb" stroke="#d97706"/>
-          <text x="205" y="144" font-size="10.8" font-weight="800" fill="#b45309">CONSUMER INSIGHT THẬT (À há!):</text>
+          <text x="205" y="144" font-size="10.5" font-weight="800" fill="#b45309">INSIGHT THẬT (Trả lời "Tại sao?"):</text>
           <text x="205" y="162" font-size="10" fill="#1e293b">Không hẳn nghiện đắng — họ cần</text>
-          <text x="205" y="177" font-size="10" font-weight="700" fill="#0f2547">"Nghi thức khởi động bật mood tự tin"</text>
+          <text x="205" y="177" font-size="10" font-weight="700" fill="#0f2547">"Nghi thức khởi động tạo tự tin"</text>
           <text x="205" y="196" font-size="10" fill="#0d7a8a" font-weight="700">→ Đổi câu bán: "Pha ly cảm hứng,</text>
-          <text x="205" y="211" font-size="10" fill="#0d7a8a" font-weight="700">   Bật mood ngày mới!"</text>
+          <text x="205" y="211" font-size="10" fill="#0d7a8a" font-weight="700">   Bật tâm trạng ngày mới!"</text>
         </svg>
       </div>
     </div>
 
-    <h3>Kho Nguồn Thứ cấp Uy tín (Sinh viên click mở tra cứu thực tế):</h3>
+    <h3>Kho Nguồn Dữ liệu Thứ cấp Uy tín (Sinh viên bấm mở tra cứu trực tiếp):</h3>
     <div class="grid-3">
       <div class="mini-card navy">
-        <strong>Thị trường &amp; Tiêu dùng VN</strong><br/>
-        • <a href="https://www.decisionlab.co/" target="_blank" rel="noopener">Decision Lab (Gen Z, F&amp;B) ↗</a><br/>
-        • <a href="https://qandme.net/" target="_blank" rel="noopener">Q&amp;Me Market Research ↗</a><br/>
+        <strong>Thị trường &amp; Tiêu dùng Việt Nam</strong><br/>
+        • <a href="https://www.decisionlab.co/" target="_blank" rel="noopener">Decision Lab (Gen Z, Đồ ăn uống) ↗</a><br/>
+        • <a href="https://qandme.net/" target="_blank" rel="noopener">Q&amp;Me Nghiên cứu Thị trường ↗</a><br/>
         • <a href="https://www.vietnamreport.net.vn/" target="_blank" rel="noopener">Vietnam Report ↗</a> • <a href="https://www.nielsen.com/" target="_blank" rel="noopener">NielsenIQ ↗</a>
       </div>
       <div class="mini-card">
-        <strong>Vĩ mô, TMĐT &amp; Toàn cầu</strong><br/>
-        • <a href="https://idea.gov.vn/" target="_blank" rel="noopener">Cục TMĐT &amp; KTS (iDEA) ↗</a><br/>
-        • <a href="https://datareportal.com/" target="_blank" rel="noopener">DataReportal Digital VN ↗</a><br/>
-        • <a href="https://www.statista.com/" target="_blank" rel="noopener">Statista Industry Data ↗</a>
+        <strong>Vĩ mô, Thương mại điện tử &amp; Toàn cầu</strong><br/>
+        • <a href="https://idea.gov.vn/" target="_blank" rel="noopener">Cục Thương mại điện tử và Kinh tế số (iDEA) ↗</a><br/>
+        • <a href="https://datareportal.com/" target="_blank" rel="noopener">DataReportal Số liệu Số Việt Nam ↗</a><br/>
+        • <a href="https://www.statista.com/" target="_blank" rel="noopener">Statista Dữ liệu Ngành ↗</a>
       </div>
       <div class="mini-card amber">
-        <strong>Lắng nghe MXH &amp; Từ khóa</strong><br/>
+        <strong>Lắng nghe Mạng xã hội &amp; Từ khóa</strong><br/>
         • <a href="https://younetmedia.com/" target="_blank" rel="noopener">YouNet Media ↗</a> • <a href="https://www.buzzmetrics.com/" target="_blank" rel="noopener">Buzzmetrics ↗</a><br/>
         • <a href="https://reputa.vn/" target="_blank" rel="noopener">Reputa ↗</a> • <a href="https://trends.google.com/" target="_blank" rel="noopener">Google Trends ↗</a><br/>
-        • <a href="https://www.similarweb.com/" target="_blank" rel="noopener">Similarweb Traffic ↗</a>
+        • <a href="https://www.similarweb.com/" target="_blank" rel="noopener">Similarweb Lưu lượng Web ↗</a>
       </div>
     </div>
   </section>
 
-  <!-- PHẦN 5: TÌNH HUỐNG CHUẨN BỊ VIET-MEAL -->
+  <!-- PHẦN 6: TÌNH HUỐNG CHUẨN BỊ VIET-MEAL -->
   <section id="viet-meal" class="card">
-    <span class="sec-tag coral">Tình huống Thực hành Workshop trên lớp • Case VIET-MEAL</span>
-    <h2>5. Chuẩn bị cho Tình huống “VIET-MEAL — Thanh Gạo lứt Dinh dưỡng An Lành”</h2>
+    <span class="sec-tag coral">Tình huống Thực hành Workshop trên lớp • Dự án VIET-MEAL</span>
+    <h2>6. Chuẩn bị cho Tình huống “VIET-MEAL — Thanh Gạo lứt Dinh dưỡng An Lành”</h2>
     <div class="callout amber">
-      <strong>Bối cảnh:</strong> Startup <strong>VIET-MEAL</strong> sản xuất thanh gạo lứt dinh dưỡng không đường tinh luyện từ nông sản sạch với giá dự kiến <strong>28.000đ/thanh</strong>. Khi muốn mở rộng toàn quốc, đội ngũ đối mặt với câu hỏi sống còn: <em>Nên nhắm Dân văn phòng 24–35 tuổi hay Sinh viên? Rào cản thực sự là khô ngán, giá 28k hay đối thủ thay thế (bánh mì/trà sữa/xôi)? Kênh nào tối ưu nhất (Circle K, Shopee/TikTok hay Phòng Gym)?</em>
+      <strong>Bối cảnh:</strong> Nhóm khởi nghiệp <strong>VIET-MEAL</strong> sản xuất thanh gạo lứt dinh dưỡng không đường tinh luyện từ nông sản sạch với giá dự kiến <strong>28.000 đồng/thanh</strong>. Khi mở rộng toàn quốc, đội ngũ cần xác định rõ: <em>Nên nhắm Nhân viên văn phòng 24–35 tuổi hay Sinh viên? Rào cản lớn nhất là vị khô ngán, mức giá 28.000 đồng hay các món ăn thay thế quen thuộc (bánh mì, xôi, trà sữa)?</em>
     </div>
   </section>
 
-  <!-- PHẦN 6: PHIẾU CHUẨN BỊ CÁ NHÂN NỘP TEAMS -->
+  <!-- PHẦN 7: PHIẾU CHUẨN BỊ CÁ NHÂN NỘP TEAMS -->
   <section id="phieu-chuan-bi" class="card">
-    <span class="sec-tag navy">Bài tập Tự luận Chuẩn bị Trước Buổi 3</span>
-    <h2>6. Soạn Phiếu Chuẩn bị Nhanh (Nộp qua Microsoft Teams hoặc Google Form lớp)</h2>
+    <span class="sec-tag navy">Bài tập Tự luận Chuẩn bị Trước Buổi 3 &amp; Nộp Ý tưởng Cá nhân</span>
+    <h2>7. Soạn Phiếu Chuẩn bị Cá nhân (Nộp qua Microsoft Teams)</h2>
     <p style="font-size:13.5px; color:#475569;">
-      Sinh viên tự viết phản hồi ngắn gọn dựa trên lý thuyết thật và các nguồn thứ cấp đã mở xem (không sử dụng AI bịa số liệu).
+      Sinh viên tự viết ngắn gọn dựa trên lý thuyết thật, nguồn dữ liệu đã mở xem và Quy trình 5 bước tự tìm kiếm ý tưởng ở Mục 4.
     </p>
 
     <div class="grid-2">
@@ -405,23 +414,26 @@
         </select>
       </div>
       <div>
-        <label for="stMssv">MSSV &amp; Họ tên</label>
-        <input type="text" id="stMssv" placeholder="VD: 22123456 - Nguyễn Minh An" />
+        <label for="stMssv">Mã số Sinh viên &amp; Họ tên đầy đủ</label>
+        <input type="text" id="stMssv" placeholder="Ví dụ: 22123456 - Nguyễn Minh An" />
       </div>
     </div>
 
-    <label for="q1">Câu 1 (Hệ sinh thái 1.3): Với vai trò H–H–H của nhóm bạn, hãy nêu 1 điểm yếu lớn nhất của nhóm và 1 tổ chức thật trong 6 chủ thể (VD: NIC, SV-Startup, FabLab, Mentor...) nhóm có thể gõ cửa hỗ trợ.</label>
+    <label for="q1">Câu 1 (Hệ sinh thái 1.3): Dựa trên 3 vai trò nhóm (Người kết nối kinh doanh Hustler – Kỹ thuật Hacker – Thiết kế trải nghiệm Hipster), nhóm bạn yếu nhất khâu nào và dự định tìm đến tổ chức thật nào (Trung tâm Đổi mới sáng tạo NIC, Cố vấn Mentor, Xưởng FabLab...)?</label>
     <textarea id="q1" placeholder="Ghi câu trả lời ngắn gọn (2–3 câu)..."></textarea>
 
-    <label for="q2">Câu 2 (Nghiên cứu Thị trường — Case VIET-MEAL): Ở mức giá 28.000đ/thanh gạo lứt, phân khúc nào phù hợp hơn và một "giải pháp thay thế gián tiếp" đáng gờm nhất lúc 15h chiều là gì?</label>
-    <textarea id="q2" placeholder="Phân tích ngắn dựa trên hành vi tiêu dùng thật..."></textarea>
+    <label for="q2">Câu 2 (Nghiên cứu Thị trường — VIET-MEAL): Ở mức giá 28.000 đồng/thanh gạo lứt, phân khúc khách hàng nào phù hợp hơn và một "giải pháp thay thế gián tiếp" cạnh tranh mạnh nhất lúc 15 giờ chiều là gì?</label>
+    <textarea id="q2" placeholder="Phân tích ngắn dựa trên hành vi tiêu dùng thực tế..."></textarea>
 
-    <label for="q3">Câu 3 (Thực hành Desk Search): Ghi 1 nguồn báo cáo uy tín bạn vừa mở (Decision Lab, Q&amp;Me, iDEA, Google Trends...) và 1 phát hiện ngắn hữu ích cho ý tưởng nhóm bạn.</label>
+    <label for="q3">Câu 3 (Thực hành Nghiên cứu tại bàn — Desk Research): Ghi 1 nguồn báo cáo uy tín bạn vừa mở xem (Decision Lab, Q&amp;Me, Cục Thương mại điện tử iDEA, Google Trends...) và 1 con số hoặc phát hiện hữu ích.</label>
     <textarea id="q3" placeholder="Tên nguồn + Đường link + Phát hiện ngắn..."></textarea>
 
+    <label for="q4">Câu 4 (Kết quả Quy trình 5 Bước Tìm Ý tưởng — Bắt buộc cho Buổi 4): Viết 01 Phác thảo ý tưởng của riêng bạn theo Công thức 4 mảnh ghép ([Sản phẩm/Dịch vụ] + giúp [Khách hàng nào] + giải quyết [Nỗi đau gì] + bằng [Điểm mới nào]) kèm bước quan sát bạn đã làm ở Bước 1–2:</label>
+    <textarea id="q4" placeholder="[Sản phẩm/Dịch vụ] giúp [Ai] giải quyết [Nỗi đau gì] bằng cách [Điểm mới]..."></textarea>
+
     <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
-      <button class="btn btn-cta" onclick="copyPrepSheet()">📋 Sao chép Phiếu Trả lời Tự luận</button>
-      <button class="btn btn-outline" onclick="downloadPrepTxt()">⬇️ Tải Phiếu Chuẩn bị (.txt)</button>
+      <button class="btn btn-cta" onclick="copyPrepSheet()">Sao chép Phiếu Trả lời Tự luận</button>
+      <button class="btn btn-outline" onclick="downloadPrepTxt()">Tải Phiếu Chuẩn bị (.txt)</button>
     </div>
     <p id="copyMsg" style="font-size:13px; color:#059669; font-weight:700; min-height:20px; margin:8px 0 0;"></p>
 
@@ -456,22 +468,26 @@
 
   function buildPrepText() {
     var cls = document.getElementById('stClass').value;
-    var who = document.getElementById('stMssv').value.trim() || '[Chưa nhập MSSV & Họ tên]';
+    var who = document.getElementById('stMssv').value.trim() || '[Chưa nhập Mã số sinh viên & Họ tên]';
     var q1 = document.getElementById('q1').value.trim() || '[Chưa trả lời]';
     var q2 = document.getElementById('q2').value.trim() || '[Chưa trả lời]';
     var q3 = document.getElementById('q3').value.trim() || '[Chưa trả lời]';
+    var q4 = document.getElementById('q4').value.trim() || '[Chưa trả lời]';
     return [
-      '=== PHIẾU CHUẨN BỊ TRƯỚC BUỔI 3 — KHỞI NGHIỆP ĐMST ===',
+      '=== PHIẾU HƯỚNG DẪN & CHUẨN BỊ BUỔI 3 — KHỞI NGHIỆP ĐỔI MỚI SÁNG TẠO ===',
       'Lớp: ' + cls + ' | Sinh viên: ' + who,
       '',
-      '1. Điểm yếu H-H-H & Chủ thể Hệ sinh thái hỗ trợ:',
+      '1. Điểm yếu nhóm (Hustler - Hacker - Hipster) & Chủ thể Hệ sinh thái hỗ trợ:',
       q1,
       '',
-      '2. Phân tích Case VIET-MEAL (28.000đ) & Giải pháp thay thế:',
+      '2. Phân tích Tình huống VIET-MEAL (28.000đ) & Giải pháp thay thế gián tiếp:',
       q2,
       '',
-      '3. Dữ liệu Desk Search đã kiểm chứng:',
-      q3
+      '3. Dữ liệu Nghiên cứu tại bàn (Desk Search) đã kiểm chứng:',
+      q3,
+      '',
+      '4. Phác thảo Ý tưởng Cá nhân theo Quy trình 5 Bước (Công thức 4 mảnh ghép):',
+      q4
     ].join('\n');
   }
 
